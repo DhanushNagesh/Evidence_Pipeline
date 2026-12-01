@@ -1,0 +1,2488 @@
+{
+ "dataverse_doi": "10.34894/DDCVCV",
+ "version": "3.0",
+ "release_time": "2026-08-27T08:04:14Z",
+ "source": "https://dataverse.nl/api/datasets/:persistentId/versions/3.0?persistentId=doi:10.34894/DDCVCV",
+ "files": {
+  "Abgaz_2023/CITATION.txt": {
+   "sha1": "2b1278aeb178fab6c34ace5770eea1eacbd40e84",
+   "size": 326
+  },
+  "Abgaz_2023/labels.csv": {
+   "sha1": "cfb863deee7e47889770d34e4cef68158ffa2517",
+   "size": 65169
+  },
+  "Abgaz_2023/metadata.json": {
+   "sha1": "0825737e26c3c6ac550a9dfbcc4c367829ba42b4",
+   "size": 1197
+  },
+  "Abgaz_2023/metadata_publication.json": {
+   "sha1": "b704b2768fec567252ad667726851c6f328289f2",
+   "size": 37785
+  },
+  "Abgaz_2023/works_1.zip": {
+   "sha1": "ae99283daee5db7df898c969c56a2104d0c81571",
+   "size": 1510474
+  },
+  "Adamo_2021/CITATION.txt": {
+   "sha1": "0f9861b10a0eb9e73cf01b6b36cd0620b540a4f1",
+   "size": 189
+  },
+  "Adamo_2021/labels.csv": {
+   "sha1": "1ff79454a90838b116458b40bce89a60ef594cd1",
+   "size": 375142
+  },
+  "Adamo_2021/metadata.json": {
+   "sha1": "20f7f8aa94380276bd652389992d8200552675bf",
+   "size": 1185
+  },
+  "Adamo_2021/metadata_publication.json": {
+   "sha1": "907f6f1c0e33c47dff492ce12227d9335764750f",
+   "size": 26181
+  },
+  "Adamo_2021/works_1.zip": {
+   "sha1": "171cf1eed904a40af39ea007cf40dd731e7a2e3f",
+   "size": 9264259
+  },
+  "Ali_2024/CITATION.txt": {
+   "sha1": "089cd7e33a1230c0e05587f2be944980663b70d6",
+   "size": 233
+  },
+  "Ali_2024/labels.csv": {
+   "sha1": "9980b23b5fe388cd850949b0c1885ed73b7f63a9",
+   "size": 173759
+  },
+  "Ali_2024/metadata.json": {
+   "sha1": "371fb8db51b5c54aaaf09596f68f687d8a4d6f86",
+   "size": 690
+  },
+  "Ali_2024/metadata_publication.json": {
+   "sha1": "ca4be08a1eb59ebadccdc9d90962164577712fc2",
+   "size": 20836
+  },
+  "Ali_2024/works_1.zip": {
+   "sha1": "985bf4ae81338eb9c3e0c7fa639dfe2254d55b24",
+   "size": 4878610
+  },
+  "Alunno_2020/CITATION.txt": {
+   "sha1": "15b11d1f8b4fb30fb3609d5fe2cbf4f3a53a0845",
+   "size": 278
+  },
+  "Alunno_2020/labels.csv": {
+   "sha1": "fed3213ac720764c0171492598126dba8d5ef60e",
+   "size": 442973
+  },
+  "Alunno_2020/metadata.json": {
+   "sha1": "ca12f1197da0afa3630873c5300770887c299bdf",
+   "size": 647
+  },
+  "Alunno_2020/metadata_publication.json": {
+   "sha1": "70cd506daa1e0cc684d90a2868531ae9b609571b",
+   "size": 38037
+  },
+  "Alunno_2020/works_1.zip": {
+   "sha1": "1f46c38adaef54cd37ef75f134e4b80076bf1d78",
+   "size": 18395139
+  },
+  "Anmarkrud_2021/CITATION.txt": {
+   "sha1": "12c7d6fee0807b7400eb3724c95002aac17cff66",
+   "size": 222
+  },
+  "Anmarkrud_2021/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Anmarkrud_2021/labels.csv": {
+   "sha1": "0c8c224cdd3950a943041da815a89f38fae9952f",
+   "size": 155805
+  },
+  "Anmarkrud_2021/metadata.json": {
+   "sha1": "6a1eea19c6af45775046b5817d2acb79310b0993",
+   "size": 1276
+  },
+  "Anmarkrud_2021/metadata_publication.json": {
+   "sha1": "8fd8b0a6686157c4ea25edb6a464ad46d4e5f915",
+   "size": 23545
+  },
+  "Anmarkrud_2021/works_1.zip": {
+   "sha1": "4962d33915adb4768f38fcef5559ea1fac4f6d45",
+   "size": 5023949
+  },
+  "Aouad_2024/CITATION.txt": {
+   "sha1": "017b1cf56ebc9a8b0f1a689a008ec49b82ce2894",
+   "size": 415
+  },
+  "Aouad_2024/labels.csv": {
+   "sha1": "f5285fd4a8e22b003d90a7af0d95b3153fd53181",
+   "size": 120834
+  },
+  "Aouad_2024/metadata.json": {
+   "sha1": "1280b1631760ff87176d03b0f64674d7db0515fa",
+   "size": 1195
+  },
+  "Aouad_2024/metadata_publication.json": {
+   "sha1": "a6111ceddd9d9f7bacbe4bc6484d393e5b2e1aa1",
+   "size": 37445
+  },
+  "Aouad_2024/works_1.zip": {
+   "sha1": "f9dd63e28cc1e32e951a4f769edfddfe4d2efdd3",
+   "size": 5140846
+  },
+  "Appenzeller-Herzog_2019/CITATION.txt": {
+   "sha1": "aca1e2c708c9da36f2298df25499c2f4db7b53fa",
+   "size": 322
+  },
+  "Appenzeller-Herzog_2019/labels.csv": {
+   "sha1": "10b0d34aced6f28e4754197f70a1250a0a376a72",
+   "size": 308895
+  },
+  "Appenzeller-Herzog_2019/metadata.json": {
+   "sha1": "7794260f6ed581d20bc5ed45926a954d93277e78",
+   "size": 2215
+  },
+  "Appenzeller-Herzog_2019/metadata_publication.json": {
+   "sha1": "2327393d9bc88e2eef6d5d9267c52418a268b962",
+   "size": 40102
+  },
+  "Appenzeller-Herzog_2019/works_1.zip": {
+   "sha1": "13c0719b0f6c034b21a499343023ffcfaa9562c2",
+   "size": 6272011
+  },
+  "Attai_2022/CITATION.txt": {
+   "sha1": "1484449bf81ff1eaf487409461206f2a1e38e3f8",
+   "size": 305
+  },
+  "Attai_2022/labels.csv": {
+   "sha1": "bc8a44fd7f060ba06f130bc9fdd6367487d37493",
+   "size": 363829
+  },
+  "Attai_2022/metadata.json": {
+   "sha1": "5bd639d849287a4edf4acbc751672d6fcd166652",
+   "size": 771
+  },
+  "Attai_2022/metadata_publication.json": {
+   "sha1": "b78bcb3b26d5ab74e4ae8b809140611e3daa49b7",
+   "size": 33977
+  },
+  "Attai_2022/works_1.zip": {
+   "sha1": "17fd0dbc01b19c08b5a4c4e1d27dfcc1f9ff62c1",
+   "size": 11187542
+  },
+  "Bakker-Jacobs_2022/CITATION.txt": {
+   "sha1": "cbb4143e354b9de0c93b290da66a0b12de35c350",
+   "size": 306
+  },
+  "Bakker-Jacobs_2022/labels.csv": {
+   "sha1": "d47e13ec64010456b532ae92de201d147c2fa81f",
+   "size": 171133
+  },
+  "Bakker-Jacobs_2022/metadata.json": {
+   "sha1": "8efbc45b03c5aaac97e91f59944b7d1df2688184",
+   "size": 1331
+  },
+  "Bakker-Jacobs_2022/metadata_publication.json": {
+   "sha1": "efce786a378775e0538be67ef9b0952d5e5ead01",
+   "size": 21867
+  },
+  "Bakker-Jacobs_2022/works_1.zip": {
+   "sha1": "8f391988f0d190a422f7116c0a14091da78f428f",
+   "size": 5774274
+  },
+  "Bech_2019/CITATION.txt": {
+   "sha1": "1b9ae39b80032ab13d15b3fe798f36e7e8028961",
+   "size": 514
+  },
+  "Bech_2019/labels.csv": {
+   "sha1": "1dc4123afc2229d314fb3bedd0e1cbcfabddd409",
+   "size": 130699
+  },
+  "Bech_2019/metadata.json": {
+   "sha1": "f9e0c5f50cd8d8cb4bc84c196ef671d818e2912b",
+   "size": 378
+  },
+  "Bech_2019/metadata_publication.json": {
+   "sha1": "2ddf61a59e7525315cd5f2a86e0b1ae579417ca0",
+   "size": 66190
+  },
+  "Bech_2019/works_1.zip": {
+   "sha1": "f384ff735d74732613ab5be261c45a93626e4a71",
+   "size": 5064666
+  },
+  "Bindoli_2024a/CITATION.txt": {
+   "sha1": "bef9f0951b4fb54f6587cf2e1fabaab059a0f423",
+   "size": 385
+  },
+  "Bindoli_2024a/labels.csv": {
+   "sha1": "28ff44aac839dc9201a7a8094f748a7b507aff5c",
+   "size": 261516
+  },
+  "Bindoli_2024a/metadata.json": {
+   "sha1": "8f1e9ec39722e4c154a6dc7a3a9754b70671aab5",
+   "size": 1315
+  },
+  "Bindoli_2024a/metadata_publication.json": {
+   "sha1": "beb9e377815fa209c2d25fda4f992eabd2f2ede7",
+   "size": 45960
+  },
+  "Bindoli_2024a/works_1.zip": {
+   "sha1": "244aa6f344fab9d94fa61810a991260dcb5c5753",
+   "size": 10498484
+  },
+  "Bindoli_2024b/CITATION.txt": {
+   "sha1": "bef9f0951b4fb54f6587cf2e1fabaab059a0f423",
+   "size": 385
+  },
+  "Bindoli_2024b/labels.csv": {
+   "sha1": "c84cfe1ad98d52b32f4040d9fb6f3dc152ac9880",
+   "size": 53600
+  },
+  "Bindoli_2024b/metadata.json": {
+   "sha1": "e1566169751b8abb92215984ab63b86b8b6f5477",
+   "size": 1311
+  },
+  "Bindoli_2024b/metadata_publication.json": {
+   "sha1": "beb9e377815fa209c2d25fda4f992eabd2f2ede7",
+   "size": 45960
+  },
+  "Bindoli_2024b/works_1.zip": {
+   "sha1": "eec31d4dcfbb72fc27a09d75fcc7f459c251f8a0",
+   "size": 2320365
+  },
+  "Boersma-van_Dam_2024/CITATION.txt": {
+   "sha1": "e7f2dbce5135824c2bfe363309a5b7ff742ea781",
+   "size": 326
+  },
+  "Boersma-van_Dam_2024/labels.csv": {
+   "sha1": "a2a989a9f87a6a689695f3bb950f1f49f5d1a1db",
+   "size": 206674
+  },
+  "Boersma-van_Dam_2024/metadata.json": {
+   "sha1": "92612996a42812da92a60d09230417ae6cda7610",
+   "size": 2033
+  },
+  "Boersma-van_Dam_2024/metadata_publication.json": {
+   "sha1": "b7894a3932afba24dc1c975e4d63b0a799036fb9",
+   "size": 33483
+  },
+  "Boersma-van_Dam_2024/works_1.zip": {
+   "sha1": "95b4e04b646c2c7a250cb4f4c24d5ed985e0437a",
+   "size": 5277272
+  },
+  "Bos_2018/CITATION.txt": {
+   "sha1": "6d3e62765a65f903b86d81432635e9fa20ca9e6a",
+   "size": 341
+  },
+  "Bos_2018/labels.csv": {
+   "sha1": "7ad8fb5bf55141eaf8ce6a066b8561b7fc5a0ceb",
+   "size": 512362
+  },
+  "Bos_2018/metadata.json": {
+   "sha1": "04e906db5a7f63c748c7a12f28bf117e489898b5",
+   "size": 1677
+  },
+  "Bos_2018/metadata_publication.json": {
+   "sha1": "6d00f7f9eca9e4acd9db4a9e6b26446da9ecf75d",
+   "size": 36930
+  },
+  "Bos_2018/works_1.zip": {
+   "sha1": "929386326c6ce278d41962272a8341cc6e8f532f",
+   "size": 18146531
+  },
+  "Bosch_2021/CITATION.txt": {
+   "sha1": "aa4987f83c38a71ef4d53890a3c8faa1361ab2e0",
+   "size": 335
+  },
+  "Bosch_2021/labels.csv": {
+   "sha1": "72fe2112b39c670d96bac14ef3934affbd3cc4f3",
+   "size": 404420
+  },
+  "Bosch_2021/metadata.json": {
+   "sha1": "a8f0955c6df59013b25ccc4f659bdcbee21d60ad",
+   "size": 760
+  },
+  "Bosch_2021/metadata_publication.json": {
+   "sha1": "fbf1d569bf1ca29feef8ef0eda60a3bf15986afc",
+   "size": 40880
+  },
+  "Bosch_2021/works_1.zip": {
+   "sha1": "28fcee393d201fdfc4cdd6968e33bfce16e7648f",
+   "size": 15129572
+  },
+  "Bosch_2023/CITATION.txt": {
+   "sha1": "73d97d8677af745282d8c45e2606a3b5ed765f5c",
+   "size": 366
+  },
+  "Bosch_2023/labels.csv": {
+   "sha1": "b458fa53a9df1c62404bc817e2728079ebd09945",
+   "size": 347881
+  },
+  "Bosch_2023/metadata.json": {
+   "sha1": "bda6f35120e69231a0de5f68bf573e17e92609cf",
+   "size": 2258
+  },
+  "Bosch_2023/metadata_publication.json": {
+   "sha1": "ae639334755203f3d417baeede7c83f718598db8",
+   "size": 44799
+  },
+  "Bosch_2023/works_1.zip": {
+   "sha1": "6d1c5d53407c0947a782829d5d2ea326fd4d119e",
+   "size": 13843953
+  },
+  "Brons_2024/CITATION.txt": {
+   "sha1": "c14841480d8f14d2c0093e433fd98fea95ac9b0a",
+   "size": 323
+  },
+  "Brons_2024/labels.csv": {
+   "sha1": "7821b0d3ceabb232abef14ec4577955e75121993",
+   "size": 26194
+  },
+  "Brons_2024/metadata.json": {
+   "sha1": "7e2d2352df213670341c800349d22d799e6482ee",
+   "size": 1498
+  },
+  "Brons_2024/metadata_publication.json": {
+   "sha1": "ff5ba7e9c43c431a84cc31fabe72956756acb5f1",
+   "size": 47328
+  },
+  "Brons_2024/works_1.zip": {
+   "sha1": "1f28ff986fd3d1f57d765a84c64ce26528fcfe63",
+   "size": 1036851
+  },
+  "Brouwer_2019/CITATION.txt": {
+   "sha1": "50f9fee569e94e22f3463456fe79062391ab151d",
+   "size": 315
+  },
+  "Brouwer_2019/labels.csv": {
+   "sha1": "ceacad84b90d69166f2a0b825f4d78df1b100767",
+   "size": 3182554
+  },
+  "Brouwer_2019/metadata.json": {
+   "sha1": "6bd6f51c82ea99fd91880b4bfd89e450ee97bc78",
+   "size": 1857
+  },
+  "Brouwer_2019/metadata_publication.json": {
+   "sha1": "dbd8efafbe96ebbeaa9314d8a4ccdb9cdb565a14",
+   "size": 38482
+  },
+  "Brouwer_2019/works_1.zip": {
+   "sha1": "f0b0ea9ccf9998d9b44270e32059701f0848e342",
+   "size": 57270683
+  },
+  "Brouwer_2019/works_2.zip": {
+   "sha1": "7a4142d6b22c273f47485d91a1cea27c16d52b23",
+   "size": 56900239
+  },
+  "Burska_2023/CITATION.txt": {
+   "sha1": "0675f67af637caacc146b93376ac1b3cb43dab15",
+   "size": 482
+  },
+  "Burska_2023/labels.csv": {
+   "sha1": "751710b644d13c8bc233b64f80c34b5a6a9884af",
+   "size": 694920
+  },
+  "Burska_2023/metadata.json": {
+   "sha1": "a8c26998cf265d174980ff1af9de041390aa2f90",
+   "size": 1023
+  },
+  "Burska_2023/metadata_publication.json": {
+   "sha1": "5e15429ea3bd5322b7f30714e96045ca4cd59d7b",
+   "size": 67686
+  },
+  "Burska_2023/works_1.zip": {
+   "sha1": "2062ea40ac270ecd375889331ba614560eb37b06",
+   "size": 27475115
+  },
+  "Butink_2023/CITATION.txt": {
+   "sha1": "c30fa28ea5622a0f1cc82420b2e18fb893631826",
+   "size": 491
+  },
+  "Butink_2023/labels.csv": {
+   "sha1": "a5b16cc9871dbe3ef9e5fba6b3814b16708b16fa",
+   "size": 636783
+  },
+  "Butink_2023/metadata.json": {
+   "sha1": "3a070b79abb3a7541e0b8b69d05f0a29a2f8cc53",
+   "size": 1020
+  },
+  "Butink_2023/metadata_publication.json": {
+   "sha1": "e76df7c1c7dbcb8bc3e5980b57f66c277b0a2c39",
+   "size": 52961
+  },
+  "Butink_2023/works_1.zip": {
+   "sha1": "d778f62dd1ff2dedbd86d9c8df0386c87ba2bfb8",
+   "size": 25375832
+  },
+  "Chakraborty_2023/CITATION.txt": {
+   "sha1": "d5dc1f663b3fb6ae2e11174e35b1057bd54a5821",
+   "size": 206
+  },
+  "Chakraborty_2023/labels.csv": {
+   "sha1": "172819b42353745a7a10def4a5f08308ac1c3b0a",
+   "size": 1006591
+  },
+  "Chakraborty_2023/metadata.json": {
+   "sha1": "a6ce6014d0e97d1705b5daafd5e743ea7c5cefd0",
+   "size": 1548
+  },
+  "Chakraborty_2023/metadata_publication.json": {
+   "sha1": "efe0e89b9db289972974a60c972c558feb03ed1a",
+   "size": 17813
+  },
+  "Chakraborty_2023/works_1.zip": {
+   "sha1": "51a932484707495b6a87de5ce950009aa95b586b",
+   "size": 22617734
+  },
+  "Chou_2003/CITATION.txt": {
+   "sha1": "6404f4c9901dfed8588d380cae63e20231170918",
+   "size": 263
+  },
+  "Chou_2003/CITATION_collection.txt": {
+   "sha1": "ee0a7b900131eb8bac17c1ac2a6ffa7406d30668",
+   "size": 266
+  },
+  "Chou_2003/labels.csv": {
+   "sha1": "717504b75451391118e0b9f2176ff7c7c5b76270",
+   "size": 239692
+  },
+  "Chou_2003/metadata.json": {
+   "sha1": "bfd9038f80e27c4303ba353fff39b4f0b6f9eb9c",
+   "size": 1132
+  },
+  "Chou_2003/metadata_publication.json": {
+   "sha1": "7274d46ac57051e1fb776370e7183e90188a2e68",
+   "size": 27947
+  },
+  "Chou_2003/works_1.zip": {
+   "sha1": "64ea45b382bece58b340a705e486c72d25da7063",
+   "size": 4186040
+  },
+  "Chueca_2023/CITATION.txt": {
+   "sha1": "6d98a8df6a357c95f713f9acf671696c57733ba6",
+   "size": 300
+  },
+  "Chueca_2023/labels.csv": {
+   "sha1": "131271892f8d888304baef1fa9d11f79c5c24b8e",
+   "size": 223715
+  },
+  "Chueca_2023/metadata.json": {
+   "sha1": "25d18795f59b1d5e93166feee8280e34776fd4af",
+   "size": 1212
+  },
+  "Chueca_2023/metadata_publication.json": {
+   "sha1": "b21e3b0e832b4ff3762e88fcf941337a29907925",
+   "size": 27153
+  },
+  "Chueca_2023/works_1.zip": {
+   "sha1": "6d7bc81146b45ce68790c0e240566516b308e785",
+   "size": 5462873
+  },
+  "Cinquin_2018/CITATION.txt": {
+   "sha1": "12fb825140f964c97c6b07ef4bb1bc23d56da7ce",
+   "size": 208
+  },
+  "Cinquin_2018/CITATION_collection.txt": {
+   "sha1": "dae491f455f9a07140875fd4598139e52de72ccf",
+   "size": 269
+  },
+  "Cinquin_2018/labels.csv": {
+   "sha1": "07b9fbe02881f563e10a42de501d6dde0bf57700",
+   "size": 74213
+  },
+  "Cinquin_2018/metadata.json": {
+   "sha1": "ad168d42945274ddc38cee74103a44a58c51d6ca",
+   "size": 1306
+  },
+  "Cinquin_2018/metadata_publication.json": {
+   "sha1": "45357418ebc236e0508a0ae9891ee7a52333231c",
+   "size": 25039
+  },
+  "Cinquin_2018/works_1.zip": {
+   "sha1": "82ef2b2e0bf73e518c604791d0d9008f37421c2b",
+   "size": 2413058
+  },
+  "Clarinval_2021/CITATION.txt": {
+   "sha1": "c142d4060a51811f070a1d74ab6eb1ab0807c786",
+   "size": 225
+  },
+  "Clarinval_2021/labels.csv": {
+   "sha1": "5c25d8f84358af661edf4cf3748607d2cd05aaf1",
+   "size": 199331
+  },
+  "Clarinval_2021/metadata.json": {
+   "sha1": "5dacf540aa7791a8fdd7154dce507219bd639bd6",
+   "size": 595
+  },
+  "Clarinval_2021/metadata_publication.json": {
+   "sha1": "5994f995cd8cb238c4192f511207dd34ea03009d",
+   "size": 29342
+  },
+  "Clarinval_2021/works_1.zip": {
+   "sha1": "a946a51e38ece9c502752832684b6ba9dcd418f6",
+   "size": 5038397
+  },
+  "Clark_2021/CITATION.txt": {
+   "sha1": "54ccf06d7c995894b71d3770eabb11aab26b162a",
+   "size": 240
+  },
+  "Clark_2021/CITATION_collection.txt": {
+   "sha1": "dae491f455f9a07140875fd4598139e52de72ccf",
+   "size": 269
+  },
+  "Clark_2021/labels.csv": {
+   "sha1": "da29ba5cb263315af978ca052763a6746306ca31",
+   "size": 65528
+  },
+  "Clark_2021/metadata.json": {
+   "sha1": "744b31c684d67c2362f950579ab6897c4c98722e",
+   "size": 1256
+  },
+  "Clark_2021/metadata_publication.json": {
+   "sha1": "25f4b6952e3c9275e94ce743deb2ddf0cb4701d1",
+   "size": 27150
+  },
+  "Clark_2021/works_1.zip": {
+   "sha1": "e33a8335f3fa4b10af82554150e4aa94206d4a1d",
+   "size": 2026009
+  },
+  "Cozim-Melges_2024/CITATION.txt": {
+   "sha1": "f8c1b302f9227092f0b75cd8f19cafa443f7e6a6",
+   "size": 291
+  },
+  "Cozim-Melges_2024/labels.csv": {
+   "sha1": "8daed58d962856c768a073ead01acb9bbc928822",
+   "size": 161855
+  },
+  "Cozim-Melges_2024/metadata.json": {
+   "sha1": "64c9e478a3807fbff2be21595428a9056e516944",
+   "size": 945
+  },
+  "Cozim-Melges_2024/metadata_publication.json": {
+   "sha1": "af63310efc71ba6d2b081e9a0a8055370952010c",
+   "size": 29485
+  },
+  "Cozim-Melges_2024/works_1.zip": {
+   "sha1": "72bf16d672a77eaca87141720b2a4726512a6c33",
+   "size": 5308726
+  },
+  "Deckers_2022/CITATION.txt": {
+   "sha1": "0c16206024c953583fb0e605e93e38ba5ceac9a1",
+   "size": 194
+  },
+  "Deckers_2022/labels.csv": {
+   "sha1": "44ecf7aaed7bbd0dde827221e3de4c6de90e6f5a",
+   "size": 41946
+  },
+  "Deckers_2022/metadata.json": {
+   "sha1": "291b80c6fc33d422ae99c98de60f8c3ff927bcee",
+   "size": 2995
+  },
+  "Deckers_2022/metadata_publication.json": {
+   "sha1": "d0182b36c90dfde6167af4ded99441a7f1859a38",
+   "size": 22248
+  },
+  "Deckers_2022/works_1.zip": {
+   "sha1": "6e0e97d9da5bfd97944f4d723290ce06ff5d53ef",
+   "size": 1018302
+  },
+  "Demirkaya_2015/CITATION.txt": {
+   "sha1": "e6189dcfbab591be3cc534d3f951567bb5baa80f",
+   "size": 237
+  },
+  "Demirkaya_2015/labels.csv": {
+   "sha1": "6f4f099286e5fc6320b2c649fb65dad9267191fd",
+   "size": 71630
+  },
+  "Demirkaya_2015/metadata.json": {
+   "sha1": "2b9de2056102fcc05f7e39416779ae2f89513108",
+   "size": 754
+  },
+  "Demirkaya_2015/metadata_publication.json": {
+   "sha1": "7d0390e99ab6e3c759c1a5d7f66c815daa2c2fdc",
+   "size": 24075
+  },
+  "Demirkaya_2015/works_1.zip": {
+   "sha1": "e3bdbbdf8c377ab9ab6240a2fc40bb02be0490af",
+   "size": 2131237
+  },
+  "Dolinska_2022/CITATION.txt": {
+   "sha1": "198e13f6fab1735cf98b64b3d36c39c3b7e43b3b",
+   "size": 363
+  },
+  "Dolinska_2022/labels.csv": {
+   "sha1": "a64b683af94277383abb8eb940968719e4c4b38e",
+   "size": 730081
+  },
+  "Dolinska_2022/metadata.json": {
+   "sha1": "344070d3d9735f637429d8d2f69617d326f9ea4f",
+   "size": 1218
+  },
+  "Dolinska_2022/metadata_publication.json": {
+   "sha1": "33d0adca22d830b0a3d43e8c0108329a8f15190d",
+   "size": 32247
+  },
+  "Dolinska_2022/works_1.zip": {
+   "sha1": "5ec0d1b3674655718d900ae20419de09c2c5fcc1",
+   "size": 26958207
+  },
+  "Donners_2021/CITATION.txt": {
+   "sha1": "c747a874b4a115292f3e725617e3758efebb650f",
+   "size": 320
+  },
+  "Donners_2021/labels.csv": {
+   "sha1": "20d8a392242d24a398a5ca8eba27612a31a64a5e",
+   "size": 20459
+  },
+  "Donners_2021/metadata.json": {
+   "sha1": "36fc0210dde9016607a5373907dfc5b0af9623c5",
+   "size": 447
+  },
+  "Donners_2021/metadata_publication.json": {
+   "sha1": "3a34c819d5d387500b9862affa2eb9532da701eb",
+   "size": 30816
+  },
+  "Donners_2021/works_1.zip": {
+   "sha1": "6707ceeb69dcede400a817a9365cd28d03b24e48",
+   "size": 739914
+  },
+  "Dornauer_2023/CITATION.txt": {
+   "sha1": "14b63a8dce198ab346a932390ac2f4ee393c82db",
+   "size": 304
+  },
+  "Dornauer_2023/labels.csv": {
+   "sha1": "c0b4acc96bd2259083230d010e3380519df40ad7",
+   "size": 79736
+  },
+  "Dornauer_2023/metadata.json": {
+   "sha1": "fe3818d61199f01a46112e1811509a27315f70a3",
+   "size": 1092
+  },
+  "Dornauer_2023/metadata_publication.json": {
+   "sha1": "75db576042a4c6986fc22310e7caa4e51b8351d6",
+   "size": 24151
+  },
+  "Dornauer_2023/works_1.zip": {
+   "sha1": "77ec8abf466c4995cece98c4d35e58fc06f385a1",
+   "size": 2266779
+  },
+  "Eggmann_2023/CITATION.txt": {
+   "sha1": "20b1a29fbc703bddc4918909bf4b0417e1c6c4ae",
+   "size": 251
+  },
+  "Eggmann_2023/labels.csv": {
+   "sha1": "d857324855a8abe1703e7395f2153dda7e045db8",
+   "size": 65298
+  },
+  "Eggmann_2023/metadata.json": {
+   "sha1": "97872ad2e1ecd686e7771ec71b44ede03e024920",
+   "size": 1096
+  },
+  "Eggmann_2023/metadata_publication.json": {
+   "sha1": "283a47adfbb160458710492a5ec841836c3872bb",
+   "size": 29613
+  },
+  "Eggmann_2023/works_1.zip": {
+   "sha1": "74d49da725678c83fe5726ab8bf24f05a0f144db",
+   "size": 2287345
+  },
+  "Endedijk_2021/CITATION.txt": {
+   "sha1": "bbf94d53e2be173ef0e6f77bfa970a90a0fb259d",
+   "size": 376
+  },
+  "Endedijk_2021/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Endedijk_2021/labels.csv": {
+   "sha1": "0ac29090fb40579f13b7a4b13dca6069a239b378",
+   "size": 315132
+  },
+  "Endedijk_2021/metadata.json": {
+   "sha1": "f1bc2544a3dd9a869eeeb8bcaa33f74ac77e4181",
+   "size": 939
+  },
+  "Endedijk_2021/metadata_publication.json": {
+   "sha1": "c93f1d42e1c7a37778599df7fcf75f2d596a75db",
+   "size": 37664
+  },
+  "Endedijk_2021/works_1.zip": {
+   "sha1": "b1af544074ee8176828c8896657c517df6f4b9da",
+   "size": 9160304
+  },
+  "Erer_2015/CITATION.txt": {
+   "sha1": "049e003ed1d34ffc724b6c4f3034245ed78677d5",
+   "size": 298
+  },
+  "Erer_2015/labels.csv": {
+   "sha1": "0cbe00f3fd4b81fb814818ec0541d5067cd34be2",
+   "size": 89318
+  },
+  "Erer_2015/metadata.json": {
+   "sha1": "9749a768aff9a0c75e070b215590f0945cff997f",
+   "size": 400
+  },
+  "Erer_2015/metadata_publication.json": {
+   "sha1": "fc7e6d7386fb091407a97cc20a6974d37b5c62f0",
+   "size": 24490
+  },
+  "Erer_2015/works_1.zip": {
+   "sha1": "9aaffbf3945ee26382d29f121b74f3eff8cd0f7f",
+   "size": 3113300
+  },
+  "Farisogullari_2023/CITATION.txt": {
+   "sha1": "110c09a1d746fbd135f6292bdc96b735dfffaecc",
+   "size": 356
+  },
+  "Farisogullari_2023/labels.csv": {
+   "sha1": "66d8676520706216cd07b353b221de5a6c21abec",
+   "size": 344115
+  },
+  "Farisogullari_2023/metadata.json": {
+   "sha1": "3c5a65754460e665dd2e314d6d90f8790c3248f8",
+   "size": 2165
+  },
+  "Farisogullari_2023/metadata_publication.json": {
+   "sha1": "81b2981f06f09d29e4d61879c5462ba454c9199e",
+   "size": 46636
+  },
+  "Farisogullari_2023/works_1.zip": {
+   "sha1": "46d5f82ca37e171f31ec6e21b60607fd447161af",
+   "size": 11375382
+  },
+  "Fejza_2023/CITATION.txt": {
+   "sha1": "f210b978187f224fcc89cbc463116ee103503e7c",
+   "size": 337
+  },
+  "Fejza_2023/labels.csv": {
+   "sha1": "36619b18410a7b1f7f8c2b215321c47bf4037886",
+   "size": 267402
+  },
+  "Fejza_2023/metadata.json": {
+   "sha1": "964b041ffcac909e810990871b03f1ded7d8d489",
+   "size": 902
+  },
+  "Fejza_2023/metadata_publication.json": {
+   "sha1": "bd7f33c6600182ff0d4381ebc8de54b041b64bad",
+   "size": 47179
+  },
+  "Fejza_2023/works_1.zip": {
+   "sha1": "d358b03d241ea27662c0fc43c4207ba88972f714",
+   "size": 10307592
+  },
+  "Ferreira_2022/CITATION.txt": {
+   "sha1": "e77166193721e2a4fe1cf5950607cf9ed8bb3806",
+   "size": 336
+  },
+  "Ferreira_2022/labels.csv": {
+   "sha1": "86f629af258c292594d05c7e1fb477b237b657d8",
+   "size": 94938
+  },
+  "Ferreira_2022/metadata.json": {
+   "sha1": "e46b8ab57a7e5d2c964f3929f8ee0d5a858ae384",
+   "size": 2054
+  },
+  "Ferreira_2022/metadata_publication.json": {
+   "sha1": "d154a87f3dda20aaa2d48bbd9a52da3064785792",
+   "size": 32059
+  },
+  "Ferreira_2022/works_1.zip": {
+   "sha1": "7958282feee2f23e114e1fda88a5c8e3bdfe8962",
+   "size": 2454934
+  },
+  "Filges_2018/CITATION.txt": {
+   "sha1": "9ca718b62cf99ce1de3588dffae39da07547307f",
+   "size": 261
+  },
+  "Filges_2018/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Filges_2018/labels.csv": {
+   "sha1": "7665dd91effaa81ab26abe256e73502922781040",
+   "size": 413936
+  },
+  "Filges_2018/metadata.json": {
+   "sha1": "f13e9d75687f4b114af4705638107be74c442d28",
+   "size": 666
+  },
+  "Filges_2018/metadata_publication.json": {
+   "sha1": "b979e37ec764b2132597dfca1592bb4fa621763f",
+   "size": 48729
+  },
+  "Filges_2018/works_1.zip": {
+   "sha1": "78aeabce4c9681adeb34a186af847b9119e9824f",
+   "size": 10502364
+  },
+  "Filges_2022/CITATION.txt": {
+   "sha1": "a7685c32e57afc98cf22d7b2894ba90b4d4b5dd0",
+   "size": 252
+  },
+  "Filges_2022/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Filges_2022/labels.csv": {
+   "sha1": "c6cc6152e0863e729eafe9187139d3b8eff502d7",
+   "size": 304226
+  },
+  "Filges_2022/metadata.json": {
+   "sha1": "c10de66e8265ff83faf55b77ab4849f45aaded79",
+   "size": 1003
+  },
+  "Filges_2022/metadata_publication.json": {
+   "sha1": "7a457b4d02019f101c303550bb0392e112781d26",
+   "size": 46039
+  },
+  "Filges_2022/works_1.zip": {
+   "sha1": "bfe503cd579005371c35dc1d0963a9783f62f715",
+   "size": 7908767
+  },
+  "Fong_2021/CITATION.txt": {
+   "sha1": "003ff21a2fc82b719db39b5b2e7789c4c0d412c8",
+   "size": 291
+  },
+  "Fong_2021/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Fong_2021/labels.csv": {
+   "sha1": "c3988dd2e0d19ce408adff2ecb78197e0514975a",
+   "size": 76438
+  },
+  "Fong_2021/metadata.json": {
+   "sha1": "550986977ff540c4bd1c6fb98519ab2582580a14",
+   "size": 637
+  },
+  "Fong_2021/metadata_publication.json": {
+   "sha1": "0fc6d1aef7cfe1ae9eff9e1cb12c45eff2e6708f",
+   "size": 28450
+  },
+  "Fong_2021/works_1.zip": {
+   "sha1": "64ccd10580290727c0e54670cc66420e32656d9b",
+   "size": 2720573
+  },
+  "Giesen_2021/CITATION.txt": {
+   "sha1": "1352856fad526d9f1af17b81562f52d3b25bb76c",
+   "size": 301
+  },
+  "Giesen_2021/labels.csv": {
+   "sha1": "69de3a9217ce00c323b9161a3a1ed7f0a2012f18",
+   "size": 341153
+  },
+  "Giesen_2021/metadata.json": {
+   "sha1": "2c2a69264d83865f65cdf9f05f4cdee7796c57cb",
+   "size": 1413
+  },
+  "Giesen_2021/metadata_publication.json": {
+   "sha1": "74daaf20fa284dea4ceabd1ad44b2d50ea351531",
+   "size": 13840
+  },
+  "Giesen_2021/works_1.zip": {
+   "sha1": "423e78a28d22e64171aa7f99f70bcfdf185ab0cd",
+   "size": 11806959
+  },
+  "Greca_2023/CITATION.txt": {
+   "sha1": "11adc23754e83a5dda5a013322423dfbbbee98ad",
+   "size": 222
+  },
+  "Greca_2023/labels.csv": {
+   "sha1": "c97a8cbcacc3b5f2de4cb0c99e84715790e762a3",
+   "size": 110194
+  },
+  "Greca_2023/metadata.json": {
+   "sha1": "0afa407b11fceff0aab15f02f419d9dd233c603f",
+   "size": 2176
+  },
+  "Greca_2023/metadata_publication.json": {
+   "sha1": "1495de9dd5856100723096328c9130e5fda485dd",
+   "size": 27098
+  },
+  "Greca_2023/works_1.zip": {
+   "sha1": "e56e0da099de31fa712f8b30903802d207e4cf3c",
+   "size": 2708719
+  },
+  "Hall_2011/CITATION.txt": {
+   "sha1": "470849571ae420dc0fc87f22ec2d3c6b70e40945",
+   "size": 255
+  },
+  "Hall_2011/CITATION_collection.txt": {
+   "sha1": "3f31c1f080210a703e6a3b9b57bd63ab7497c012",
+   "size": 200
+  },
+  "Hall_2011/labels.csv": {
+   "sha1": "cacc53e226d9a193caf907a3eef57f51f8afa68a",
+   "size": 677193
+  },
+  "Hall_2011/metadata.json": {
+   "sha1": "f9f1c5fb7deae54f6ef2fcfcfade9f7271029a35",
+   "size": 1233
+  },
+  "Hall_2011/metadata_publication.json": {
+   "sha1": "b471e4c490b51dd6e209273d292e41f781107e6e",
+   "size": 39604
+  },
+  "Hall_2011/works_1.zip": {
+   "sha1": "457b09f872f3f75b9d61fe9a20fce2509aa089da",
+   "size": 14790740
+  },
+  "Hamaker_2022/CITATION.txt": {
+   "sha1": "74456b182f79aae02344917971ea810cb5b8cd19",
+   "size": 297
+  },
+  "Hamaker_2022/labels.csv": {
+   "sha1": "cab3f0a90186307301a259290edd99199e429751",
+   "size": 353677
+  },
+  "Hamaker_2022/metadata.json": {
+   "sha1": "50a3913547b20f3a9bb84bb6e0ab7e620e2e258a",
+   "size": 2086
+  },
+  "Hamaker_2022/metadata_publication.json": {
+   "sha1": "e3ee61c64aafe0a62ba9fa0744f157a0c9af693e",
+   "size": 28025
+  },
+  "Hamaker_2022/works_1.zip": {
+   "sha1": "f42881786c2e2947725af46cbb942b9ff828d9c9",
+   "size": 10172566
+  },
+  "Hanlon_2022/CITATION.txt": {
+   "sha1": "9c91196b5786b2eb800a0e9d5ef4e1449041179c",
+   "size": 286
+  },
+  "Hanlon_2022/labels.csv": {
+   "sha1": "4bdd66fef315ba16cc2e8c7b438a5afacec687ee",
+   "size": 15636
+  },
+  "Hanlon_2022/metadata.json": {
+   "sha1": "033e66d12b81a6a92e0da8b5d514d2267b972402",
+   "size": 1939
+  },
+  "Hanlon_2022/metadata_publication.json": {
+   "sha1": "4094ebd043a012085efdfd233d7bd55bdbfdd3f2",
+   "size": 38445
+  },
+  "Hanlon_2022/works_1.zip": {
+   "sha1": "f7cd65197e02c96eeea626feac809d9eb61d20a8",
+   "size": 645993
+  },
+  "Harms_2024/CITATION.txt": {
+   "sha1": "ac2d1b48267625e8214b2c1560debde06f9287cc",
+   "size": 205
+  },
+  "Harms_2024/labels.csv": {
+   "sha1": "7e0d9c55d5304dbe1563eb2580aa79b857141ae1",
+   "size": 135271
+  },
+  "Harms_2024/metadata.json": {
+   "sha1": "3a42711586b0cbce5d31c7cb64502b32342d2eb0",
+   "size": 472
+  },
+  "Harms_2024/metadata_publication.json": {
+   "sha1": "ea9c274c02df2ed056339e222d7d1cc93e7cb095",
+   "size": 21977
+  },
+  "Harms_2024/works_1.zip": {
+   "sha1": "4de76c1651495acfe6479909034b9c724de6d6b3",
+   "size": 5047895
+  },
+  "Hilfiker_2017/CITATION.txt": {
+   "sha1": "39dc2ab0bde055b964780f0b82d2a890c1645135",
+   "size": 408
+  },
+  "Hilfiker_2017/CITATION_collection.txt": {
+   "sha1": "a1dad54b7fd29ae56bf568d4cb16cd863c8a48fd",
+   "size": 226
+  },
+  "Hilfiker_2017/labels.csv": {
+   "sha1": "9b9521e9feb255c4ad52865d102605d5f60c03ca",
+   "size": 2200221
+  },
+  "Hilfiker_2017/metadata.json": {
+   "sha1": "068fd3817414e0a10fa3be95c82c04445e03c185",
+   "size": 1392
+  },
+  "Hilfiker_2017/metadata_publication.json": {
+   "sha1": "9199a8316d0b0c380742907570db0a6f83b099a4",
+   "size": 55851
+  },
+  "Hilfiker_2017/works_1.zip": {
+   "sha1": "5af515376a01ae7f0a917536830502dafdf89f7f",
+   "size": 68404752
+  },
+  "Kapuka_2021/CITATION.txt": {
+   "sha1": "fc26d6b44c9140e05806a7f707e3e272d1807179",
+   "size": 211
+  },
+  "Kapuka_2021/labels.csv": {
+   "sha1": "978e7fcb97e561243d941b8ccd0ed4d1ea33a15b",
+   "size": 39522
+  },
+  "Kapuka_2021/metadata.json": {
+   "sha1": "3aba66d79fbff00247bc037e287e74146e7500f5",
+   "size": 483
+  },
+  "Kapuka_2021/metadata_publication.json": {
+   "sha1": "fc9b1f19957698f355ad192116c3232514bfcf18",
+   "size": 29508
+  },
+  "Kapuka_2021/works_1.zip": {
+   "sha1": "12172d78a4e6911fc465c6f40ad17b99b0addfd8",
+   "size": 1321219
+  },
+  "Kerschbaumer_2022/CITATION.txt": {
+   "sha1": "01070c155c7389e0f297aa2411fbe0b17dd3df9e",
+   "size": 543
+  },
+  "Kerschbaumer_2022/labels.csv": {
+   "sha1": "6fb1d0654599e537fa30ed378996502e59afddac",
+   "size": 360644
+  },
+  "Kerschbaumer_2022/metadata.json": {
+   "sha1": "802b2c9d3e1bbdd66951f26760713facfa77a7ed",
+   "size": 1167
+  },
+  "Kerschbaumer_2022/metadata_publication.json": {
+   "sha1": "8e5011e442e83cd6599ab881922de6b27d4f5875",
+   "size": 51312
+  },
+  "Kerschbaumer_2022/works_1.zip": {
+   "sha1": "9486649ddd3209cf3a0f7af24b670eeec4156517",
+   "size": 17599648
+  },
+  "Kerschbaumer_2024a/CITATION.txt": {
+   "sha1": "09188ae05b3a4262d9d3240f4f469f84f0d6cea3",
+   "size": 538
+  },
+  "Kerschbaumer_2024a/labels.csv": {
+   "sha1": "1d09521f9cb519f5863a1042e7c4f170f31027b1",
+   "size": 264129
+  },
+  "Kerschbaumer_2024a/metadata.json": {
+   "sha1": "c6e26f39a770168cab6a7d091a3bdd0800437092",
+   "size": 1372
+  },
+  "Kerschbaumer_2024a/metadata_publication.json": {
+   "sha1": "7e94bd7f31545364c15497ff25db90ef5660247e",
+   "size": 48353
+  },
+  "Kerschbaumer_2024a/works_1.zip": {
+   "sha1": "ac670b2922a7ba13678fb4d4707c19a83bfe7c1a",
+   "size": 12042042
+  },
+  "Kerschbaumer_2024b/CITATION.txt": {
+   "sha1": "09188ae05b3a4262d9d3240f4f469f84f0d6cea3",
+   "size": 538
+  },
+  "Kerschbaumer_2024b/labels.csv": {
+   "sha1": "e428393b1da171814d99344b6ae8f78b1ad88dc3",
+   "size": 139522
+  },
+  "Kerschbaumer_2024b/metadata.json": {
+   "sha1": "dc874bb4dd0b701e546e10bc1695d9b247ee9327",
+   "size": 1419
+  },
+  "Kerschbaumer_2024b/metadata_publication.json": {
+   "sha1": "c26f13417796deb22d5e5b923b62fb9ddc89eb70",
+   "size": 48353
+  },
+  "Kerschbaumer_2024b/works_1.zip": {
+   "sha1": "8664938014b836d86286a1707eec1580ed464171",
+   "size": 6616396
+  },
+  "Lauper_2021/CITATION.txt": {
+   "sha1": "6fd47b55adfd2262c519139ac25a69e6443e4da3",
+   "size": 549
+  },
+  "Lauper_2021/labels.csv": {
+   "sha1": "cee22e27c06cf9b3ca7af3c1c19f56fd6ad5e5e5",
+   "size": 735151
+  },
+  "Lauper_2021/metadata.json": {
+   "sha1": "1689824b5679f082c2a4e504d471c15619cc0343",
+   "size": 887
+  },
+  "Lauper_2021/metadata_publication.json": {
+   "sha1": "a82f82039882287812936f7833fa591f48d60c40",
+   "size": 77249
+  },
+  "Lauper_2021/works_1.zip": {
+   "sha1": "28ec345b8d7617750ec6fff5fd23710f7ec68a96",
+   "size": 38277336
+  },
+  "Leenaars_2019/CITATION.txt": {
+   "sha1": "19d6a0ae81d73d755f04834ef699f5c06dcf43a9",
+   "size": 317
+  },
+  "Leenaars_2019/labels.csv": {
+   "sha1": "34832195c03cf82cc285b0af5776401c2ede3148",
+   "size": 647687
+  },
+  "Leenaars_2019/metadata.json": {
+   "sha1": "2dad3e4f5eb54b15c0fe6ecf44efe76d89a94af5",
+   "size": 1544
+  },
+  "Leenaars_2019/metadata_publication.json": {
+   "sha1": "342bef85a3b98384e2f65614884a73e58b78c86b",
+   "size": 42935
+  },
+  "Leenaars_2019/works_1.zip": {
+   "sha1": "8a55454b74e89a0b55025d3a5085b1757452ce6e",
+   "size": 16852807
+  },
+  "Leenaars_2020/CITATION.txt": {
+   "sha1": "186a84c35d53ddb89c6f66bb9838d5f1a7a83577",
+   "size": 436
+  },
+  "Leenaars_2020/labels.csv": {
+   "sha1": "9e05c32a8332916165105b90f8ea04ffc3f92ed9",
+   "size": 675056
+  },
+  "Leenaars_2020/metadata.json": {
+   "sha1": "4fe6e0d9e7a22e92e695ea05a9ac3d9032075741",
+   "size": 672
+  },
+  "Leenaars_2020/metadata_publication.json": {
+   "sha1": "6ed9425041b557db957c815da30d7857953874fb",
+   "size": 56862
+  },
+  "Leenaars_2020/works_1.zip": {
+   "sha1": "a4b952089aa70263d571b1a99f3a724d5ae777ce",
+   "size": 20128430
+  },
+  "Lewowski_2021/CITATION.txt": {
+   "sha1": "b5cc5e4d269fb27d97403f1a12c6760ff8c911c7",
+   "size": 231
+  },
+  "Lewowski_2021/labels.csv": {
+   "sha1": "5eadf073b4bb65d76f7ca596c2efb93ed95375b3",
+   "size": 152236
+  },
+  "Lewowski_2021/metadata.json": {
+   "sha1": "207f1c53ee4cbf1fc1c7f4e9f0f51a649934c6f5",
+   "size": 1773
+  },
+  "Lewowski_2021/metadata_publication.json": {
+   "sha1": "26acae1da18c242c03a2c556544b88d3068bf8bd",
+   "size": 32111
+  },
+  "Lewowski_2021/works_1.zip": {
+   "sha1": "25fe93b82aa24708f61c5f016a0cf9ac68c041ad",
+   "size": 3664901
+  },
+  "Low_2023/CITATION.txt": {
+   "sha1": "fd74f71befcc6fd08d1efb3899792bf10a6bbf48",
+   "size": 219
+  },
+  "Low_2023/labels.csv": {
+   "sha1": "c47bd095182fac4bda4759749eacd817e2aab1fb",
+   "size": 113236
+  },
+  "Low_2023/metadata.json": {
+   "sha1": "a20df89d99c84683dd38ddf9b6dc8f23248d09b5",
+   "size": 573
+  },
+  "Low_2023/metadata_publication.json": {
+   "sha1": "8e639280adc6a3862cc37e7f2299dd3c8e307a23",
+   "size": 28032
+  },
+  "Low_2023/works_1.zip": {
+   "sha1": "42a5f7c7846e7e332f652110d5d5904be34dc55f",
+   "size": 4089405
+  },
+  "Maciel_2024/CITATION.txt": {
+   "sha1": "f759fcb099f3a4ae62cea4c8f3cc85f486e05f86",
+   "size": 221
+  },
+  "Maciel_2024/labels.csv": {
+   "sha1": "46c399868a8b1f01271970ee87b0f53d1a5264ea",
+   "size": 78650
+  },
+  "Maciel_2024/metadata.json": {
+   "sha1": "8eb8adc6d4b2f6230dbeefb1101799c22a5ace63",
+   "size": 781
+  },
+  "Maciel_2024/metadata_publication.json": {
+   "sha1": "86721616aea753b9736632e88509214c652aa165",
+   "size": 21671
+  },
+  "Maciel_2024/works_1.zip": {
+   "sha1": "b6776ea6a3369c95184ff00d9f15b71b3763e709",
+   "size": 2567671
+  },
+  "Marques_2021/CITATION.txt": {
+   "sha1": "9e46c6371e5ec23e9c3ed7fba3dd4cdb09c55830",
+   "size": 375
+  },
+  "Marques_2021/labels.csv": {
+   "sha1": "d77b2829acc1da0a42a7f17f619e70628de148e3",
+   "size": 152500
+  },
+  "Marques_2021/metadata.json": {
+   "sha1": "d35dedfd1b860e8f64d95782d24c404b4e261df6",
+   "size": 2636
+  },
+  "Marques_2021/metadata_publication.json": {
+   "sha1": "16ddc8076bcdbd2dce199c1bbca981b015b62069",
+   "size": 36489
+  },
+  "Marques_2021/works_1.zip": {
+   "sha1": "1f254e619f4bad48be387f2171b6faa34b4d1c27",
+   "size": 5934612
+  },
+  "Meijboom_2021/CITATION.txt": {
+   "sha1": "18e5a86a19931845292a49dea99eaeecd599c715",
+   "size": 305
+  },
+  "Meijboom_2021/labels.csv": {
+   "sha1": "a1af7d4eb673c36e30e1626c06b158bb818b5947",
+   "size": 70563
+  },
+  "Meijboom_2021/metadata.json": {
+   "sha1": "5ba601ac214d9cedd2bd4a95a3fab9482d9b4187",
+   "size": 915
+  },
+  "Meijboom_2021/metadata_publication.json": {
+   "sha1": "fb7cf233708e9286d63cbafd2ac300b14efff41d",
+   "size": 28489
+  },
+  "Meijboom_2021/works_1.zip": {
+   "sha1": "943d7831d322ae76abde6727af8ea1a9c7d6af1b",
+   "size": 2982306
+  },
+  "Mejean_2024/CITATION.txt": {
+   "sha1": "ddf89aa0ce41f6aa7c4c2acfc1886dfa27525bb8",
+   "size": 281
+  },
+  "Mejean_2024/labels.csv": {
+   "sha1": "b6b5c9a2d9745e8a916d42ffffcff21f07ad8b0e",
+   "size": 81508
+  },
+  "Mejean_2024/metadata.json": {
+   "sha1": "5ef39e55db3f418b73e88a6ccc3b5d810ca8450e",
+   "size": 799
+  },
+  "Mejean_2024/metadata_publication.json": {
+   "sha1": "fc50d1fe100b34f350b103c036b6a00dc8728a41",
+   "size": 28777
+  },
+  "Mejean_2024/works_1.zip": {
+   "sha1": "7a2c0c82ae71d847fc330ccedc64054e05ca6ba0",
+   "size": 3202980
+  },
+  "Menon_2022/CITATION.txt": {
+   "sha1": "131ef1c85651d18c7ebec7677ba29225617ec893",
+   "size": 220
+  },
+  "Menon_2022/labels.csv": {
+   "sha1": "783f45b0dff2df6395223a1da2a0cee70935c981",
+   "size": 127442
+  },
+  "Menon_2022/metadata.json": {
+   "sha1": "2ae718047e83fce3f9e247032d79e3228e95b104",
+   "size": 1419
+  },
+  "Menon_2022/metadata_publication.json": {
+   "sha1": "615c64e129a88145168a89b3121857ac6696c268",
+   "size": 27877
+  },
+  "Menon_2022/works_1.zip": {
+   "sha1": "02f6e2d9bf52f00f454118d2e9fe5ab168038904",
+   "size": 3651695
+  },
+  "Mohamed_2023/CITATION.txt": {
+   "sha1": "14c9019a17ab8180851d2947ceab604012db0bd5",
+   "size": 311
+  },
+  "Mohamed_2023/labels.csv": {
+   "sha1": "2df6ea1b5327dffccbd4888d0fdcb8bb3a9e003f",
+   "size": 512365
+  },
+  "Mohamed_2023/metadata.json": {
+   "sha1": "1a26cb2bd391e5a6cbb2344d08a3b77dd7f2bd9e",
+   "size": 1114
+  },
+  "Mohamed_2023/metadata_publication.json": {
+   "sha1": "cce1f5a9d1bf698a04e88fb7b474671d478de301",
+   "size": 44662
+  },
+  "Mohamed_2023/works_1.zip": {
+   "sha1": "6f196baad4c74408202efb7cea32d3120a277f80",
+   "size": 20409427
+  },
+  "Monschau_2025/CITATION.txt": {
+   "sha1": "233b01ac2f1a02f0ea06277428f37e50dd64e032",
+   "size": 480
+  },
+  "Monschau_2025/labels.csv": {
+   "sha1": "fe6c4e0784b0f2222a03741c95b918f894a9fce3",
+   "size": 903161
+  },
+  "Monschau_2025/metadata.json": {
+   "sha1": "5b84d4ed5db72ec78b93e79c41cc29943eaa5932",
+   "size": 1459
+  },
+  "Monschau_2025/metadata_publication.json": {
+   "sha1": "08b44c3a0a0d4b9f63878fa89994939c621100bd",
+   "size": 25908
+  },
+  "Monschau_2025/works_1.zip": {
+   "sha1": "bdc1febd78cd10dc1eb5c79567240b6878061a10",
+   "size": 48301093
+  },
+  "Moran_2020/CITATION.txt": {
+   "sha1": "8df952f35de7a0d06d2c92b180ff4a81caf88fae",
+   "size": 258
+  },
+  "Moran_2020/labels.csv": {
+   "sha1": "41653b1a7153f519d180d41eb8b1ebb298ae0827",
+   "size": 420000
+  },
+  "Moran_2020/metadata.json": {
+   "sha1": "94db83fa59ca91997bbf7af95c379c87de67eb47",
+   "size": 2045
+  },
+  "Moran_2020/metadata_publication.json": {
+   "sha1": "44ccf719c957db9a8be75732d6994c0529241641",
+   "size": 37511
+  },
+  "Moran_2020/works_1.zip": {
+   "sha1": "897ca521110fd6a526d3de832b4514b3740cba13",
+   "size": 16575964
+  },
+  "Moseng_2024/CITATION.txt": {
+   "sha1": "53d88498b3cf16870fb862107fab4f5898851b1c",
+   "size": 511
+  },
+  "Moseng_2024/labels.csv": {
+   "sha1": "bd29cd26bdce66719b19975ee9d5039ec3b88a1d",
+   "size": 522331
+  },
+  "Moseng_2024/metadata.json": {
+   "sha1": "b2538594524a877b1954edd8fa9ccdec52caab7b",
+   "size": 706
+  },
+  "Moseng_2024/metadata_publication.json": {
+   "sha1": "6b74af3224f0eab21ade6ed17cd082c77543a182",
+   "size": 69204
+  },
+  "Moseng_2024/works_1.zip": {
+   "sha1": "9982c8930c002148dfccb2d2f5a987dde018c2ea",
+   "size": 23378414
+  },
+  "Muthu_2020/CITATION.txt": {
+   "sha1": "8cfda53f3c66639ab29f4febd6642605ad6afc9c",
+   "size": 212
+  },
+  "Muthu_2020/labels.csv": {
+   "sha1": "c6de9e90722100c1ecb65fd551050ff2c95597d3",
+   "size": 315178
+  },
+  "Muthu_2020/metadata.json": {
+   "sha1": "85d597dde4ab55461b2bb855369cd7ac8d34460d",
+   "size": 889
+  },
+  "Muthu_2020/metadata_publication.json": {
+   "sha1": "4cb4ab77cda24f52b8b6c9863e02c048c6ac852f",
+   "size": 30611
+  },
+  "Muthu_2020/works_1.zip": {
+   "sha1": "e7c6da17fcdc11eed596530a2aff01e2bc4b5ca0",
+   "size": 8442024
+  },
+  "Nobrega-Dos_Santos_2023/CITATION.txt": {
+   "sha1": "5a8b4e06ed8d42279934f7652bd58a6f749b0237",
+   "size": 368
+  },
+  "Nobrega-Dos_Santos_2023/labels.csv": {
+   "sha1": "91c7cbea8fcde0b54b25d39474f03b03296118ec",
+   "size": 88314
+  },
+  "Nobrega-Dos_Santos_2023/metadata.json": {
+   "sha1": "f6f1041cfbf7009604d3f4a63069e98241b03b1d",
+   "size": 852
+  },
+  "Nobrega-Dos_Santos_2023/metadata_publication.json": {
+   "sha1": "9eb532b9addda986eb455679f15045f46d865ddb",
+   "size": 25449
+  },
+  "Nobrega-Dos_Santos_2023/works_1.zip": {
+   "sha1": "b79413cfeb840f216d3efc7492f3b9746e60a93f",
+   "size": 2403494
+  },
+  "Noetel_2021/CITATION.txt": {
+   "sha1": "5b6fb481581508140fe58967baa89fce57ddf1e2",
+   "size": 293
+  },
+  "Noetel_2021/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Noetel_2021/labels.csv": {
+   "sha1": "e3f7d837af414fde4212f934ac12df7617c2611d",
+   "size": 86320
+  },
+  "Noetel_2021/metadata.json": {
+   "sha1": "61b23cb701791c63b237059d81fef01c12ea8966",
+   "size": 2313
+  },
+  "Noetel_2021/metadata_publication.json": {
+   "sha1": "29819fc015788977a3cc0ec58aabd3f77a91bbce",
+   "size": 25082
+  },
+  "Noetel_2021/works_1.zip": {
+   "sha1": "56ade33be653d9a03c9f5042447507d74cc349d2",
+   "size": 3469740
+  },
+  "Oliveira_2021/CITATION.txt": {
+   "sha1": "7bee4522d65bed4440dde18fd9bda2d87bf95f5d",
+   "size": 299
+  },
+  "Oliveira_2021/CITATION_collection.txt": {
+   "sha1": "dae491f455f9a07140875fd4598139e52de72ccf",
+   "size": 269
+  },
+  "Oliveira_2021/labels.csv": {
+   "sha1": "4577350fa6c0af889450d41879cfb9ce41efc29f",
+   "size": 45024
+  },
+  "Oliveira_2021/metadata.json": {
+   "sha1": "7c223a4c6e8780b478db731140735b29b755a6af",
+   "size": 1183
+  },
+  "Oliveira_2021/metadata_publication.json": {
+   "sha1": "4780c7bcf7427283d5e5d464923d95e668633165",
+   "size": 30645
+  },
+  "Oliveira_2021/works_1.zip": {
+   "sha1": "67b1aa658903205710d12d2331fb384acfa1f2fd",
+   "size": 1358733
+  },
+  "Oud_2018/CITATION.txt": {
+   "sha1": "9beb4e58e95e6d0f26775e0398c2934d699262c3",
+   "size": 299
+  },
+  "Oud_2018/labels.csv": {
+   "sha1": "f8c57c3813208911189465ca5d8b78e4e367f85f",
+   "size": 76106
+  },
+  "Oud_2018/metadata.json": {
+   "sha1": "5333b65ca109769fd63064abf714975e34e1ddc6",
+   "size": 954
+  },
+  "Oud_2018/metadata_publication.json": {
+   "sha1": "e3f9b4ee353d7339a3b1cfa311521392733fa8e9",
+   "size": 38081
+  },
+  "Oud_2018/works_1.zip": {
+   "sha1": "a8a57873e2120557294d72b8cfa22d2b3531f03f",
+   "size": 2580204
+  },
+  "Parodis_2023a/CITATION.txt": {
+   "sha1": "3aa5f0416a14312fdfdf96bae50f629b31cbdc60",
+   "size": 339
+  },
+  "Parodis_2023a/labels.csv": {
+   "sha1": "6a88e9f5f17bc126e5c4c20d7c44998dfeb4a6f1",
+   "size": 724325
+  },
+  "Parodis_2023a/metadata.json": {
+   "sha1": "336c3467fa4b2b963957de884327caca4b8633dd",
+   "size": 880
+  },
+  "Parodis_2023a/metadata_publication.json": {
+   "sha1": "3825f1aca72cc609d0b667685f54b4700c1f74e9",
+   "size": 51933
+  },
+  "Parodis_2023a/works_1.zip": {
+   "sha1": "795e4e8b074dcb9b575714422f790c1a8172a9d3",
+   "size": 31091225
+  },
+  "Parodis_2023b/CITATION.txt": {
+   "sha1": "3aa5f0416a14312fdfdf96bae50f629b31cbdc60",
+   "size": 339
+  },
+  "Parodis_2023b/labels.csv": {
+   "sha1": "41c605f1675e3ec29ab9d3fd7ec17caf33f91faa",
+   "size": 296953
+  },
+  "Parodis_2023b/metadata.json": {
+   "sha1": "7622d6e0c83f8c3d3868e35ee5268954762a474f",
+   "size": 868
+  },
+  "Parodis_2023b/metadata_publication.json": {
+   "sha1": "131dd4e1a7c0725c1c6a4aba87e091212126d103",
+   "size": 51933
+  },
+  "Parodis_2023b/works_1.zip": {
+   "sha1": "70a9bcb9f1cd5f488d4c730b587c9060fb7a7497",
+   "size": 12832509
+  },
+  "Pijls_2017/CITATION.txt": {
+   "sha1": "b084085683f1d5024910933ff39d5160a11e1595",
+   "size": 187
+  },
+  "Pijls_2017/labels.csv": {
+   "sha1": "4d7ef9d2e82ee78c51110ac0721e12bd8e9a92ce",
+   "size": 23582
+  },
+  "Pijls_2017/metadata.json": {
+   "sha1": "52b9243a82c65f3253f21b94758f26faeed86902",
+   "size": 557
+  },
+  "Pijls_2017/metadata_publication.json": {
+   "sha1": "f17608d887f9051c94b0d1a86387d86392a35cbd",
+   "size": 30699
+  },
+  "Pijls_2017/works_1.zip": {
+   "sha1": "35aa3682d6b2e2323bdb1d50fb361d4368f46256",
+   "size": 555551
+  },
+  "Pijls_2018/CITATION.txt": {
+   "sha1": "789d7ee6524778b9424f01d512426f88bb16209d",
+   "size": 190
+  },
+  "Pijls_2018/labels.csv": {
+   "sha1": "b7874bed581d41a3eaa34a1886540082cad8e78f",
+   "size": 105290
+  },
+  "Pijls_2018/metadata.json": {
+   "sha1": "3476cf41c275b854d6074739628743133502cf86",
+   "size": 574
+  },
+  "Pijls_2018/metadata_publication.json": {
+   "sha1": "c673322822b8f75104cc01f335feec4e6dab7267",
+   "size": 30063
+  },
+  "Pijls_2018/works_1.zip": {
+   "sha1": "f2b30c8a70293e02721ff9637e9cfec4cb7b890a",
+   "size": 2529129
+  },
+  "Pinos-Cisneros_2023/CITATION.txt": {
+   "sha1": "30ac5e96f2b02ba08db84d7d0a386813e0a3c542",
+   "size": 242
+  },
+  "Pinos-Cisneros_2023/labels.csv": {
+   "sha1": "57a557f0bcfe038f7b735e008b0117c9caa56cb1",
+   "size": 21806
+  },
+  "Pinos-Cisneros_2023/metadata.json": {
+   "sha1": "89cf8316601f88ad6574ca584d9944a40b452ce8",
+   "size": 1268
+  },
+  "Pinos-Cisneros_2023/metadata_publication.json": {
+   "sha1": "1ae9ea971ca88432b4cf011af98a75dfd8d99dfe",
+   "size": 30542
+  },
+  "Pinos-Cisneros_2023/works_1.zip": {
+   "sha1": "0414100a72a1830eb2189eb8524639362cda6972",
+   "size": 714353
+  },
+  "Quevedo_2023/CITATION.txt": {
+   "sha1": "196e17b6761e3e529414169e8aa19486debeed88",
+   "size": 313
+  },
+  "Quevedo_2023/labels.csv": {
+   "sha1": "82cbc3efeb48820d006d7da7f015ef5d2599d107",
+   "size": 40643
+  },
+  "Quevedo_2023/metadata.json": {
+   "sha1": "5e39eb1ea0850ccec5e6b7aacddd3ba8fb58134d",
+   "size": 1168
+  },
+  "Quevedo_2023/metadata_publication.json": {
+   "sha1": "a36bdd157114112cc0fdf8e99486677033b7a3c6",
+   "size": 37035
+  },
+  "Quevedo_2023/works_1.zip": {
+   "sha1": "efb3b339e14d129fa293a14f5e1276d63b25afb2",
+   "size": 1267953
+  },
+  "Radjenovic_2013/CITATION.txt": {
+   "sha1": "3413da0e77ffcf74b9964e2216bec4137b825424",
+   "size": 237
+  },
+  "Radjenovic_2013/CITATION_collection.txt": {
+   "sha1": "3f31c1f080210a703e6a3b9b57bd63ab7497c012",
+   "size": 200
+  },
+  "Radjenovic_2013/labels.csv": {
+   "sha1": "cdf2b564a4168a5b1c28bf212986afeb78eb362f",
+   "size": 454461
+  },
+  "Radjenovic_2013/metadata.json": {
+   "sha1": "887d800392945b4403c9ef77f357e02711bc65f0",
+   "size": 1443
+  },
+  "Radjenovic_2013/metadata_publication.json": {
+   "sha1": "26d6596eeb2a5c0a46c7f18a111d91a1288b2f7d",
+   "size": 25823
+  },
+  "Radjenovic_2013/works_1.zip": {
+   "sha1": "50bae1ead68f2915bebce0a70198b2edc62e9394",
+   "size": 9757621
+  },
+  "Ramiro_2015/CITATION.txt": {
+   "sha1": "d755ccba5eb25e5d03adb91a57d77fc1a91b1d5e",
+   "size": 416
+  },
+  "Ramiro_2015/labels.csv": {
+   "sha1": "ab02d7eb5108519137312e25e1f08a9536397320",
+   "size": 90876
+  },
+  "Ramiro_2015/metadata.json": {
+   "sha1": "9848941ae2dad7b7a72b5cb42eed79db0e6eb145",
+   "size": 2621
+  },
+  "Ramiro_2015/metadata_publication.json": {
+   "sha1": "64e16ddf332eb0d5a3ce30d9cc4e4cd976b71b92",
+   "size": 38808
+  },
+  "Ramiro_2015/works_1.zip": {
+   "sha1": "f07442e539f7b83316d8b0f8b8f396c8d5f6d379",
+   "size": 3010025
+  },
+  "Rinne_2021/CITATION.txt": {
+   "sha1": "9eefd67f962d547e957fecf8e71297601a9fef10",
+   "size": 365
+  },
+  "Rinne_2021/labels.csv": {
+   "sha1": "fcf98ca0778fcfe1c46785f68ac7224a2c7dc4c1",
+   "size": 162708
+  },
+  "Rinne_2021/metadata.json": {
+   "sha1": "d3967259d9bd6a8fb7bc01984572144e908871f6",
+   "size": 1211
+  },
+  "Rinne_2021/metadata_publication.json": {
+   "sha1": "ef702231fa57da96880c9dbc1fa504c2c643b08a",
+   "size": 36284
+  },
+  "Rinne_2021/works_1.zip": {
+   "sha1": "8f259d588c955f0627b258e34c3d0a1d6286ceca",
+   "size": 5980145
+  },
+  "Roberts_2021/CITATION.txt": {
+   "sha1": "3e91317d058b434b2e9012644a65872b8e141760",
+   "size": 261
+  },
+  "Roberts_2021/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Roberts_2021/labels.csv": {
+   "sha1": "af24619e632e1f1fbefb2dfb766a45557085fe10",
+   "size": 324033
+  },
+  "Roberts_2021/metadata.json": {
+   "sha1": "8953c7dccdb74c233de661d3d30f90cf4b25f0cd",
+   "size": 918
+  },
+  "Roberts_2021/metadata_publication.json": {
+   "sha1": "be88797ace527357f98a49496255a32421a6ee6f",
+   "size": 24482
+  },
+  "Roberts_2021/works_1.zip": {
+   "sha1": "6bb4b3200836043faa593c5031184f76217c0d2c",
+   "size": 9162589
+  },
+  "Ruggeri_2019/CITATION.txt": {
+   "sha1": "ffb7020fa405f692671d44f244f68886fae82555",
+   "size": 264
+  },
+  "Ruggeri_2019/CITATION_collection.txt": {
+   "sha1": "dae491f455f9a07140875fd4598139e52de72ccf",
+   "size": 269
+  },
+  "Ruggeri_2019/labels.csv": {
+   "sha1": "6801d9b76cad963015530c6a6ec715e21475fb75",
+   "size": 444392
+  },
+  "Ruggeri_2019/metadata.json": {
+   "sha1": "3feee7a530e3015836246b578024c1c7b8094128",
+   "size": 1495
+  },
+  "Ruggeri_2019/metadata_publication.json": {
+   "sha1": "906a9cc071479fc2d361e62647bff39093d043b5",
+   "size": 29219
+  },
+  "Ruggeri_2019/works_1.zip": {
+   "sha1": "274c72bfdfe354cb0b3bbf8f5c3db785388c7e26",
+   "size": 17747372
+  },
+  "Sanchez-Acedo_2023/CITATION.txt": {
+   "sha1": "974fb9512ca4959a11096755da9f0311329bf563",
+   "size": 264
+  },
+  "Sanchez-Acedo_2023/labels.csv": {
+   "sha1": "e0c4662df654d8c873ecaf01cee479d122524f9c",
+   "size": 82547
+  },
+  "Sanchez-Acedo_2023/metadata.json": {
+   "sha1": "8d9bb40a47994e59ebef768a5680bda1c151b78f",
+   "size": 720
+  },
+  "Sanchez-Acedo_2023/metadata_publication.json": {
+   "sha1": "499e598cfc241529083c25aac0b6f33bfd233a85",
+   "size": 28510
+  },
+  "Sanchez-Acedo_2023/works_1.zip": {
+   "sha1": "3b9717114a4dfbf5a64c86db8b47a8a3693829d6",
+   "size": 2024855
+  },
+  "Sanchez-Alvarez_2023/CITATION.txt": {
+   "sha1": "789c10332314242863ff66f126debe1e579b7cd4",
+   "size": 463
+  },
+  "Sanchez-Alvarez_2023/labels.csv": {
+   "sha1": "444bd39b2ade95cb8b4b46aec62f70d9aeb283fe",
+   "size": 479623
+  },
+  "Sanchez-Alvarez_2023/metadata.json": {
+   "sha1": "e64801f92ede62682fc4ff2708c89a3698b716c2",
+   "size": 754
+  },
+  "Sanchez-Alvarez_2023/metadata_publication.json": {
+   "sha1": "2a526cae048a68b56af15208af7536c8d700763f",
+   "size": 44453
+  },
+  "Sanchez-Alvarez_2023/works_1.zip": {
+   "sha1": "8338d4f688c385329c1aee69ab2b73cd8eaefb29",
+   "size": 17487822
+  },
+  "Sanchez-Gomez_2024/CITATION.txt": {
+   "sha1": "6c45d32e40692b81a649fc7a2db56bee9025b596",
+   "size": 293
+  },
+  "Sanchez-Gomez_2024/labels.csv": {
+   "sha1": "2256cd51475ea46345eddaa67d918b0b62a5ffce",
+   "size": 92222
+  },
+  "Sanchez-Gomez_2024/metadata.json": {
+   "sha1": "87c7070fd5f4547a5353cf21eac3f65d8da4de25",
+   "size": 1280
+  },
+  "Sanchez-Gomez_2024/metadata_publication.json": {
+   "sha1": "2122fe0111f1549e5b0dc2a2a9557050ac555511",
+   "size": 33527
+  },
+  "Sanchez-Gomez_2024/works_1.zip": {
+   "sha1": "9ca17e4fb56a289336dada62b4d95cf61319884e",
+   "size": 3130896
+  },
+  "Santos_2018/CITATION.txt": {
+   "sha1": "363ea1818bc8d8879f02c3181e91945118ba0f90",
+   "size": 263
+  },
+  "Santos_2018/labels.csv": {
+   "sha1": "adc9c336fa92d9ccc4d3fca3c0e09e1647be6b4c",
+   "size": 228473
+  },
+  "Santos_2018/metadata.json": {
+   "sha1": "0ef2252f5137e25c266a68da897b01c18caba05b",
+   "size": 2036
+  },
+  "Santos_2018/metadata_publication.json": {
+   "sha1": "a431a9961604c7134752a16f867c3f36f825fbf2",
+   "size": 26806
+  },
+  "Santos_2018/works_1.zip": {
+   "sha1": "657e01b96c1e8a492a24567a189ebb943294cb98",
+   "size": 6021096
+  },
+  "Seghers_2022/CITATION.txt": {
+   "sha1": "33f7255de6e92578800d859da46c32ebcf1ef887",
+   "size": 335
+  },
+  "Seghers_2022/labels.csv": {
+   "sha1": "c2aef02c4085917ab6047715456a3fb915ed30ed",
+   "size": 495373
+  },
+  "Seghers_2022/metadata.json": {
+   "sha1": "fbfb67c5f847c985c7691289361d5b2c0bd7e5fa",
+   "size": 1152
+  },
+  "Seghers_2022/metadata_publication.json": {
+   "sha1": "8962d1059ae59c2aee4523b59cb39697d129ae83",
+   "size": 43826
+  },
+  "Seghers_2022/works_1.zip": {
+   "sha1": "31553433f19b433d51dfcc863e35f0f2d2850120",
+   "size": 14367806
+  },
+  "Sep_2021/CITATION.txt": {
+   "sha1": "8377b925ca502e122f3f2a68566b87d859fa30dd",
+   "size": 242
+  },
+  "Sep_2021/labels.csv": {
+   "sha1": "b48a85a3f12f55987f2881b24ddaffe4871b5627",
+   "size": 35663
+  },
+  "Sep_2021/metadata.json": {
+   "sha1": "584bcb1ff198028c156674ccdbc13a25e6284709",
+   "size": 1031
+  },
+  "Sep_2021/metadata_publication.json": {
+   "sha1": "4a47f70638802d5e30a38e4171957d15ace2e522",
+   "size": 41853
+  },
+  "Sep_2021/works_1.zip": {
+   "sha1": "5e94c3f754048c061830f39c9900f59495259b3f",
+   "size": 994078
+  },
+  "Sepriano_2020/CITATION.txt": {
+   "sha1": "92b5a830aff9a38ffc93d31b830fe06048af535a",
+   "size": 472
+  },
+  "Sepriano_2020/labels.csv": {
+   "sha1": "0ee213d9959dd7b0f981d37deca50715f75493e4",
+   "size": 299164
+  },
+  "Sepriano_2020/metadata.json": {
+   "sha1": "5a9b0679f95a1a6715239859434e07b2c0e14ad3",
+   "size": 1963
+  },
+  "Sepriano_2020/metadata_publication.json": {
+   "sha1": "8631615b611f0225429a840f8ceabf1d19896598",
+   "size": 42600
+  },
+  "Sepriano_2020/works_1.zip": {
+   "sha1": "a4d92479012479e62168082b671a35d52efc11c9",
+   "size": 13391065
+  },
+  "Sepriano_2022/CITATION.txt": {
+   "sha1": "0dc10cf0046f63addab45ab4685c3338367a1d02",
+   "size": 533
+  },
+  "Sepriano_2022/labels.csv": {
+   "sha1": "c473c2e19f758246b26df6e5566c83f8bc2cd614",
+   "size": 224969
+  },
+  "Sepriano_2022/metadata.json": {
+   "sha1": "2c11ddde0f9d4b6f38303da5e1ffb9902d3a487f",
+   "size": 2470
+  },
+  "Sepriano_2022/metadata_publication.json": {
+   "sha1": "0f36c9fda77ac411213c2cb14234761be438151e",
+   "size": 55004
+  },
+  "Sepriano_2022/works_1.zip": {
+   "sha1": "64e70d0a335d578d24b6025a673f846a6b55f601",
+   "size": 11458413
+  },
+  "Smid_2019/CITATION.txt": {
+   "sha1": "949890cd73cafa2c86143f9bbb057bb1c8418c79",
+   "size": 310
+  },
+  "Smid_2019/labels.csv": {
+   "sha1": "88e91dbdae03d47899dcd72f4e94f6c3000851d7",
+   "size": 231554
+  },
+  "Smid_2019/metadata.json": {
+   "sha1": "4026b8ab83144334ad5b440e5e11e8360e11d646",
+   "size": 1598
+  },
+  "Smid_2019/metadata_publication.json": {
+   "sha1": "960b7071a6be613cdcc67e9709c48cd0a2db1719",
+   "size": 28035
+  },
+  "Smid_2019/works_1.zip": {
+   "sha1": "699c2625da914bb5673c3d4c51a0f8e365e33760",
+   "size": 7176283
+  },
+  "Taschner_2024/CITATION.txt": {
+   "sha1": "ae26731f727efa7d81c25fffeec2dc1efc877d63",
+   "size": 267
+  },
+  "Taschner_2024/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Taschner_2024/labels.csv": {
+   "sha1": "93bb03945531dfd936f5787350f394dafe285860",
+   "size": 276739
+  },
+  "Taschner_2024/metadata.json": {
+   "sha1": "b0d45f3886aa8f7bdd21abc7b7738a91f77fec7d",
+   "size": 1600
+  },
+  "Taschner_2024/metadata_publication.json": {
+   "sha1": "6ac1de5aa550a6600b5e6808575e7222496d8945",
+   "size": 29457
+  },
+  "Taschner_2024/works_1.zip": {
+   "sha1": "46735b25a8191eb7bef0ef60cc6d9e77b43a1710",
+   "size": 9086562
+  },
+  "Tektonidou_2019/CITATION.txt": {
+   "sha1": "ce6ec0b687249de41896167d1ede1500c4d4ee1d",
+   "size": 341
+  },
+  "Tektonidou_2019/labels.csv": {
+   "sha1": "da78f801dfa690df6d18a67eeaa78cfe55965d5d",
+   "size": 436382
+  },
+  "Tektonidou_2019/metadata.json": {
+   "sha1": "96a33e1b51799edc8f91029f96b6558373092925",
+   "size": 741
+  },
+  "Tektonidou_2019/metadata_publication.json": {
+   "sha1": "f357da68f5a7906a3a8976265737233962fd05de",
+   "size": 43985
+  },
+  "Tektonidou_2019/works_1.zip": {
+   "sha1": "cc857eee8cb3916a685ac10338ca0ef96f84944f",
+   "size": 14368961
+  },
+  "Theobald_2021/CITATION.txt": {
+   "sha1": "5bba79f01b548ad82aa94912163c5e837f477557",
+   "size": 281
+  },
+  "Theobald_2021/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Theobald_2021/labels.csv": {
+   "sha1": "0fd24f68a1b3e7a2e403e4807b93276efd8a6de1",
+   "size": 24994
+  },
+  "Theobald_2021/metadata.json": {
+   "sha1": "cd60a6b7a6979c37cb51a5c7a7556bfd031d2789",
+   "size": 2476
+  },
+  "Theobald_2021/metadata_publication.json": {
+   "sha1": "d2c2a686fcab9c9a82d06acfda44005aac3a73c3",
+   "size": 18427
+  },
+  "Theobald_2021/works_1.zip": {
+   "sha1": "77a2640f7f60cec2d43cabdf717af751671f55e5",
+   "size": 649315
+  },
+  "Toffalini_2021/CITATION.txt": {
+   "sha1": "2723c6dae4fb1556b54e9daa362de8a843eef1d9",
+   "size": 314
+  },
+  "Toffalini_2021/CITATION_collection.txt": {
+   "sha1": "dae491f455f9a07140875fd4598139e52de72ccf",
+   "size": 269
+  },
+  "Toffalini_2021/labels.csv": {
+   "sha1": "904af92cb41f8058255b8b73147e2160fda44881",
+   "size": 57243
+  },
+  "Toffalini_2021/metadata.json": {
+   "sha1": "242800ff20597849fb3452fd8402e0ba88c86274",
+   "size": 2228
+  },
+  "Toffalini_2021/metadata_publication.json": {
+   "sha1": "31cff7fe520da5691172fed12b4c3a7a5f532df0",
+   "size": 37125
+  },
+  "Toffalini_2021/works_1.zip": {
+   "sha1": "5d699c43053e999707a91b16b722312f6736a8e8",
+   "size": 2180229
+  },
+  "Tumkaya_2018/CITATION.txt": {
+   "sha1": "cd1d521cd13ca9b2e528d5c7f6221395d1bbfd8b",
+   "size": 264
+  },
+  "Tumkaya_2018/labels.csv": {
+   "sha1": "33c54ee581f634b3ac377b8d116957cf8401ae87",
+   "size": 95782
+  },
+  "Tumkaya_2018/metadata.json": {
+   "sha1": "8f055f01a0386ba42b421a545792d3b03757f809",
+   "size": 885
+  },
+  "Tumkaya_2018/metadata_publication.json": {
+   "sha1": "6b0b6160df30b83a8c5fbb4807be85e8f9b43627",
+   "size": 30198
+  },
+  "Tumkaya_2018/works_1.zip": {
+   "sha1": "87b8ed06f16f3d2d5d578fe407497e037b6919c1",
+   "size": 2517614
+  },
+  "Verdugo-Castro_2022/CITATION.txt": {
+   "sha1": "84158c35c64c22048649e63e07f8250614d48603",
+   "size": 214
+  },
+  "Verdugo-Castro_2022/labels.csv": {
+   "sha1": "dfc128e82e6ee2920ccb22bf4c1fa4717d9befc6",
+   "size": 264607
+  },
+  "Verdugo-Castro_2022/metadata.json": {
+   "sha1": "6a483ab55fd71f846fdee414aa1da6600501326c",
+   "size": 752
+  },
+  "Verdugo-Castro_2022/metadata_publication.json": {
+   "sha1": "6d7f2d02b9e91e4ae4aed134baffb940960180cb",
+   "size": 25947
+  },
+  "Verdugo-Castro_2022/works_1.zip": {
+   "sha1": "86017688b6ac9be2a599a148f6feacfcd6f59750",
+   "size": 8193331
+  },
+  "Viguie_2020/CITATION.txt": {
+   "sha1": "406588a09aa20b81c2f3285127094b58465fb6bd",
+   "size": 269
+  },
+  "Viguie_2020/labels.csv": {
+   "sha1": "df84864a41a02e13cff7e22fd0e6067441742634",
+   "size": 483591
+  },
+  "Viguie_2020/metadata.json": {
+   "sha1": "f3daebc6d3ffee0a0add3e20e5d96255dfab25bd",
+   "size": 1134
+  },
+  "Viguie_2020/metadata_publication.json": {
+   "sha1": "2f1c5817d75dfeb45702b9949968c5964215709e",
+   "size": 42665
+  },
+  "Viguie_2020/works_1.zip": {
+   "sha1": "23535c9b6a54b584470091f67f3d1e92c6c1bad3",
+   "size": 16426521
+  },
+  "Walker_2018/CITATION.txt": {
+   "sha1": "048b91c1423818f76e9b3a146a92d3440826387c",
+   "size": 415
+  },
+  "Walker_2018/CITATION_collection.txt": {
+   "sha1": "6b67862570ee808881ece20302fe50c489c974c5",
+   "size": 306
+  },
+  "Walker_2018/labels.csv": {
+   "sha1": "672206862becea6de8b2ca2b7e4b6e481d80dba4",
+   "size": 5977616
+  },
+  "Walker_2018/metadata.json": {
+   "sha1": "58000bc3feb455f095b65a48c44934d988fd070d",
+   "size": 1768
+  },
+  "Walker_2018/metadata_publication.json": {
+   "sha1": "267ee86b60d871ce1f0f744f2e4033dfbe807791",
+   "size": 45119
+  },
+  "Walker_2018/works_1.zip": {
+   "sha1": "0403b6b2a7aca97289988131e931e362c89f3532",
+   "size": 62276286
+  },
+  "Walker_2018/works_2.zip": {
+   "sha1": "e562fae3239f36e86900530e2f4d68961438d1e4",
+   "size": 61689658
+  },
+  "Ward_2020/CITATION.txt": {
+   "sha1": "aacd32f07f3939e1dc6994a40dbd31024a696f86",
+   "size": 279
+  },
+  "Ward_2020/CITATION_collection.txt": {
+   "sha1": "dae491f455f9a07140875fd4598139e52de72ccf",
+   "size": 269
+  },
+  "Ward_2020/labels.csv": {
+   "sha1": "7ebb174843ce170403954b552efb37a9a2ceb27e",
+   "size": 100764
+  },
+  "Ward_2020/metadata.json": {
+   "sha1": "8ffb43d3eacf549ebbbedd221db61a6a7e249026",
+   "size": 924
+  },
+  "Ward_2020/metadata_publication.json": {
+   "sha1": "3b5349f67dd9f3ba69173381b05aff155255a631",
+   "size": 32648
+  },
+  "Ward_2020/works_1.zip": {
+   "sha1": "cf079f81fc379069883926cefaa3faf3082def7f",
+   "size": 3366567
+  },
+  "Wassenaar_2017/CITATION.txt": {
+   "sha1": "568bd6f7a01f3604fd325d0e9ed7688c66863bcc",
+   "size": 247
+  },
+  "Wassenaar_2017/labels.csv": {
+   "sha1": "40973caf98239c01c483a935d48e9bd41f234e49",
+   "size": 930151
+  },
+  "Wassenaar_2017/metadata.json": {
+   "sha1": "cdfd94d78512ac79a081100e391cb75a77b411d0",
+   "size": 1369
+  },
+  "Wassenaar_2017/metadata_publication.json": {
+   "sha1": "53de088afc035286bdf134b510d73ce6574743c8",
+   "size": 33271
+  },
+  "Wassenaar_2017/works_1.zip": {
+   "sha1": "3b4ff02e2aa7bc57087fad71140b8c89cf46cfae",
+   "size": 19488200
+  },
+  "Webers_2022/CITATION.txt": {
+   "sha1": "499d1c011e87e92da7b5daeed147b896328bf763",
+   "size": 416
+  },
+  "Webers_2022/labels.csv": {
+   "sha1": "da4ecf6beb664ce2a8cfd71f0075ace21ac002a7",
+   "size": 1252720
+  },
+  "Webers_2022/metadata.json": {
+   "sha1": "84c15fabcc2b44ee2fda0ad230f45c429215588d",
+   "size": 460
+  },
+  "Webers_2022/metadata_publication.json": {
+   "sha1": "91f60238a6dda3c83d55dc80476d96ad67d6bf20",
+   "size": 51507
+  },
+  "Webers_2022/works_1.zip": {
+   "sha1": "c52f5f30abf39645da09818494e75e7980703af4",
+   "size": 54798823
+  },
+  "Wijnen_2024/CITATION.txt": {
+   "sha1": "1537b4fa25f2a96173037be889e3dc827e5197cc",
+   "size": 240
+  },
+  "Wijnen_2024/labels.csv": {
+   "sha1": "3bb59460340aadab21731e401262d95c39bdbe8d",
+   "size": 64434
+  },
+  "Wijnen_2024/metadata.json": {
+   "sha1": "0b108853de6346ec98d6d87c36ee62e804f34ef8",
+   "size": 535
+  },
+  "Wijnen_2024/metadata_publication.json": {
+   "sha1": "251fd330dbead052c26e299daa2d1208d6d5e77b",
+   "size": 17197
+  },
+  "Wijnen_2024/works_1.zip": {
+   "sha1": "8e6f75e634527ee79ab21941248b4a5d151ff459",
+   "size": 2501629
+  },
+  "Williamson_2023/CITATION.txt": {
+   "sha1": "7e7f3b316d6008981217bf6d31940e68aba7b140",
+   "size": 222
+  },
+  "Williamson_2023/labels.csv": {
+   "sha1": "4b524ac0e19fb058b333cef4302765d8ab3ae047",
+   "size": 59638
+  },
+  "Williamson_2023/metadata.json": {
+   "sha1": "25443fc4d4fcc4012518321bf830ab7365fdbf4a",
+   "size": 1031
+  },
+  "Williamson_2023/metadata_publication.json": {
+   "sha1": "0ed59b6c66392c780bdfd4eb41df9f4132c24d9f",
+   "size": 28951
+  },
+  "Williamson_2023/works_1.zip": {
+   "sha1": "0463280698ec88a54eb36ab8324a0b453623e210",
+   "size": 2058724
+  },
+  "Wolters_2018/CITATION.txt": {
+   "sha1": "e814876a63b47ebe885817a7c1b6f2816df63973",
+   "size": 331
+  },
+  "Wolters_2018/labels.csv": {
+   "sha1": "44445c93a5bb2dcf80f20583b8559c4ffaa2eead",
+   "size": 397239
+  },
+  "Wolters_2018/metadata.json": {
+   "sha1": "5d79c0f755a9c619e19f7debaf44568523c3f1ce",
+   "size": 1523
+  },
+  "Wolters_2018/metadata_publication.json": {
+   "sha1": "93c7eb7840a93b8867b79bcadb3de826ff0fb469",
+   "size": 35046
+  },
+  "Wolters_2018/works_1.zip": {
+   "sha1": "81e49ea68414d6684f2268d02c7ab1aff9c1fd06",
+   "size": 14109158
+  },
+  "Xu_2022/CITATION.txt": {
+   "sha1": "08a765c41f239dc8ddc0be18ff2b13ee9cc5b8a2",
+   "size": 302
+  },
+  "Xu_2022/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Xu_2022/labels.csv": {
+   "sha1": "5256e82bb6365a9d4818831484804eeb3888d04b",
+   "size": 241192
+  },
+  "Xu_2022/metadata.json": {
+   "sha1": "86cfcebd4629610ffcd3965a03007b450e9ae101",
+   "size": 2119
+  },
+  "Xu_2022/metadata_publication.json": {
+   "sha1": "7840951f3d4a6bc73579ed2ac8cec1a3959b66f8",
+   "size": 33708
+  },
+  "Xu_2022/works_1.zip": {
+   "sha1": "2e75f41cf00e25091c27e3cd3b86bff3bed74229",
+   "size": 6726201
+  },
+  "Zakeri-Nasrabadi_2023a/CITATION.txt": {
+   "sha1": "5e32057ef60a6432ddd4326e09d4b43432461c2a",
+   "size": 226
+  },
+  "Zakeri-Nasrabadi_2023a/labels.csv": {
+   "sha1": "c9b7566fc01b803c922a3407659af7d13916c974",
+   "size": 200188
+  },
+  "Zakeri-Nasrabadi_2023a/metadata.json": {
+   "sha1": "f0ce4562109082d2d9436d6c389bbd8a3908f71e",
+   "size": 1209
+  },
+  "Zakeri-Nasrabadi_2023a/metadata_publication.json": {
+   "sha1": "eca883fa95786a42f583ce218cb21217632f2691",
+   "size": 24643
+  },
+  "Zakeri-Nasrabadi_2023a/works_1.zip": {
+   "sha1": "c63023287645d10fc795b187d82d8bb01d0b5791",
+   "size": 5592872
+  },
+  "Zakeri-Nasrabadi_2023b/CITATION.txt": {
+   "sha1": "2ca506d941b75982a976989e35ac0be7609dba35",
+   "size": 303
+  },
+  "Zakeri-Nasrabadi_2023b/labels.csv": {
+   "sha1": "93c267f428c2cfd60e3851f7f568471f56a9e123",
+   "size": 843656
+  },
+  "Zakeri-Nasrabadi_2023b/metadata.json": {
+   "sha1": "345d65efb679a0e82d6c8449d67d6f0c7534e1e8",
+   "size": 2110
+  },
+  "Zakeri-Nasrabadi_2023b/metadata_publication.json": {
+   "sha1": "ce594241167f8dce98a41efe70435b0255571b19",
+   "size": 30797
+  },
+  "Zakeri-Nasrabadi_2023b/works_1.zip": {
+   "sha1": "31dae44b12861823a78710ede9ffae43fd191852",
+   "size": 18207799
+  },
+  "Zanframundo_2022/CITATION.txt": {
+   "sha1": "48a90e7fc170966bf2c48196123f08850084ee24",
+   "size": 497
+  },
+  "Zanframundo_2022/labels.csv": {
+   "sha1": "8adba811796923990d51e9860f98b4514c8b442b",
+   "size": 387371
+  },
+  "Zanframundo_2022/metadata.json": {
+   "sha1": "a9b65c2a692cf1138004ed008d4685ce0f5d7cc8",
+   "size": 746
+  },
+  "Zanframundo_2022/metadata_publication.json": {
+   "sha1": "074ff86f99ba18b3f9a422f2b9e0453584a0f866",
+   "size": 54919
+  },
+  "Zanframundo_2022/works_1.zip": {
+   "sha1": "ea2bfb87ade8ea49fefcd2231bd00fc00b58b892",
+   "size": 11068361
+  },
+  "Zinsser_2022/CITATION.txt": {
+   "sha1": "2291b02e57c5951e19044059c34dcd47711dbd8a",
+   "size": 228
+  },
+  "Zinsser_2022/CITATION_collection.txt": {
+   "sha1": "2029b0ba4ac12112c7956cb00b4abb7fd379f5b8",
+   "size": 391
+  },
+  "Zinsser_2022/labels.csv": {
+   "sha1": "aafe8411a7390a7842c43afb4c04e3c106bc416b",
+   "size": 38595
+  },
+  "Zinsser_2022/metadata.json": {
+   "sha1": "83455b9374b8def6d5aaad813d985c2f97234ea2",
+   "size": 855
+  },
+  "Zinsser_2022/metadata_publication.json": {
+   "sha1": "e5f4b06b19f811de84c790e9536930f036e070b8",
+   "size": 26051
+  },
+  "Zinsser_2022/works_1.zip": {
+   "sha1": "a4fcb3a389638bd7cdafa870e713e7a2a6b7b9a4",
+   "size": 1284557
+  },
+  "de_Matteis_2024a/CITATION.txt": {
+   "sha1": "17942c8684766547daf9e607fa15d1b426a0d19c",
+   "size": 438
+  },
+  "de_Matteis_2024a/labels.csv": {
+   "sha1": "28d4f2e9168f4d55f1433a52f12c201040cb457c",
+   "size": 23739
+  },
+  "de_Matteis_2024a/metadata.json": {
+   "sha1": "20b79cc3e705787352388e2c818385e9399e6c1d",
+   "size": 845
+  },
+  "de_Matteis_2024a/metadata_publication.json": {
+   "sha1": "40405f8b0e9b2330d18dc75d5faceb06ffec34e9",
+   "size": 49643
+  },
+  "de_Matteis_2024a/works_1.zip": {
+   "sha1": "19f4a5f383effb1318e97d137ba74e400b97bde3",
+   "size": 1048413
+  },
+  "de_Matteis_2024b/CITATION.txt": {
+   "sha1": "17942c8684766547daf9e607fa15d1b426a0d19c",
+   "size": 438
+  },
+  "de_Matteis_2024b/labels.csv": {
+   "sha1": "176bb1392ffa72da5ad7eb2e37a21707ce8d2676",
+   "size": 69275
+  },
+  "de_Matteis_2024b/metadata.json": {
+   "sha1": "403f3acb01f53f2587a01d6473f874a43d495005",
+   "size": 499
+  },
+  "de_Matteis_2024b/metadata_publication.json": {
+   "sha1": "621b56fdb6543f2f6034f29bb3c0c2d88d9bab1d",
+   "size": 49643
+  },
+  "de_Matteis_2024b/works_1.zip": {
+   "sha1": "c2347b02131392d6493f4ec8e915acef4ac40956",
+   "size": 4327948
+  },
+  "van_Ballegooijen_2024/CITATION.txt": {
+   "sha1": "2bc778a89627d774ad25edefa4db34668d8907b2",
+   "size": 322
+  },
+  "van_Ballegooijen_2024/labels.csv": {
+   "sha1": "5ce83c9978b76f8ada64e0eb4fafc8044716ab52",
+   "size": 708673
+  },
+  "van_Ballegooijen_2024/metadata.json": {
+   "sha1": "9d9adf40ca75756fe2f4837280a93468c20089e1",
+   "size": 1193
+  },
+  "van_Ballegooijen_2024/metadata_publication.json": {
+   "sha1": "034d2f801a50f6d311ee750af76423fc49470a39",
+   "size": 46075
+  },
+  "van_Ballegooijen_2024/works_1.zip": {
+   "sha1": "5cd676388ade40eccfb2f47acf16e934171e6957",
+   "size": 27660965
+  },
+  "van_Dis_2019/CITATION.txt": {
+   "sha1": "aa9c10afc03d975848467425cac5b96f3e614667",
+   "size": 315
+  },
+  "van_Dis_2019/labels.csv": {
+   "sha1": "7d2831a0333d5f6465547111c8253949cfd3d59d",
+   "size": 963030
+  },
+  "van_Dis_2019/metadata.json": {
+   "sha1": "ec8f5d62f006fbe04d4d680e34d9128b9b28627d",
+   "size": 1657
+  },
+  "van_Dis_2019/metadata_publication.json": {
+   "sha1": "e50df199ddb535b54b250af5963cbae5576d1c44",
+   "size": 36884
+  },
+  "van_Dis_2019/works_1.zip": {
+   "sha1": "952f2bf023ac31091ca48a3026f454371a2818cc",
+   "size": 29752889
+  },
+  "van_Heugten_Breurkes_2022/CITATION.txt": {
+   "sha1": "865494734c0adbd0438aae68644715f8faf56b7a",
+   "size": 287
+  },
+  "van_Heugten_Breurkes_2022/labels.csv": {
+   "sha1": "76615cec88fe113cbde3dc44325cd524bfdca893",
+   "size": 117142
+  },
+  "van_Heugten_Breurkes_2022/metadata.json": {
+   "sha1": "62633ede9935d37084bcd4967365e882b661b7ed",
+   "size": 1518
+  },
+  "van_Heugten_Breurkes_2022/metadata_publication.json": {
+   "sha1": "e26c4fd0f7c81c3db71fed35f27ec6d28fd70adf",
+   "size": 23277
+  },
+  "van_Heugten_Breurkes_2022/works_1.zip": {
+   "sha1": "1dfd460dce1f069bf11cd0051a124fb1bec58c33",
+   "size": 2933951
+  },
+  "van_Hoorn_2020/CITATION.txt": {
+   "sha1": "80ce6ab9ed775c63cd337376d1583ce522d589dd",
+   "size": 341
+  },
+  "van_Hoorn_2020/CITATION_collection.txt": {
+   "sha1": "dae491f455f9a07140875fd4598139e52de72ccf",
+   "size": 269
+  },
+  "van_Hoorn_2020/labels.csv": {
+   "sha1": "5b51d14acba96c90eb213bd902ec5876dff64512",
+   "size": 276079
+  },
+  "van_Hoorn_2020/metadata.json": {
+   "sha1": "1e35c32ff75379448b6f894ff0d28b4756c6f0a7",
+   "size": 2107
+  },
+  "van_Hoorn_2020/metadata_publication.json": {
+   "sha1": "de37f705f8d584b8db5e36d049a5b31f00a74451",
+   "size": 45304
+  },
+  "van_Hoorn_2020/works_1.zip": {
+   "sha1": "967cc92b4b28e7ff775b7d21098b4d6c588ec6ed",
+   "size": 11159847
+  },
+  "van_de_Schoot_2025/CITATION.txt": {
+   "sha1": "dafb9da7226cf8461a81ed3dd1131aec5f0e0869",
+   "size": 403
+  },
+  "van_de_Schoot_2025/labels.csv": {
+   "sha1": "553a2990854bcb37378f5fef5db57c10df629077",
+   "size": 1176812
+  },
+  "van_de_Schoot_2025/metadata.json": {
+   "sha1": "63aad3b418f3179d24009a993dd5bd612dc64317",
+   "size": 623
+  },
+  "van_de_Schoot_2025/metadata_publication.json": {
+   "sha1": "b4f651cfcca88df36ce9c2e558c9cc360cc5d5d7",
+   "size": 41471
+  },
+  "van_de_Schoot_2025/works_1.zip": {
+   "sha1": "b28934bac4405cc732cc5cd7ea7d66e12631b827",
+   "size": 50672221
+  },
+  "van_der_Valk_2021/CITATION.txt": {
+   "sha1": "e994e85e3e0a8781efb5f0ff6f3d3bdd0441a2a2",
+   "size": 440
+  },
+  "van_der_Valk_2021/labels.csv": {
+   "sha1": "c7a88f9dcdeeff60c7501166a42753da8b6d2b91",
+   "size": 60558
+  },
+  "van_der_Valk_2021/metadata.json": {
+   "sha1": "8933175c8950168120dd152195b23a1f001368cb",
+   "size": 702
+  },
+  "van_der_Valk_2021/metadata_publication.json": {
+   "sha1": "27004103cbccda74fe409562018783c46d79b771",
+   "size": 61671
+  },
+  "van_der_Valk_2021/works_1.zip": {
+   "sha1": "236dcb8688cfa98d361d448ad24aca14b5089b06",
+   "size": 2664408
+  },
+  "van_der_Waal_2022/CITATION.txt": {
+   "sha1": "4928b9355d41c0ed3c026601a02c9812019c27a5",
+   "size": 294
+  },
+  "van_der_Waal_2022/labels.csv": {
+   "sha1": "43724f8320b52629eddae86aa36040ce7b8881bd",
+   "size": 199323
+  },
+  "van_der_Waal_2022/metadata.json": {
+   "sha1": "93dbfb54bdf0f7eeccbbe1c799f8fefee1e72827",
+   "size": 1226
+  },
+  "van_der_Waal_2022/metadata_publication.json": {
+   "sha1": "d53e67a50ad81651b0272315ce59bd7ad02a14be",
+   "size": 23538
+  },
+  "van_der_Waal_2022/works_1.zip": {
+   "sha1": "b3f3c045bd42ee3ece6bf04caf996031c00b1ad8",
+   "size": 8025289
+  }
+ }
+}

@@ -38,12 +38,13 @@ def test_reused_migration_number_raises(tmp_path):
 
 
 def test_migrate_twice_applies_once_and_enables_vector(fresh_database):
-    assert migrate(fresh_database) == ["001_init.sql"]
+    repo = [p.name for p in migration_files()]
+    assert migrate(fresh_database) == repo
     assert migrate(fresh_database) == []
     with connect(fresh_database) as conn:
         assert conn.execute("SELECT extname FROM pg_extension WHERE extname = 'vector'").fetchone()
-        rows = conn.execute("SELECT filename FROM schema_migrations").fetchall()
-    assert rows == [("001_init.sql",)]
+        rows = conn.execute("SELECT filename FROM schema_migrations ORDER BY 1").fetchall()
+    assert [r[0] for r in rows] == repo
 
 
 def test_failed_migration_is_rolled_back_and_retried(fresh_database, tmp_path):
