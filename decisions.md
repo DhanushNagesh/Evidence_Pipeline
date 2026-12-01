@@ -160,7 +160,7 @@ once. Error messages and logs pass through a redactor because NCBI echoes a reje
 JSON error body and httpx logs full URLs at INFO (silenced to WARNING in the CLIs).
 
 ### D33 — What counts as a duplicate when labeling
-2026-11-30 · proposed, **needs Dhanush** · defensible
+2026-11-30 · accepted (Dhanush, 2026-12-01) · defensible
 A pair is a duplicate if both records are the same publication: two database copies of one
 article, or a preprint and its published version. Not duplicates: different papers by the same
 authors, a conference abstract and the full paper, and an erratum, comment, or retraction notice
