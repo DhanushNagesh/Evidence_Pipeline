@@ -262,3 +262,11 @@ def test_render_pair_marks_equal_and_different_fields():
     text = render_pair(row, width=120)
     assert "~ source_id" in text and "= title" in text
     assert " ..." in text  # long abstract truncated
+
+
+def test_predicate_veto_blocks_only_similarity_passes():
+    accepts = ev.predicate({"exact_doi": None, "fuzzy": 0.9}, veto=True)
+    assert not accepts({"fuzzy": 0.99}, True)
+    assert accepts({"fuzzy": 0.99}, False)
+    assert accepts({"exact_doi": 1.0, "fuzzy": 0.99}, True)
+    assert ev.predicate({"fuzzy": 0.9})({"fuzzy": 0.99}, True)  # no veto requested
