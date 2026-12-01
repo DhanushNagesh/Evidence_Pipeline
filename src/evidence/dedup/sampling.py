@@ -172,13 +172,14 @@ def hard_negative_pools(records: list[DedupRecord]) -> dict[str, list[Pair]]:
 
 
 def sample_hard_negatives(
-    records: list[DedupRecord],
+    pools: dict[str, list[Pair]],
     scores: dict[Pair, dict[str, float]],
     total: int,
     rng: random.Random,
     exclude: set[Pair],
 ) -> list[SampledPair]:
-    pools = {k: [p for p in v if p not in exclude] for k, v in hard_negative_pools(records).items()}
+    """Up to `total` pairs from the hard-negative pools, skipping pairs already sampled."""
+    pools = {k: [p for p in v if p not in exclude] for k, v in pools.items()}
     alloc = allocate({k: len(v) for k, v in pools.items()}, total)
     out, taken = [], set()
     for kind in HARD_KINDS:

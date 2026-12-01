@@ -31,6 +31,7 @@ from evidence.dedup.fuzzy import blocked_together, blocking_keys, title_score
 from evidence.dedup.label_cli import LABELS_PATH, SAMPLE_PATH, current_labels, read_jsonl
 from evidence.dedup.pipeline import EXACT_PASSES, load_config
 from evidence.dedup.records import fetch_records
+from evidence.dedup.sampling import hard_negative_pools
 from evidence.ingest import corpus
 from evidence.ingest.rawstore import RawStore
 from evidence.normalize.records import normalize_files
@@ -139,14 +140,19 @@ def hnsw_section(conn, passes, config) -> dict:
     }
 
 
-def hand_label_section(config) -> dict:
+def hand_label_section(config, records=None) -> dict:
     sample = read_jsonl(SAMPLE_PATH)
     labels = current_labels(LABELS_PATH)
+    pools = {k: len(v) for k, v in hard_negative_pools(records).items()} if records else None
     if not sample:
-        return {"status": "TBD: no sample drawn"}
+        return {"status": "TBD: no sample drawn", "hard_negative_pool_sizes": pools}
     answered = sum(1 for row in sample if row["pair_id"] in labels)
     if answered == 0:
-        return {"status": "TBD: not labeled yet", "sampled": len(sample)}
+        return {
+            "status": "TBD: not labeled yet",
+            "sampled": len(sample),
+            "hard_negative_pool_sizes": pools,
+        }
     candidates = [row for row in sample if row["design"] == "candidates"]
     rows, skipped = ev.labeled_pairs(candidates, labels)
     t_f, t_e = config.fuzzy.threshold, config.embed.threshold
@@ -186,6 +192,7 @@ def hand_label_section(config) -> dict:
             ]
             for name in ("fuzzy", "embed")
         },
+        "hard_negative_pool_sizes": pools,
         "hard_negatives": ev.hard_negative_table(
             sample, labels, rules | {"any": cumulative["exact+fuzzy+embed"]}
         ),
@@ -294,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
             "pairs_stored": {k: len(v) for k, v in sorted(passes.items())},
             "silver": silver_section(records, passes, config, args.min_precision),
             "hnsw": hnsw_section(conn, passes, config),
-            "hand_labels": hand_label_section(config),
+            "hand_labels": hand_label_section(config, records),
             "clusters": clusters_section(conn, records),
             "examples": examples_section(conn, records, passes, config),
         }

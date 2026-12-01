@@ -192,35 +192,46 @@ def bootstrap_ci(
 def hard_negative_table(
     sample: list[dict], labels: dict[str, str], accepts: dict[str, Callable[[Scores], bool]]
 ) -> dict:
-    """Per hard-negative kind: answers, which passes would merge them, and what that costs."""
+    """Per hard-negative kind: answers, which passes would merge them, and what that costs.
+
+    Counts every sampled pair matching a hard-negative rule (its `hard_kinds`), whether the
+    hard-negative design or the candidate design drew it. Unweighted counts.
+    """
     out: dict[str, dict] = {}
     any_pass = accepts["any"]
     for row in sample:
-        if row["design"] != "hard_negative":
-            continue
-        t = out.setdefault(
-            row["stratum"],
-            {
-                "sampled": 0,
-                "pool_size": row["stratum_size"],
-                "y": 0,
-                "n": 0,
-                "skip": 0,
-                "unlabeled": 0,
-                "flagged_by": defaultdict(int),
-                "false_merges": 0,
-                "missed_duplicates": 0,
-            },
+        kinds = row.get("hard_kinds") or (
+            [row["stratum"]] if row["design"] == "hard_negative" else []
         )
-        t["sampled"] += 1
-        answer = labels.get(row["pair_id"], "unlabeled")
-        t[answer] += 1
-        for name, fn in accepts.items():
-            if name != "any" and fn(row["scores"]):
-                t["flagged_by"][name] += 1
-        merged = any_pass(row["scores"])
-        t["false_merges"] += merged and answer == "n"
-        t["missed_duplicates"] += (not merged) and answer == "y"
+        for kind in kinds:
+            _tally(out, kind, row, labels, accepts, any_pass)
     for t in out.values():
         t["flagged_by"] = dict(t["flagged_by"])
     return out
+
+
+def _tally(out, kind, row, labels, accepts, any_pass) -> None:
+    t = out.setdefault(
+        kind,
+        {
+            "sampled": 0,
+            "drawn_as_hard_negative": 0,
+            "y": 0,
+            "n": 0,
+            "skip": 0,
+            "unlabeled": 0,
+            "flagged_by": defaultdict(int),
+            "false_merges": 0,
+            "missed_duplicates": 0,
+        },
+    )
+    t["sampled"] += 1
+    t["drawn_as_hard_negative"] += row["design"] == "hard_negative"
+    answer = labels.get(row["pair_id"], "unlabeled")
+    t[answer] += 1
+    for name, fn in accepts.items():
+        if name != "any" and fn(row["scores"]):
+            t["flagged_by"][name] += 1
+    merged = any_pass(row["scores"])
+    t["false_merges"] += merged and answer == "n"
+    t["missed_duplicates"] += (not merged) and answer == "y"

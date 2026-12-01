@@ -24,8 +24,10 @@ from pathlib import Path
 from evidence.config import PROJECT_ROOT
 from evidence.dedup.records import DedupRecord
 from evidence.dedup.sampling import (
+    HARD_KINDS,
     band_edges,
     candidate_scores,
+    hard_negative_pools,
     sample_candidates,
     sample_hard_negatives,
 )
@@ -77,8 +79,13 @@ def draw_sample(conn, fuzzy_cfg, embed_cfg, seed: int = SEED) -> list[dict]:
     embed_edges = band_edges(embed_cfg.floor, embed_cfg.threshold)
     picked = sample_candidates(scores, fuzzy_edges, embed_edges, TOTAL - HARD_NEGATIVES, EXACT, rng)
     shortfall = TOTAL - HARD_NEGATIVES - len(picked)
+    pools = hard_negative_pools(list(records.values()))
+    kinds_of: dict = {}
+    for kind in HARD_KINDS:
+        for p in pools[kind]:
+            kinds_of.setdefault(p, []).append(kind)
     picked += sample_hard_negatives(
-        list(records.values()),
+        pools,
         scores,
         HARD_NEGATIVES + shortfall,
         rng,
@@ -96,6 +103,8 @@ def draw_sample(conn, fuzzy_cfg, embed_cfg, seed: int = SEED) -> list[dict]:
                 "stratum": p.stratum,
                 "stratum_size": p.stratum_size,
                 "scores": p.scores,
+                # Hard-negative rules this pair matches, whichever design drew it.
+                "hard_kinds": kinds_of.get(p.pair, []),
                 "a": snapshot(a),
                 "b": snapshot(b),
             }
