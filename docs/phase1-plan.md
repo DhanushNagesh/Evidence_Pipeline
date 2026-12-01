@@ -12,12 +12,17 @@ Read with `docs/SPEC.md` (what), `docs/verification.md` (what's true today), and
    classifier needs labels from the review being screened, which contradicts "give it only the research question".
 3. **`criteria_met` becomes a list of `CriterionCheck`** (D4). Arbitrary-key dicts are not documented for Gemini
    structured output.
-4. **The "question" per review is the review paper's title**, plus its criteria text. SYNERGY+ has no separate
-   research-question field. Query variants (title / title + criteria) are compared on train, and one is frozen.
+4. **The "question" per review**: corrected after WP1. `reviews.csv` carries a research question for all 114
+   reviews (`reviews.research_question`). Query variants (research question, title, each with or without the
+   criteria) are compared on train, and one is frozen. Some titles are data-paper titles, so title-only is the weak
+   variant.
 5. **Dedup gets a free silver-standard set.** Europe PMC records carry `pmid`, so every PubMed↔Europe PMC pair that
    shares a PMID is a known duplicate. Hiding the IDs and running the fuzzy and embedding passes against these pairs
    measures recall at scale. The 200 hand-labeled pairs then focus on hard cases the silver set can't cover:
    preprint vs. journal version, conference abstract vs. paper, and same authors with different papers.
+6. **Recall is measured within the open-access pool** (D17, measured in WP1). The pool holds 41% of the experts'
+   included studies (`results/synergy_profile.json` → `totals.all.recall_ceiling`), so every recall number is
+   reported next to that ceiling.
 
 ## Repo layout for Phase 1
 
@@ -70,8 +75,9 @@ WP3 shares no files with WP1/2/4 after WP0, so it runs in parallel in its own wo
 
 ## LLM cost estimate (WP4), before any spend
 
-Assumptions to replace with measured values in WP1: ~1,480 records per review (168,948 / 114), so the
-23 test reviews hold ~34K records; ~1.0–1.2K input tokens and ~200 output tokens per call.
+Record counts were measured in WP1 (`results/synergy_profile.json`): the 23 test reviews have 33,000 pool records
+and the 8 dev reviews have 16,939. Token counts are still assumed: ~1.0–1.2K input and ~200 output per call. WP4
+replaces them with measured usage before any spend.
 
 | Run | Calls | gemini-2.5-flash-lite (Standard) |
 |---|---|---|

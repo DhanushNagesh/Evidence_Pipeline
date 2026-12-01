@@ -24,6 +24,20 @@ Accepting it is Dhanush's call. No session should pass `--ignore-legal` until he
 
 The original 26-review SYNERGY is still available with `SYNERGY_SET=synergy`.
 
+**Measured by WP1 (2026-11-30, data v3.0, package 2.2).** These replace the README-derived figures above wherever
+they differ. Source: `results/synergy_profile.json` (`totals`, `anomalies`) and D17–D22. The overseer recounted the
+export CSVs and the database independently, and the counts matched.
+- 114 benchmark reviews after the package's `MIN_INCLUSIONS = 3` rule (not 5 as in the table above). Split: 91 train
+  (8 of them dev), 23 test, with test identical to `synergy_dataset.TEST_SPLIT`.
+- 478,478 labeled (review, work) pairs with 10,679 included. The export (open access + valid abstract) keeps 168,969
+  pairs. The pool used for scoring has 168,951 pairs after dropping 18 untitled works (D22), and holds 4,399 included.
+- **Recall ceiling 0.4119**: only 41% of the experts' included studies are in the pool. 6,220 of the 6,280 dropped
+  includes are `not_open_access`. Every recall figure is recall within the pool and must be shown next to the
+  ceiling (D17).
+- `reviews.csv` has a **research question for all 114 reviews**, and it differs from the title in every one. This
+  replaces "title as the question" (phase1-plan item 4).
+- PMID coverage of included works is 0.2452 overall and 0.0 for all 8 dev reviews.
+
 ## 2. Embedding and reranker models (Hugging Face API, live)
 
 | Model ID | Params | License | Notes |
