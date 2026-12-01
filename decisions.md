@@ -113,3 +113,90 @@ digits, and bare PMCID digits get the `PMC` prefix. Normalizing in one place mea
 (PubMed, Europe PMC) produce identical join and dedup keys without agreeing on it separately. The cost: one
 malformed DOI in a source raises during ingest, and the ingest code must decide (drop the DOI, keep the record)
 explicitly. Not handled: percent-encoded DOIs copied from URLs.
+
+### D17 — Missing abstracts: score only the benchmark pool, report dropped includes as a recall ceiling
+2026-11-30 · proposed · defensible
+The SYNERGY+ export keeps a labeled work only if OpenAlex marks it open access and its cleaned abstract has at
+least 20 words or 100 characters. Every review's benchmark pool is that export minus untitled works (D22)
+(`benchmark_pool` view, `evidence.splits.load_pool`). Recall, WSS, nDCG, and confusion matrices use pool works only,
+with pool included works as the denominator. Included works outside the pool are not scored. They are reported per
+review, per split, per domain, and in total as a **recall ceiling** = pool included / all labeled included, with the
+drop reason (`not_open_access`, `no_valid_abstract`, `not_in_works`, `no_title`), in `results/synergy_profile.json`.
+The ceiling is low (`totals.all.recall_ceiling` there; almost all dropped includes are `not_open_access`), so any
+headline recall must be stated as recall within the pool, next to the ceiling of the reviews it covers.
+Why not title-only screening of the dropped works: the SYNERGY+ files carry no abstract at all for non-OA works
+(`anomalies.not_open_access_with_abstract_in_files` is 0), the official benchmark and other SYNERGY+ results use the
+export, so numbers stay comparable, and the dropped works are not missing at random (paywalled venues), so mixing
+title-only records into the pool would change the task. The cost: our recall is recall of the studies an abstract
+screener could see, not of the published review. The ceiling keeps that gap visible instead of hiding it.
+
+### D18 — SYNERGY+ ingest reads the raw files, and runs only after an accepted `synergy get`
+2026-11-30 · proposed · defensible
+`synergy get` is the only path that shows the dataset's legal note (abstracts must not be republished as
+plaintext). The package's Python API (`Dataset.iter()`, `to_frame()`) rebuilds plaintext abstracts without
+showing it, and acceptance is never stored. So `evidence.ingest.synergy` refuses to run until the CLI export's
+`metadata/review_metadata.csv` exists, and it reads the raw `labels.csv`/`works_*.zip` files: the CSV export
+lacks the works the filter dropped and the PMIDs, which the profile and D17 need. Ingest recomputes the export
+filter to get a drop reason per work, then checks its exported and included counts against the numbers `synergy get`
+wrote, per review, so a drift from the package's filter fails loudly. Abstracts live only in local Postgres and the
+gitignored `data/synergy/`; `results/` holds counts only. The review set is what `synergy get` wrote (the package
+drops reviews with fewer than `MIN_INCLUSIONS` = 3 exported includes).
+Review title, eligibility criteria, and research question come from `review_metadata.csv`, where `synergy get` lets
+the curated `reviews.csv` win over the raw JSON. The raw JSON truncates some subtitles and flattens criteria line
+breaks and numbering, which WP4's criteria parsing needs. `reviews.csv` has a **research question for every
+benchmark review** (`reviews.research_question`), which `docs/phase1-plan.md` item 4 assumed did not exist; WP2's
+query variants should include it. `Review` in `schemas.py` (WP0) has no field for it yet.
+Side effect to know: `import synergy_dataset` installs a process-wide `requests_cache` (24 h, JSON responses) and
+writes `synergy_cache.sqlite` to the working directory (gitignored). Don't import it in a process that does live HTTP.
+
+### D19 — Pin SYNERGY+ data by file checksums, not only a version string
+2026-11-30 · proposed · defensible
+The package downloads every data version into the same unversioned folder (`~/.synergy_dataset_source/
+synergy-dataset-plus/`) and replaces changed files, so `SYNERGY_DATA_VERSION = "3.0"` in code proves nothing
+about what is on disk. `data/synergy_plus_v3.0_manifest.json` (from the Dataverse v3.0 file listing: 620 files,
+size and SHA-1) is committed, and ingest checks every local file against it before loading. The package is pinned
+exactly (`synergy-dataset==2.2`) because it ships `TEST_SPLIT`. Dataverse v3.1 (2026-11-12) has the same files and
+SHA-1s as v3.0; only its preprint link changed. The simpler alternative, a version string alone, would let a re-run
+of `synergy get` under a newer package silently change the data.
+
+### D20 — Dev subset: systematic sample over (domain, size) of train reviews with TA labels
+2026-11-30 · proposed · defensible
+Rule (recorded verbatim in `data/splits.yaml`, seed 20261130): candidates are train reviews that have
+title/abstract-stage labels and at least 10 included records in the pool; sort them by (OpenAlex domain of the
+review paper, pool record count, key); take 8 by systematic sampling from a seeded start. Sorting before a fixed-step
+pick spreads the sample across domains and sizes in proportion (implicit stratification) without hand-built strata,
+which break down when a domain has one or two reviews. TA labels let WP4 report precision against the TA decision
+(D9). The 10-include floor keeps dev recall from moving in 33-point steps (a 3-include review). The simpler
+alternative, a seeded simple random sample of 8, can land all 8 in Health Sciences.
+`domain` is the OpenAlex domain of the review paper's primary topic. It is coarse (four values; software-engineering
+reviews land in Physical Sciences), `reviews.csv` has no domain column, and it is not necessarily the variable the
+official split was stratified on. None of the 8 dev reviews' `labels.csv` carry PMIDs (`totals.dev` in the profile).
+
+### D21 — SYNERGY+ storage shape and identifier policy
+2026-11-30 · proposed · defensible
+`records` holds every labeled work once, however many reviews screened it: identifiers, title, authors, year, journal.
+`review_records` holds one row per (review, work): both labels, `in_pool`, `drop_reason`, and the abstract (pool pairs
+only). Pool status and abstract are per pair because the package decides export from the copy of a work in that
+review's own files, and those copies differ: abstracts differ for some works (mostly Unicode hyphens and case, a few
+substantially) and pool status for a few (counts in `results/synergy_profile.json` under `anomalies.works_differing_*`).
+A single abstract per work would show a review text its export never had. Title/authors/year/journal never differed.
+`labels.csv` DOI/PMID do differ between reviews for some works; `records` keeps the copy with a title, then a PMID,
+then a DOI, then the alphabetically first review. The profile's PMID coverage uses each review's own labels.
+Identifiers: `labels.csv` stores PMIDs as `https://pubmed.ncbi.nlm.nih.gov/<digits>`, so the URL is stripped before
+`Record` validation. Per D16, a DOI that does not normalize to `10.` is set to NULL and counted
+(`anomalies.doi_invalid_nulled`); the record and its label stay, because the OpenAlex id is the join key.
+Percent-encoded DOIs are kept as is and counted (`anomalies.doi_percent_encoded_kept`).
+Loads go through temp staging tables and `INSERT ... ON CONFLICT DO UPDATE ... WHERE (cols) IS DISTINCT FROM
+(excluded cols)`, then delete rows no longer in the source, so a rerun on unchanged files writes zero rows (tested
+on synthetic data, and observed on the real load). The simpler alternative, truncate and reload, is also idempotent
+in content, but it rewrites every row each run and can't report what changed.
+
+### D22 — Untitled exported works leave the pool
+2026-11-30 · proposed · defensible, **needs Dhanush**
+Some works pass the package's export filter but have no title (`anomalies.exported_without_title_dropped`), mostly
+OpenAlex `paratext` items such as journal front matter. `Record.title` is required (WP0), and `load_pool` returns
+`Record`s, so these pairs get `drop_reason = 'no_title'` and stay out of the pool. All of them are excluded studies
+(`anomalies.exported_without_title_dropped_included` is 0), so recall and the recall ceiling are unchanged; pool sizes
+are slightly smaller than the package's export (`exported` vs `pool` in the profile). Ingest still checks the
+package's own counts (pool + untitled = export). The alternative is to make `Record.title` optional in `schemas.py`
+and keep the pool identical to the export; that is a WP0 schema change, so it is Dhanush's call.
