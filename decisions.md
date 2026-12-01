@@ -224,3 +224,18 @@ veto removed 57 accepted pairs, every one a false positive, and no true pair (no
 numbers are in-sample for this rule; the hand labels, drawn afterwards, are the out-of-sample
 check. Fragile: a publisher that re-registers an article under a new DOI, or a mistyped DOI in
 one source, splits a real duplicate.
+
+### D39 — Dedup labels: Claude labels all 200 pairs, Dhanush checks 50 blind
+2026-12-01 · accepted (Dhanush chose this on 2026-12-01) · defensible
+Claude (claude-opus-5-5) labeled all 200 sampled pairs from the fields shown in the labeling CLI,
+without pass scores, strata, or hard-case tags, with a one-line reason per answer
+(`data/labels/dedup_pairs_claude.jsonl`). Dhanush labels a seeded uniform-random 50 of them
+(`data/labels/dedup_check.txt`, drawn from the sample alone and committed before any label
+existed) without seeing Claude's answers. eval/dedup.py reports percent agreement and Cohen's
+kappa on those 50, estimates from Claude's labels (the labels of record unless Dhanush labels
+all 200), and estimates with his answers substituted where they exist. Claims must say
+"labeled by Claude, 50 checked by hand", never "200 hand-labeled pairs". Simpler and stronger
+alternative: Dhanush labels all 200 (about 1.5-2 h), which the CLI still supports (`--all`).
+Two judgment calls in Claude's labels that D33 does not settle: a Portuguese and an English
+version of one article are labeled duplicates, and one article that the publisher registered
+twice (identical text, two DOIs) is labeled a duplicate. D38's DOI veto splits the latter.
