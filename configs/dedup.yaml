@@ -1,0 +1,12 @@
+# Dedup pass parameters (WP3). A floor bounds which candidate pairs are stored (so the threshold
+# sweep can see below the threshold); a threshold decides which pairs are merged into clusters.
+# The thresholds are provisional until set from the silver-set sweep by the rule in decisions.md.
+fuzzy:
+  floor: 0.70
+  threshold: 0.95
+embed:
+  model: BAAI/bge-small-en-v1.5
+  k: 10
+  floor: 0.85
+  ef_search: 100
+  threshold: 0.97

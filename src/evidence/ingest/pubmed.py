@@ -60,6 +60,7 @@ class PubMedFetcher:
         email: str | None = None,
         batch_size: int = 500,
         client: PoliteClient | None = None,
+        offline: bool = False,
     ):
         if api_key is None and email is None:
             settings = get_settings()
@@ -70,6 +71,7 @@ class PubMedFetcher:
         self.email = email or None
         self.batch_size = batch_size
         self._client = client
+        self.offline = offline
         self.network_calls = 0
         self.store_hits = 0
 
@@ -79,6 +81,8 @@ class PubMedFetcher:
 
     @property
     def client(self) -> PoliteClient:
+        if self.offline:
+            raise FetchError("raw store miss in offline mode; run the fetch step first")
         if self._client is None:
             self._client = PoliteClient(TokenBucket(self.rate))
         return self._client
@@ -92,8 +96,9 @@ class PubMedFetcher:
         return params
 
     def _call(self, method: str, endpoint: str, params: dict) -> bytes:
+        client = self.client  # raises first in offline mode, so the counter stays honest
         self.network_calls += 1
-        resp = self.client.request(
+        resp = client.request(
             method,
             EUTILS + endpoint,
             params=params | self._identity() if method == "GET" else self._identity(),
