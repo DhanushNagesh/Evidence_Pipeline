@@ -1,8 +1,18 @@
 # WP4: Screening cascade (L2)
 
 You are the implementing session for **WP4**. Read `CLAUDE.md`, `docs/phase1-plan.md` (cost table), `decisions.md`
-(D3, D4, D8, D9, D10, D11), and `docs/verification.md` §4. WP0–WP2 are done: reviews, splits, retrieval scores, and
-`configs/frozen/retrieval.yaml` exist. Build only WP4, in the sub-steps below, in order.
+(D3, D4, D8, D9, D10, D11, D17–D22), and `docs/verification.md` §1 ("Measured by WP1") and §4. WP0–WP2 are done:
+reviews, splits, retrieval scores, and `configs/frozen/retrieval.yaml` exist. Build only WP4, in the sub-steps below,
+in order.
+
+Carried over from WP1:
+- Read data only through the `evidence.splits` loaders. The `benchmark_pool` view and the tables enforce no seal.
+- Each review has a `research_question` (D18); give it to the screener along with the criteria.
+- Recall is recall within the pool (D17). Show the recall ceiling next to it.
+- All 8 dev reviews have title/abstract labels (D20), so dev precision can also be reported against
+  `label_abstract_included` (D9).
+- Criteria text comes from `review_metadata.csv` and can carry raw-text artifacts, such as the stray citation
+  marker "17" in Butink_2023.
 
 ## 4a. LLM provider (no spend beyond a smoke test)
 - `llm/base.py`: `LLMProvider.generate(prompt_name, prompt_version, variables, schema: type[BaseModel]) -> (obj, CallTrace)`.
