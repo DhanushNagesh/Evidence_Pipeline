@@ -1,8 +1,14 @@
 """Hand-label candidate duplicate pairs, side by side, resumably.
 
-    uv run python -m evidence.dedup.label_cli sample   # once: draw the 200 pairs from Postgres
-    uv run python -m evidence.dedup.label_cli label    # label; quit any time, rerun to resume
-    uv run python -m evidence.dedup.label_cli status   # progress per stratum
+    uv run python -m evidence.dedup.label_cli sample        # once: draw the 200 pairs
+    uv run python -m evidence.dedup.label_cli check-sample  # once: draw the 50-pair check subset
+    uv run python -m evidence.dedup.label_cli label         # label; quit any time, rerun to resume
+    uv run python -m evidence.dedup.label_cli status        # progress
+
+Labeling protocol (D39): Claude labels all 200 pairs (data/labels/dedup_pairs_claude.jsonl,
+one reason per answer) and Dhanush labels a seeded random 50 of them blind, without seeing
+Claude's answers (data/labels/dedup_pairs.jsonl). When the check subset exists, `label` shows
+only those 50; `--all` shows every pair. eval/dedup.py reports the agreement between the two.
 
 The sample (data/labels/dedup_sample.jsonl) is drawn once with a fixed seed and stores a
 snapshot of both records' metadata, so the strata, scores, and shown fields never change.
@@ -38,6 +44,9 @@ from evidence.dedup.sampling import (
 LABELS_DIR = PROJECT_ROOT / "data" / "labels"
 SAMPLE_PATH = LABELS_DIR / "dedup_sample.jsonl"
 LABELS_PATH = LABELS_DIR / "dedup_pairs.jsonl"
+CLAUDE_LABELS_PATH = LABELS_DIR / "dedup_pairs_claude.jsonl"
+CHECK_PATH = LABELS_DIR / "dedup_check.txt"
+CHECK_N = 50
 SEED = 20261130
 TOTAL = 200
 HARD_CASES = 50
@@ -112,6 +121,19 @@ def draw_sample(conn, fuzzy_cfg, embed_cfg, seed: int = SEED) -> list[dict]:
             }
         )
     return rows
+
+
+def draw_check(sample: list[dict], n: int = CHECK_N, seed: int = SEED + 1) -> list[str]:
+    """A uniform random n of the sampled pair ids, in sample order. Depends on nothing but the
+    sample and the seed, so it cannot be steered by anyone's labels."""
+    chosen = set(random.Random(seed).sample(sorted(row["pair_id"] for row in sample), n))
+    return [row["pair_id"] for row in sample if row["pair_id"] in chosen]
+
+
+def read_check(path: Path = CHECK_PATH) -> list[str]:
+    if not path.exists():
+        return []
+    return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -274,9 +296,10 @@ def load_abstracts(sample: list[dict]) -> dict[str, str | None] | None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Hand-label candidate duplicate pairs.")
-    parser.add_argument("command", choices=["sample", "label", "status"])
+    parser.add_argument("command", choices=["sample", "check-sample", "label", "status"])
     parser.add_argument("--force", action="store_true", help="redraw the sample (no labels yet)")
     parser.add_argument("--revisit-skips", action="store_true", help="ask skipped pairs again")
+    parser.add_argument("--all", action="store_true", help="label all pairs, not the check subset")
     args = parser.parse_args(argv)
 
     if args.command == "sample":
@@ -304,11 +327,27 @@ def main(argv: list[str] | None = None) -> int:
     if not sample:
         print(f"no sample at {SAMPLE_PATH}; run the 'sample' command first")
         return 1
+    if args.command == "check-sample":
+        if CHECK_PATH.exists():
+            print(f"{CHECK_PATH} exists; the check subset is drawn once.")
+            return 1
+        CHECK_PATH.write_text("".join(p + "\n" for p in draw_check(sample)), encoding="utf-8")
+        print(f"wrote {CHECK_N} pair ids to {CHECK_PATH}")
+        return 0
+    check = set(read_check())
     if args.command == "status":
         labels = current_labels()
         print(json.dumps(status(sample, labels), indent=1))
-        print(f"answered {len(labels)} of {len(sample)}: {dict(Counter(labels.values()))}")
+        print(f"your answers: {len(labels)} of {len(sample)}: {dict(Counter(labels.values()))}")
+        if check:
+            done = sum(1 for p in check if p in labels)
+            print(f"check subset: {done} of {len(check)} answered")
+        # Counts only: Claude's answers stay hidden so the check stays blind.
+        print(f"Claude's answers: {len(current_labels(CLAUDE_LABELS_PATH))} of {len(sample)}")
         return 0
+    if check and not args.all:
+        sample = [row for row in sample if row["pair_id"] in check]
+        print(f"labeling the {len(sample)}-pair check subset (--all for every pair)")
     try:
         label_loop(
             sample,
