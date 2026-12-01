@@ -192,11 +192,12 @@ on synthetic data, and observed on the real load). The simpler alternative, trun
 in content, but it rewrites every row each run and can't report what changed.
 
 ### D22 — Untitled exported works leave the pool
-2026-11-30 · proposed · defensible, **needs Dhanush**
+2026-11-30 · accepted · defensible
 Some works pass the package's export filter but have no title (`anomalies.exported_without_title_dropped`), mostly
 OpenAlex `paratext` items such as journal front matter. `Record.title` is required (WP0), and `load_pool` returns
 `Record`s, so these pairs get `drop_reason = 'no_title'` and stay out of the pool. All of them are excluded studies
 (`anomalies.exported_without_title_dropped_included` is 0), so recall and the recall ceiling are unchanged; pool sizes
 are slightly smaller than the package's export (`exported` vs `pool` in the profile). Ingest still checks the
-package's own counts (pool + untitled = export). The alternative is to make `Record.title` optional in `schemas.py`
-and keep the pool identical to the export; that is a WP0 schema change, so it is Dhanush's call.
+package's own counts (pool + untitled = export). Rejected alternative: make `Record.title` optional in `schemas.py`
+and keep the pool identical to the export. Dhanush chose to keep untitled works out (2026-11-30), so `Record.title`
+stays required for every source.
