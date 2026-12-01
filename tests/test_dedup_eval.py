@@ -270,3 +270,21 @@ def test_predicate_veto_blocks_only_similarity_passes():
     assert accepts({"fuzzy": 0.99}, False)
     assert accepts({"exact_doi": 1.0, "fuzzy": 0.99}, True)
     assert ev.predicate({"fuzzy": 0.9})({"fuzzy": 0.99}, True)  # no veto requested
+
+
+def test_label_loop_shows_abstracts_from_lookup_not_the_sample(tmp_path):
+    sample = _sample_rows(1)
+    for side in ("a", "b"):
+        sample[0][side].pop("abstract")
+    shown = []
+    label_loop(
+        sample,
+        tmp_path / "l.jsonl",
+        ask=lambda _: "q",
+        show=shown.append,
+        width=120,
+        abstracts={"pubmed:0": "Looked up in Postgres."},
+    )
+    page = "\n".join(shown)
+    assert "Looked up in Postgres." in page and "(not in database)" in page
+    assert "abstract" not in sample[0]["a"]  # the sample rows themselves are not modified

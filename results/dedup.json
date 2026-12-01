@@ -1,7 +1,7 @@
 {
  "generated_by": "eval/dedup.py",
- "generated_at": "2026-12-01T07:22:52+00:00",
- "git_commit": "66951c4",
+ "generated_at": "2026-12-01T07:23:45+00:00",
+ "git_commit": "3fd722f",
  "config": {
   "fuzzy": {
    "floor": 0.7,
@@ -665,7 +665,8 @@
   "neighbor_recall_naive": 0.9895240858966918
  },
  "hand_labels": {
-  "status": "TBD: no sample drawn",
+  "status": "TBD: not labeled yet",
+  "sampled": 200,
   "hard_case_pool_sizes": {
    "same_author_year": 73037,
    "conference_vs_journal": 0,

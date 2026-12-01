@@ -13,7 +13,8 @@ from evidence.dedup.records import DedupRecord, Pair
 
 SOURCE_PRIORITY = {"pubmed": 0, "europepmc": 1}
 # DOI prefixes of preprint servers: bioRxiv/medRxiv, Research Square, SSRN, Preprints.org,
-# OSF, arXiv. A preprint has its own DOI, so a DOI mismatch says nothing about it (D33, D38).
+# OSF, arXiv, Authorea. A preprint has its own DOI, so a DOI mismatch says nothing about it
+# (D33, D38).
 PREPRINT_DOI_PREFIXES = (
     "10.1101/",
     "10.21203/",
@@ -21,6 +22,7 @@ PREPRINT_DOI_PREFIXES = (
     "10.20944/",
     "10.31219/",
     "10.48550/",
+    "10.22541/",
 )
 
 
