@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from evidence.config import PROJECT_ROOT
 from evidence.dedup import embed as embed_pass
-from evidence.dedup.cluster import cluster
+from evidence.dedup.cluster import cluster, doi_conflict
 from evidence.dedup.exact import exact_pairs
 from evidence.dedup.fuzzy import fuzzy_pairs
 from evidence.dedup.records import DedupRecord, Pair, fetch_records
@@ -95,16 +95,26 @@ def sync_pairs(conn: psycopg.Connection, pass_name: str, pairs: dict[Pair, float
     return {"pairs": len(pairs)} | counts
 
 
-def accepted_pairs(conn: psycopg.Connection, config: DedupConfig) -> set[Pair]:
-    """Pairs merged into clusters: every exact pair, and fuzzy/embed pairs at or above threshold."""
+def accepted_pairs(
+    conn: psycopg.Connection, config: DedupConfig, records: list[DedupRecord]
+) -> tuple[set[Pair], int]:
+    """Pairs merged into clusters, and how many the DOI-conflict veto removed.
+
+    Every exact pair is accepted. A fuzzy or embedding pair at or above its threshold is
+    accepted unless the two records carry different DOIs and neither is a preprint (D38).
+    """
+    by_id = {r.id: r for r in records}
     rows = conn.execute(
-        "SELECT record_a, record_b FROM dedup_pairs"
+        "SELECT record_a, record_b, pass FROM dedup_pairs"
         " WHERE pass = ANY(%s)"
         " OR (pass = 'fuzzy' AND score >= %s)"
         " OR (pass = 'embed' AND score >= %s)",
         (list(EXACT_PASSES), config.fuzzy.threshold, config.embed.threshold),
     ).fetchall()
-    return {(a, b) for a, b in rows}
+    exact = {(a, b) for a, b, p in rows if p in EXACT_PASSES}
+    similar = {(a, b) for a, b, p in rows if p not in EXACT_PASSES} - exact
+    vetoed = {(a, b) for a, b in similar if doi_conflict(by_id[a], by_id[b])}
+    return exact | (similar - vetoed), len(vetoed)
 
 
 def sync_clusters(conn: psycopg.Connection, assignment: dict[int, tuple[int, bool]]) -> dict:
@@ -169,7 +179,9 @@ def run(
         )
         report["embed"] = sync_pairs(conn, "embed", neighbors)
         log.info("embed: %s", report["embed"])
-    report["clusters"] = sync_clusters(conn, cluster(records, accepted_pairs(conn, config)))
+    accepted, vetoed = accepted_pairs(conn, config, records)
+    report["clusters"] = sync_clusters(conn, cluster(records, accepted))
+    report["clusters"]["vetoed_doi_conflict"] = vetoed
     log.info("clusters: %s", report["clusters"])
     changes = sum(
         v.get("inserted", 0) + v.get("updated", 0) + v.get("deleted", 0) + v.get("embedded", 0)
@@ -185,6 +197,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-embed", action="store_true", help="skip the embedding pass")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s")
+    # Hugging Face Hub logs every model-file request through httpx2 at INFO.
+    for name in ("httpx", "httpx2", "httpcore"):
+        logging.getLogger(name).setLevel(logging.WARNING)
     from evidence.db import connect, migrate
 
     config = load_config()

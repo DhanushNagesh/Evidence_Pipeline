@@ -1,0 +1,818 @@
+{
+ "generated_by": "eval/dedup.py",
+ "generated_at": "2026-12-01T07:22:52+00:00",
+ "git_commit": "66951c4",
+ "config": {
+  "fuzzy": {
+   "floor": 0.7,
+   "threshold": 0.92
+  },
+  "embed": {
+   "model": "BAAI/bge-small-en-v1.5",
+   "k": 10,
+   "floor": 0.85,
+   "ef_search": 100,
+   "threshold": 0.98
+  }
+ },
+ "corpus": {
+  "queries": {
+   "pubmed": {
+    "term": "(\"robotic surgical procedures\"[MeSH] OR \"da Vinci\"[tiab])",
+    "mindate": "2025/01/01",
+    "maxdate": "2025/12/31",
+    "datetype": "pdat"
+   },
+   "europepmc": {
+    "query": "(KW:\"Robotic Surgical Procedures\" OR TITLE_ABS:\"da vinci\") AND PUB_YEAR:2025",
+    "page_size": 500
+   }
+  },
+  "fetch": {
+   "pubmed_hits": 4410,
+   "pubmed_missing_pmids": 0,
+   "europepmc_hits": 3922,
+   "europepmc_records_fetched": 3922,
+   "network_calls": 0
+  },
+  "normalize": {
+   "seen": {
+    "pubmed": 4410,
+    "europepmc": 3922
+   },
+   "kept": {
+    "pubmed": 4410,
+    "europepmc": 3922
+   },
+   "rejected": 0,
+   "rejected_by_reason": {},
+   "doi_dropped": 0,
+   "pmcid_dropped": 0,
+   "year_dropped": 0,
+   "title_from_fallback": 0,
+   "duplicate_source_id": 0
+  },
+  "records": {
+   "pubmed": 4410,
+   "europepmc": 3922
+  },
+  "with_pmid": {
+   "pubmed": 4410,
+   "europepmc": 3901
+  },
+  "with_doi": {
+   "pubmed": 4364,
+   "europepmc": 3877
+  },
+  "with_abstract": {
+   "pubmed": 4374,
+   "europepmc": 3887
+  }
+ },
+ "pairs_stored": {
+  "embed": 49923,
+  "exact_doi": 3773,
+  "exact_pmid": 3819,
+  "fuzzy": 4039
+ },
+ "silver": {
+  "domain_records": 8311,
+  "positive_pairs": 3819,
+  "thresholds_used": {
+   "fuzzy": 0.92,
+   "embed": 0.98
+  },
+  "per_pass": {
+   "exact_doi": {
+    "predicted": 3773,
+    "tp": 3773,
+    "fp": 0,
+    "fn": 46,
+    "precision": 1.0,
+    "recall": 0.9879549620319455
+   },
+   "fuzzy": {
+    "predicted": 3850,
+    "tp": 3819,
+    "fp": 31,
+    "fn": 0,
+    "precision": 0.9919480519480519,
+    "recall": 1.0
+   },
+   "embed": {
+    "predicted": 3856,
+    "tp": 3819,
+    "fp": 37,
+    "fn": 0,
+    "precision": 0.9904045643153527,
+    "recall": 1.0
+   }
+  },
+  "candidates_at_floor": {
+   "fuzzy": {
+    "predicted": 4017,
+    "tp": 3819,
+    "fp": 198,
+    "fn": 0,
+    "precision": 0.9507094846900672,
+    "recall": 1.0
+   },
+   "embed": {
+    "predicted": 49706,
+    "tp": 3819,
+    "fp": 45887,
+    "fn": 0,
+    "precision": 0.07683177081237677,
+    "recall": 1.0
+   }
+  },
+  "blocking_recall": 1.0,
+  "cumulative_id_blind": [
+   {
+    "passes": [
+     "exact_doi"
+    ],
+    "pairwise": {
+     "predicted": 3773,
+     "tp": 3773,
+     "fp": 0,
+     "fn": 46,
+     "precision": 1.0,
+     "recall": 0.9879549620319455
+    },
+    "after_union_find": {
+     "predicted": 3773,
+     "tp": 3773,
+     "fp": 0,
+     "fn": 46,
+     "precision": 1.0,
+     "recall": 0.9879549620319455
+    }
+   },
+   {
+    "passes": [
+     "exact_doi",
+     "fuzzy"
+    ],
+    "pairwise": {
+     "predicted": 3850,
+     "tp": 3819,
+     "fp": 31,
+     "fn": 0,
+     "precision": 0.9919480519480519,
+     "recall": 1.0
+    },
+    "after_union_find": {
+     "predicted": 3858,
+     "tp": 3819,
+     "fp": 39,
+     "fn": 0,
+     "precision": 0.9898911353032659,
+     "recall": 1.0
+    }
+   },
+   {
+    "passes": [
+     "exact_doi",
+     "fuzzy",
+     "embed"
+    ],
+    "pairwise": {
+     "predicted": 3876,
+     "tp": 3819,
+     "fp": 57,
+     "fn": 0,
+     "precision": 0.9852941176470589,
+     "recall": 1.0
+    },
+    "after_union_find": {
+     "predicted": 3908,
+     "tp": 3819,
+     "fp": 89,
+     "fn": 0,
+     "precision": 0.9772262026612077,
+     "recall": 1.0
+    }
+   }
+  ],
+  "with_doi_veto": {
+   "passes": [
+    "exact_doi",
+    "fuzzy",
+    "embed"
+   ],
+   "pairs_vetoed": 57,
+   "pairwise": {
+    "predicted": 3819,
+    "tp": 3819,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "after_union_find": {
+    "predicted": 3819,
+    "tp": 3819,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  "sweep": {
+   "fuzzy": [
+    {
+     "threshold": 0.7,
+     "predicted": 4017,
+     "tp": 3819,
+     "fp": 198,
+     "fn": 0,
+     "precision": 0.9507094846900672,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.71,
+     "predicted": 4003,
+     "tp": 3819,
+     "fp": 184,
+     "fn": 0,
+     "precision": 0.9540344741443917,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.72,
+     "predicted": 3993,
+     "tp": 3819,
+     "fp": 174,
+     "fn": 0,
+     "precision": 0.9564237415477085,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.73,
+     "predicted": 3977,
+     "tp": 3819,
+     "fp": 158,
+     "fn": 0,
+     "precision": 0.9602715614785013,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.74,
+     "predicted": 3952,
+     "tp": 3819,
+     "fp": 133,
+     "fn": 0,
+     "precision": 0.9663461538461539,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.75,
+     "predicted": 3951,
+     "tp": 3819,
+     "fp": 132,
+     "fn": 0,
+     "precision": 0.9665907365223994,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.76,
+     "predicted": 3951,
+     "tp": 3819,
+     "fp": 132,
+     "fn": 0,
+     "precision": 0.9665907365223994,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.77,
+     "predicted": 3935,
+     "tp": 3819,
+     "fp": 116,
+     "fn": 0,
+     "precision": 0.9705209656925031,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.78,
+     "predicted": 3933,
+     "tp": 3819,
+     "fp": 114,
+     "fn": 0,
+     "precision": 0.9710144927536232,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.79,
+     "predicted": 3925,
+     "tp": 3819,
+     "fp": 106,
+     "fn": 0,
+     "precision": 0.9729936305732484,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.8,
+     "predicted": 3925,
+     "tp": 3819,
+     "fp": 106,
+     "fn": 0,
+     "precision": 0.9729936305732484,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.81,
+     "predicted": 3921,
+     "tp": 3819,
+     "fp": 102,
+     "fn": 0,
+     "precision": 0.9739862280030605,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.82,
+     "predicted": 3909,
+     "tp": 3819,
+     "fp": 90,
+     "fn": 0,
+     "precision": 0.9769762087490407,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.83,
+     "predicted": 3905,
+     "tp": 3819,
+     "fp": 86,
+     "fn": 0,
+     "precision": 0.97797695262484,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.84,
+     "predicted": 3904,
+     "tp": 3819,
+     "fp": 85,
+     "fn": 0,
+     "precision": 0.9782274590163934,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.85,
+     "predicted": 3904,
+     "tp": 3819,
+     "fp": 85,
+     "fn": 0,
+     "precision": 0.9782274590163934,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.86,
+     "predicted": 3898,
+     "tp": 3819,
+     "fp": 79,
+     "fn": 0,
+     "precision": 0.9797331965110313,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.87,
+     "predicted": 3886,
+     "tp": 3819,
+     "fp": 67,
+     "fn": 0,
+     "precision": 0.9827586206896551,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.88,
+     "predicted": 3882,
+     "tp": 3819,
+     "fp": 63,
+     "fn": 0,
+     "precision": 0.9837712519319938,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.89,
+     "predicted": 3882,
+     "tp": 3819,
+     "fp": 63,
+     "fn": 0,
+     "precision": 0.9837712519319938,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.9,
+     "predicted": 3874,
+     "tp": 3819,
+     "fp": 55,
+     "fn": 0,
+     "precision": 0.9858027878162107,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.91,
+     "predicted": 3862,
+     "tp": 3819,
+     "fp": 43,
+     "fn": 0,
+     "precision": 0.9888658726048679,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.92,
+     "predicted": 3850,
+     "tp": 3819,
+     "fp": 31,
+     "fn": 0,
+     "precision": 0.9919480519480519,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.93,
+     "predicted": 3850,
+     "tp": 3819,
+     "fp": 31,
+     "fn": 0,
+     "precision": 0.9919480519480519,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.94,
+     "predicted": 3846,
+     "tp": 3819,
+     "fp": 27,
+     "fn": 0,
+     "precision": 0.9929797191887676,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.95,
+     "predicted": 3842,
+     "tp": 3819,
+     "fp": 23,
+     "fn": 0,
+     "precision": 0.9940135346173867,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.96,
+     "predicted": 3838,
+     "tp": 3819,
+     "fp": 19,
+     "fn": 0,
+     "precision": 0.995049504950495,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.97,
+     "predicted": 3838,
+     "tp": 3819,
+     "fp": 19,
+     "fn": 0,
+     "precision": 0.995049504950495,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.98,
+     "predicted": 3838,
+     "tp": 3819,
+     "fp": 19,
+     "fn": 0,
+     "precision": 0.995049504950495,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.99,
+     "predicted": 3829,
+     "tp": 3819,
+     "fp": 10,
+     "fn": 0,
+     "precision": 0.9973883520501436,
+     "recall": 1.0
+    },
+    {
+     "threshold": 1.0,
+     "predicted": 3825,
+     "tp": 3819,
+     "fp": 6,
+     "fn": 0,
+     "precision": 0.9984313725490196,
+     "recall": 1.0
+    }
+   ],
+   "embed": [
+    {
+     "threshold": 0.85,
+     "predicted": 49706,
+     "tp": 3819,
+     "fp": 45887,
+     "fn": 0,
+     "precision": 0.07683177081237677,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.86,
+     "predicted": 44984,
+     "tp": 3819,
+     "fp": 41165,
+     "fn": 0,
+     "precision": 0.08489685221412058,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.87,
+     "predicted": 39133,
+     "tp": 3819,
+     "fp": 35314,
+     "fn": 0,
+     "precision": 0.09759026908236015,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.88,
+     "predicted": 33043,
+     "tp": 3819,
+     "fp": 29224,
+     "fn": 0,
+     "precision": 0.1155766728202645,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.89,
+     "predicted": 26717,
+     "tp": 3819,
+     "fp": 22898,
+     "fn": 0,
+     "precision": 0.1429426956619381,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.9,
+     "predicted": 20756,
+     "tp": 3819,
+     "fp": 16937,
+     "fn": 0,
+     "precision": 0.18399498940065523,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.91,
+     "predicted": 15214,
+     "tp": 3819,
+     "fp": 11395,
+     "fn": 0,
+     "precision": 0.25101879847508873,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.92,
+     "predicted": 10929,
+     "tp": 3819,
+     "fp": 7110,
+     "fn": 0,
+     "precision": 0.3494372769695306,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.93,
+     "predicted": 7932,
+     "tp": 3819,
+     "fp": 4113,
+     "fn": 0,
+     "precision": 0.48146747352496216,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.94,
+     "predicted": 6058,
+     "tp": 3819,
+     "fp": 2239,
+     "fn": 0,
+     "precision": 0.6304060746120832,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.95,
+     "predicted": 4839,
+     "tp": 3819,
+     "fp": 1020,
+     "fn": 0,
+     "precision": 0.7892126472411656,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.96,
+     "predicted": 4260,
+     "tp": 3819,
+     "fp": 441,
+     "fn": 0,
+     "precision": 0.8964788732394366,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.97,
+     "predicted": 3946,
+     "tp": 3819,
+     "fp": 127,
+     "fn": 0,
+     "precision": 0.9678155093765839,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.98,
+     "predicted": 3856,
+     "tp": 3819,
+     "fp": 37,
+     "fn": 0,
+     "precision": 0.9904045643153527,
+     "recall": 1.0
+    },
+    {
+     "threshold": 0.99,
+     "predicted": 3829,
+     "tp": 3818,
+     "fp": 11,
+     "fn": 1,
+     "precision": 0.997127187255158,
+     "recall": 0.9997381513485205
+    },
+    {
+     "threshold": 1.0,
+     "predicted": 1560,
+     "tp": 1560,
+     "fp": 0,
+     "fn": 2259,
+     "precision": 1.0,
+     "recall": 0.408483896307934
+    }
+   ]
+  },
+  "selection_rule": "lowest threshold with precision >= 0.99 there and above",
+  "selected_thresholds": {
+   "fuzzy": 0.92,
+   "embed": 0.98
+  }
+ },
+ "hnsw": {
+  "k": 10,
+  "floor": 0.85,
+  "ef_search": 100,
+  "exact_slots": 68920,
+  "missed_strict": 5,
+  "missed_tie": 717,
+  "neighbor_recall_strict": 0.9999274521183982,
+  "neighbor_recall_naive": 0.9895240858966918
+ },
+ "hand_labels": {
+  "status": "TBD: no sample drawn",
+  "hard_case_pool_sizes": {
+   "same_author_year": 73037,
+   "conference_vs_journal": 0,
+   "erratum_or_comment": 6,
+   "preprint_vs_published": 20
+  }
+ },
+ "clusters": {
+  "records": 8332,
+  "clusters": 4503,
+  "records_removed_as_duplicates": 3829,
+  "size_distribution": {
+   "1": 684,
+   "2": 3809,
+   "3": 10
+  },
+  "largest": [
+   {
+    "size": 3,
+    "canonical_title": "Single-port robotic-assisted wet colostomy after total pelvic exenteration: a feasibility video report."
+   },
+   {
+    "size": 3,
+    "canonical_title": "Assessing effectiveness and skill transferability in multi-platform simulated training for robotic surgical skills: a systematic review."
+   },
+   {
+    "size": 3,
+    "canonical_title": "Segmental 3D image-guided robot-assisted partial nephrectomy (3D-IGRAPN) in selected cases of localized renal urothelial carcinoma."
+   },
+   {
+    "size": 3,
+    "canonical_title": "Da Vinci 5 in transoral robotic surgery: first impression."
+   },
+   {
+    "size": 3,
+    "canonical_title": "Evaluating the learning curve in robot-assisted laparoscopic total hysterectomy: single-port versus multi-port Da Vinci platforms."
+   }
+  ]
+ },
+ "examples": {
+  "fuzzy_match": {
+   "a": {
+    "source_id": "pubmed:39996915",
+    "title": "Salvage Ultrasound-Guided Robot-Assisted Video-Endoscopic Inguinal Lymphadenectomy (RAVEIL) as a Metastasis-Directed Therapy (MDT) in Oligoprogressive Metastatic Castration-Resistant Prostate Cancer (mCRPC): A Case Report and Review of the Literature.",
+    "title_key": "salvage ultrasound guided robot assisted video endoscopic inguinal lymphadenectomy raveil as a metastasis directed therapy mdt in oligoprogressive metastatic castration resistant prostate cancer mcrpc a case report and review of the literature"
+   },
+   "b": {
+    "source_id": "europepmc:PPR:PPR967015",
+    "title": "Salvage Ultrasound-Guided Robot-Assisted Video-Endoscopic Inguinal Lymphadenectomy (RAVEIL) as Metastasis-Directed Therapy (MDT) in Oligoprogressive Metastatic Castration- Resistant Prostate Cancer (mCRPC): A Case Report and Review of the Literature",
+    "title_key": "salvage ultrasound guided robot assisted video endoscopic inguinal lymphadenectomy raveil as metastasis directed therapy mdt in oligoprogressive metastatic castration resistant prostate cancer mcrpc a case report and review of the literature"
+   },
+   "rapidfuzz_ratio": 0.9959,
+   "threshold": 0.92,
+   "first_authors": [
+    "Drobot",
+    "Drobot"
+   ],
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  "blocking_key": {
+   "record": "pubmed:39996915",
+   "keys": [
+    "t:salvage ultrasound guided",
+    "s:drobot"
+   ],
+   "block_size_for_first_key": 3,
+   "pairs_compared_in_block": 3,
+   "pairs_without_blocking": 34706946
+  },
+  "three_record_cluster": {
+   "canonical": "pubmed:41602367",
+   "members": [
+    {
+     "source_id": "pubmed:41602367",
+     "title": "Single-port robotic-assisted wet colostomy after total pelvic exenteration: a feasibility video report.",
+     "pmid": "41602367",
+     "doi": "10.3389/fonc.2025.1698531",
+     "abstract_chars": 1709
+    },
+    {
+     "source_id": "europepmc:PPR:PPR1189164",
+     "title": "Single-Port Robotic-Assisted Wet Colostomy After Total Pelvic Exenteration: A Feasibility Video Report.",
+     "pmid": null,
+     "doi": "10.22541/au.173917794.43070685/v1",
+     "abstract_chars": 701
+    },
+    {
+     "source_id": "europepmc:MED:41602367",
+     "title": "Single-port robotic-assisted wet colostomy after total pelvic exenteration: a feasibility video report.",
+     "pmid": "41602367",
+     "doi": "10.3389/fonc.2025.1698531",
+     "abstract_chars": 1703
+    }
+   ],
+   "pairs": [
+    {
+     "a": "pubmed:41602367",
+     "b": "europepmc:PPR:PPR1189164",
+     "pass": "embed",
+     "score": 0.984638
+    },
+    {
+     "a": "pubmed:41602367",
+     "b": "europepmc:MED:41602367",
+     "pass": "embed",
+     "score": 0.998857
+    },
+    {
+     "a": "europepmc:PPR:PPR1189164",
+     "b": "europepmc:MED:41602367",
+     "pass": "embed",
+     "score": 0.984632
+    },
+    {
+     "a": "pubmed:41602367",
+     "b": "europepmc:MED:41602367",
+     "pass": "exact_doi",
+     "score": 1.0
+    },
+    {
+     "a": "pubmed:41602367",
+     "b": "europepmc:MED:41602367",
+     "pass": "exact_pmid",
+     "score": 1.0
+    },
+    {
+     "a": "pubmed:41602367",
+     "b": "europepmc:PPR:PPR1189164",
+     "pass": "fuzzy",
+     "score": 1.0
+    },
+    {
+     "a": "pubmed:41602367",
+     "b": "europepmc:MED:41602367",
+     "pass": "fuzzy",
+     "score": 1.0
+    },
+    {
+     "a": "europepmc:PPR:PPR1189164",
+     "b": "europepmc:MED:41602367",
+     "pass": "fuzzy",
+     "score": 1.0
+    }
+   ]
+  }
+ }
+}

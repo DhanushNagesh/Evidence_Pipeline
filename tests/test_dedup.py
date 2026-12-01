@@ -146,3 +146,34 @@ def test_exact_neighbor_pairs_matches_brute_force():
         want |= {pair(ids[i], ids[j]) for j in order}
     assert set(got) == want
     assert all(v >= 0.5 for v in exact_neighbor_pairs(ids, m, k=3, floor=0.5).values())
+
+
+def test_ann_misses_separates_ties_from_real_misses():
+    from evidence.dedup.embed import ann_misses
+
+    exact = {1: [(2, 0.99), (3, 0.95), (4, 0.90)]}
+    # Returned 2 and 5; 5 ties with 4 at 0.90 (fine), but 3 at 0.95 was really missed.
+    approx = {1: [(2, 0.99), (5, 0.90)]}
+    assert ann_misses(exact, approx, floor=0.85) == {
+        "exact_slots": 3,
+        "missed_strict": 1,
+        "missed_tie": 1,
+    }
+    assert ann_misses(exact, approx, floor=0.92)["exact_slots"] == 2
+
+
+def test_doi_conflict_vetoes_different_articles_but_not_preprints():
+    from evidence.dedup.cluster import doi_conflict
+
+    s3_left = rec(1, doi="10.1510/mmcts.2025.064")
+    s3_right = rec(2, doi="10.1510/mmcts.2025.063")
+    assert doi_conflict(s3_left, s3_right)
+    assert not doi_conflict(s3_left, rec(3, doi="10.1510/mmcts.2025.064"))  # same DOI
+    assert not doi_conflict(s3_left, rec(4, doi=None))  # nothing to compare
+    preprint = rec(5, source="europepmc", doi="10.1101/2025.01.01.25300000")
+    preprint.source_id = "europepmc:PPR:PPR1"
+    assert not doi_conflict(s3_left, preprint)
+    assert not doi_conflict(s3_left, rec(6, doi="10.21203/rs.3.rs-1/v1"))  # Research Square
+    assert not doi_conflict(s3_left, rec(7, doi="10.9/x", pub_types=["Preprint"]))
+    snapshot = {"doi": "10.9/y", "source_id": "pubmed:8", "pub_types": []}
+    assert doi_conflict(snapshot, {"doi": "10.9/z", "source_id": "pubmed:9", "pub_types": []})

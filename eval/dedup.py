@@ -25,8 +25,8 @@ from datetime import UTC, datetime
 from evidence.config import PROJECT_ROOT
 from evidence.db import connect
 from evidence.dedup import evaluate as ev
-from evidence.dedup.cluster import cluster
-from evidence.dedup.embed import exact_neighbor_pairs, load_vectors
+from evidence.dedup.cluster import cluster, doi_conflict
+from evidence.dedup.embed import ann_misses, exact_neighbors, hnsw_neighbors, load_vectors
 from evidence.dedup.fuzzy import blocked_together, blocking_keys, title_score
 from evidence.dedup.label_cli import LABELS_PATH, SAMPLE_PATH, current_labels, read_jsonl
 from evidence.dedup.pipeline import EXACT_PASSES, load_config
@@ -99,6 +99,11 @@ def silver_section(records, passes, config, min_precision) -> dict:
                 "after_union_find": ev.pr(ev.cluster_pairs(clusters), positives, domain),
             }
         )
+    # As the pipeline merges (D38): fuzzy/embed pairs whose records have conflicting DOIs are
+    # dropped. Not ID-blind (it reads DOIs), so reported separately from the passes above.
+    similar = accepted["fuzzy"] | accepted["embed"]
+    vetoed = {p for p in similar if doi_conflict(by_id[p[0]], by_id[p[1]])}
+    deployed = accepted["exact_doi"] | (similar - vetoed)
     blocked = sum(blocked_together(by_id[a], by_id[b]) for a, b in positives)
     return {
         "domain_records": len(domain),
@@ -115,6 +120,14 @@ def silver_section(records, passes, config, min_precision) -> dict:
         },
         "blocking_recall": ev.ratio(blocked, len(positives)),
         "cumulative_id_blind": cumulative,
+        "with_doi_veto": {
+            "passes": ["exact_doi", "fuzzy", "embed"],
+            "pairs_vetoed": len(vetoed),
+            "pairwise": ev.pr(deployed, positives, domain),
+            "after_union_find": ev.pr(
+                ev.cluster_pairs(cluster(records, deployed)), positives, domain
+            ),
+        },
         "sweep": sweeps,
         "selection_rule": f"lowest threshold with precision >= {min_precision} there and above",
         "selected_thresholds": {
@@ -127,16 +140,20 @@ def hnsw_section(conn, passes, config) -> dict:
     ids, matrix = load_vectors(conn)
     if matrix is None:
         return {"status": "no embeddings"}
-    exact = exact_neighbor_pairs(ids, matrix, config.embed.k, config.embed.floor)
-    stored = set(passes.get("embed", {}))
+    k, floor = config.embed.k, config.embed.floor
+    misses = ann_misses(
+        exact_neighbors(ids, matrix, k), hnsw_neighbors(conn, k, config.embed.ef_search), floor
+    )
+    slots = misses["exact_slots"]
     return {
-        "k": config.embed.k,
-        "floor": config.embed.floor,
+        "k": k,
+        "floor": floor,
         "ef_search": config.embed.ef_search,
-        "exact_pairs": len(exact),
-        "hnsw_pairs": len(stored),
-        "exact_pairs_found_by_hnsw": len(stored & set(exact)),
-        "neighbor_recall": ev.ratio(len(stored & set(exact)), len(exact)),
+        **misses,
+        "neighbor_recall_strict": ev.ratio(slots - misses["missed_strict"], slots),
+        "neighbor_recall_naive": ev.ratio(
+            slots - misses["missed_strict"] - misses["missed_tie"], slots
+        ),
     }
 
 
@@ -166,6 +183,10 @@ def hand_label_section(config, records=None) -> dict:
         "exact": ev.predicate(exact),
         "exact+fuzzy": ev.predicate(exact | {"fuzzy": t_f}),
         "exact+fuzzy+embed": ev.predicate(exact | {"fuzzy": t_f, "embed": t_e}),
+        # What the pipeline merges (D38).
+        "exact+fuzzy+embed, DOI veto": ev.predicate(
+            exact | {"fuzzy": t_f, "embed": t_e}, veto=True
+        ),
     }
     per_stratum = defaultdict(Counter)
     for r in rows:
@@ -194,7 +215,7 @@ def hand_label_section(config, records=None) -> dict:
         },
         "hard_case_pool_sizes": pools,
         "hard_cases": ev.hard_case_table(
-            sample, labels, rules | {"any": cumulative["exact+fuzzy+embed"]}
+            sample, labels, rules | {"any": cumulative["exact+fuzzy+embed, DOI veto"]}
         ),
     }
 

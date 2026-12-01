@@ -87,6 +87,18 @@ def neighbor_pairs(
     conn: psycopg.Connection, k: int, floor: float, ef_search: int = 100
 ) -> dict[Pair, float]:
     """Pairs among each record's k approximate nearest neighbors with cosine >= floor."""
+    out: dict[Pair, float] = {}
+    for a, neighbors in hnsw_neighbors(conn, k, ef_search).items():
+        for b, sim in neighbors:
+            if sim >= floor:
+                out[pair(a, b)] = sim
+    return out
+
+
+def hnsw_neighbors(
+    conn: psycopg.Connection, k: int, ef_search: int = 100
+) -> dict[int, list[tuple[int, float]]]:
+    """Each record's k approximate nearest neighbors from the HNSW index, with cosine."""
     register_vector(conn)
     with conn.transaction():
         # SET LOCAL lasts for this transaction only. Default ef_search is 40; a larger list of
@@ -106,10 +118,9 @@ def neighbor_pairs(
             """,
             (k,),
         ).fetchall()
-    out: dict[Pair, float] = {}
+    out: dict[int, list[tuple[int, float]]] = {}
     for a, b, sim in rows:
-        if sim >= floor:
-            out[pair(a, b)] = round(float(sim), 6)
+        out.setdefault(a, []).append((b, round(float(sim), 6)))
     return out
 
 
@@ -126,23 +137,62 @@ def _as_array(value) -> np.ndarray:
     return np.asarray(value.to_numpy() if hasattr(value, "to_numpy") else value, dtype=np.float32)
 
 
-def exact_neighbor_pairs(
-    ids: list[int], matrix: np.ndarray, k: int, floor: float, chunk: int = 1000
-) -> dict[Pair, float]:
-    """Brute-force version of neighbor_pairs, for measuring what HNSW misses.
+def exact_neighbors(
+    ids: list[int], matrix: np.ndarray, k: int, chunk: int = 1000
+) -> dict[int, list[tuple[int, float]]]:
+    """Brute-force version of hnsw_neighbors, for measuring what HNSW misses.
 
     Rows are scored in chunks: the full 10K x 10K similarity matrix would be 400 MB.
     """
     n = len(ids)
     kk = min(k, n - 1)
-    out: dict[Pair, float] = {}
+    out: dict[int, list[tuple[int, float]]] = {}
     for start in range(0, n, chunk):
         sims = matrix[start : start + chunk] @ matrix.T
         for i in range(sims.shape[0]):
             sims[i, start + i] = -np.inf  # not its own neighbor
         top = np.argpartition(-sims, kth=kk - 1, axis=1)[:, :kk]
         for i, row in enumerate(top):
-            for j in row:
-                if sims[i, j] >= floor:
-                    out[pair(ids[start + i], ids[j])] = round(float(sims[i, j]), 6)
+            out[ids[start + i]] = [(ids[j], round(float(sims[i, j]), 6)) for j in row]
     return out
+
+
+def exact_neighbor_pairs(
+    ids: list[int], matrix: np.ndarray, k: int, floor: float, chunk: int = 1000
+) -> dict[Pair, float]:
+    out: dict[Pair, float] = {}
+    for a, neighbors in exact_neighbors(ids, matrix, k, chunk).items():
+        for b, sim in neighbors:
+            if sim >= floor:
+                out[pair(a, b)] = sim
+    return out
+
+
+def ann_misses(
+    exact: dict[int, list[tuple[int, float]]],
+    approx: dict[int, list[tuple[int, float]]],
+    floor: float,
+    tol: float = 1e-5,
+) -> dict:
+    """Exact top-k neighbors (at or above floor) that the approximate search did not return.
+
+    A miss is "tie" when the missed neighbor is no more similar than the k-th one returned: two
+    records with identical text (a PubMed record and its Europe PMC copy) have identical vectors,
+    so the 10th and 11th neighbors are often exact ties and either is a correct answer. Only
+    "strict" misses are recall lost to the approximation.
+    """
+    slots = strict = tie = 0
+    for a, neighbors in exact.items():
+        returned = dict(approx.get(a, []))
+        kth = min((s for _, s in approx.get(a, [])), default=float("inf"))
+        for b, sim in neighbors:
+            if sim < floor:
+                continue
+            slots += 1
+            if b in returned:
+                continue
+            if sim > kth + tol:
+                strict += 1
+            else:
+                tie += 1
+    return {"exact_slots": slots, "missed_strict": strict, "missed_tie": tie}

@@ -139,7 +139,7 @@ def test_end_to_end_on_synthetic_corpus(fresh_database, tmp_path, config, monkey
         assert len(silver["cumulative_id_blind"]) == 3
 
         hnsw = eval_dedup.hnsw_section(conn, passes, CONFIG)
-        assert hnsw["neighbor_recall"] == 1.0
+        assert hnsw["missed_strict"] == 0 and hnsw["neighbor_recall_strict"] == 1.0
         clusters = eval_dedup.clusters_section(conn, recs)
         assert clusters["records"] == 10
         examples = eval_dedup.examples_section(conn, recs, passes, CONFIG)

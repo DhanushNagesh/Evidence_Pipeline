@@ -22,6 +22,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from itertools import combinations
 
+from evidence.dedup.cluster import doi_conflict
 from evidence.dedup.records import DedupRecord, Pair, pair
 
 Scores = dict[str, float]
@@ -104,6 +105,7 @@ class LabeledPair:
     stratum_size: int
     scores: Scores
     duplicate: bool
+    doi_conflict: bool = False
 
 
 def labeled_pairs(sample: list[dict], labels: dict[str, str]) -> tuple[list[LabeledPair], int]:
@@ -123,6 +125,7 @@ def labeled_pairs(sample: list[dict], labels: dict[str, str]) -> tuple[list[Labe
                 row["stratum_size"],
                 row["scores"],
                 answer == "y",
+                doi_conflict(row["a"], row["b"]) if "a" in row else False,
             )
         )
     return out, skipped
@@ -135,18 +138,29 @@ def stratum_weights(rows: list[LabeledPair]) -> list[float]:
     return [r.stratum_size / n[r.stratum] for r in rows]
 
 
-def predicate(passes: dict[str, float | None]) -> Callable[[Scores], bool]:
-    """True if any listed pass accepts the pair. A None threshold means 'any score' (exact)."""
+def predicate(
+    passes: dict[str, float | None], veto: bool = False
+) -> Callable[[Scores, bool], bool]:
+    """True if any listed pass accepts the pair. A None threshold means 'any score' (exact).
 
-    def accepts(scores: Scores) -> bool:
-        return any(p in scores and (t is None or scores[p] >= t) for p, t in passes.items())
+    With veto=True a pair whose records have conflicting DOIs (D38) is accepted only by an
+    exact pass, matching how the pipeline builds clusters.
+    """
+
+    def accepts(scores: Scores, conflict: bool = False) -> bool:
+        return any(
+            p in scores and (t is None or scores[p] >= t) and (t is None or not (veto and conflict))
+            for p, t in passes.items()
+        )
 
     return accepts
 
 
-def weighted_pr(rows: list[LabeledPair], accepts: Callable[[Scores], bool]) -> dict:
+def weighted_pr(rows: list[LabeledPair], accepts: Callable[..., bool]) -> dict:
     weights = stratum_weights(rows)
-    flagged = [(w, r) for w, r in zip(weights, rows, strict=True) if accepts(r.scores)]
+    flagged = [
+        (w, r) for w, r in zip(weights, rows, strict=True) if accepts(r.scores, r.doi_conflict)
+    ]
     w_flagged = sum(w for w, _ in flagged)
     w_flagged_dup = sum(w for w, r in flagged if r.duplicate)
     w_dup = sum(w for w, r in zip(weights, rows, strict=True) if r.duplicate)
@@ -161,7 +175,7 @@ def weighted_pr(rows: list[LabeledPair], accepts: Callable[[Scores], bool]) -> d
 
 def bootstrap_ci(
     rows: list[LabeledPair],
-    accepts: Callable[[Scores], bool],
+    accepts: Callable[..., bool],
     reps: int = 1000,
     seed: int = 0,
 ) -> dict:
@@ -190,7 +204,7 @@ def bootstrap_ci(
 
 
 def hard_case_table(
-    sample: list[dict], labels: dict[str, str], accepts: dict[str, Callable[[Scores], bool]]
+    sample: list[dict], labels: dict[str, str], accepts: dict[str, Callable[..., bool]]
 ) -> dict:
     """Per hard-negative kind: answers, which passes would merge them, and what that costs.
 
@@ -227,9 +241,10 @@ def _tally(out, kind, row, labels, accepts, any_pass) -> None:
     t["drawn_as_hard_case"] += row["design"] == "hard_case"
     answer = labels.get(row["pair_id"], "unlabeled")
     t[answer] += 1
+    conflict = doi_conflict(row["a"], row["b"]) if "a" in row else False
     for name, fn in accepts.items():
-        if name != "any" and fn(row["scores"]):
+        if name != "any" and fn(row["scores"], conflict):
             t["flagged_by"][name] += 1
-    merged = any_pass(row["scores"])
+    merged = any_pass(row["scores"], conflict)
     t["false_merges"] += merged and answer == "n"
     t["missed_duplicates"] += (not merged) and answer == "y"

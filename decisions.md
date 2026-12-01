@@ -116,9 +116,23 @@ explicitly. Not handled: percent-encoded DOIs copied from URLs.
 
 <!-- WP3 decisions are numbered from D30 so they cannot collide with WP1's, written in parallel. -->
 
-### D30 — Robotic-surgery corpus queries and date window
+### D30 — Robotic-surgery corpus: publication year 2025, MeSH or "da Vinci" in title/abstract
 2026-11-30 · proposed · defensible
-TBD: filled in from live counts before the corpus fetch.
+PubMed: `("robotic surgical procedures"[MeSH] OR "da Vinci"[tiab])`, `datetype=pdat`,
+2025/01/01–2025/12/31: 4,410 hits. Europe PMC: `(KW:"Robotic Surgical Procedures" OR
+TITLE_ABS:"da vinci") AND PUB_YEAR:2025`: 3,922 hits (3,901 MEDLINE copies, 21 preprints).
+Sizing counts (esearch/hitCount, 2026-12-01): the MeSH term alone matched 28,172 PubMed records
+over all years; with "da Vinci"[tiab] the PubMed counts were 3,156 (2023), 3,886 (2024), and
+4,410 (2025). One recent calendar year is the narrowest window near the ~5K target that is easy
+to state. "da Vinci" is restricted to title/abstract because unqualified it also matches
+affiliations ("Leonardo da Vinci" hospitals) and in Europe PMC full text. Europe PMC has no MESH
+search field (not in its /fields list; `MESH:"..."` silently returned 1,359 records over all
+years); MEDLINE MeSH headings are searchable through `KW`, which gave 3,732 for 2025 alone.
+Europe PMC's maximum `pageSize` is 1000 (1001 returns "Valid size is between 1 and 1000"), but
+1000-record `core` pages took ~53 s and drew five gateway errors in a row, so pages are 500. The
+two sources' date semantics differ (PubMed `pdat` matches print or electronic date; PUB_YEAR is
+one year), so records near the year boundary are in one source only. Only 21 Europe PMC records
+are not MEDLINE copies, so preprint/published pairs are rare in this corpus.
 
 ### D31 — Raw store keys are logical requests, not URLs; efetch is keyed without its WebEnv
 2026-11-30 · proposed · defensible
@@ -195,3 +209,18 @@ sample of a 50-pair band. Intervals come from a within-stratum bootstrap. Hard c
 outside the candidates, so they are reported in their own table (false merges per pass, and
 duplicates no pass proposed). Simpler alternative: a uniform random sample of candidates, which
 would be almost all easy cross-source copies and say little about the threshold region.
+
+### D38 — DOI-conflict veto when merging fuzzy and embedding pairs
+2026-11-30 · proposed · defensible
+A fuzzy or embedding pair above threshold is not merged when both records carry DOIs, the DOIs
+differ, and neither record is a preprint (Europe PMC source PPR, publication type "Preprint", or
+a preprint-server DOI prefix such as 10.1101/ or 10.21203/). A DOI names one article, so two DOIs
+mean two articles. The passes themselves stay ID-blind; the veto applies only at the merge step.
+**Added after looking at the data**, which the silver numbers must be read with: at the D35
+thresholds the passes merged six different video articles of one series ("Segmentectomies Made
+Easy: left S3" vs "right S3", title ratio 0.99) into a 12-record cluster. On the silver set the
+veto removed 57 accepted pairs, every one a false positive, and no true pair (none of the
+3,819 positives has conflicting DOIs); results/dedup.json `silver.with_doi_veto`. Those silver
+numbers are in-sample for this rule; the hand labels, drawn afterwards, are the out-of-sample
+check. Fragile: a publisher that re-registers an article under a new DOI, or a mistyped DOI in
+one source, splits a real duplicate.
