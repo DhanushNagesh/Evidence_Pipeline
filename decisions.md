@@ -82,3 +82,34 @@ gemini-3.5-flash-lite comparison on the records the cascade sends to the LLM. Ra
 ### D13 — Implementing sessions commit locally
 2026-11-30 · accepted
 One commit per logical unit, scoped message, no push. Pushing and creating the GitHub repo stay with Dhanush.
+
+### D14 — Metric edge cases: pessimistic ties, raise on zero includes, None for 0/0
+2026-11-30 · proposed · defensible
+`rank_by_score` breaks score ties by putting excludes before includes, so a scorer gets no credit for input
+order (a constant score yields the worst ranking). The simpler alternative, a stable sort, rewards whatever order
+the records were loaded in; the expected value over random tie orders is fairer but harder to explain and test.
+Every metric raises when a pool has no includes, because recall is undefined and returning 0 or 1 would hide an
+empty pool or a broken join. Precision and specificity are `None` (JSON `null`) when their denominator is 0.
+The WSS@R target `ceil(R × includes)` is computed in exact decimals: in floats `0.55 × 100 = 55.00000000000001`,
+which would ceil to 56. At R = 0.95 floats happen to be right for every include count up to 2000.
+
+### D15 — Hand-written forward-only SQL migrations; one dev database shared by all worktrees
+2026-11-30 · proposed · defensible
+`evidence.db.migrate()` (about 60 lines) applies `sql/NNN_name.sql` in name order, each once, in its own
+transaction with its `schema_migrations` row. The simpler-looking alternative, Alembic, brings SQLAlchemy and
+autogeneration we don't use, and the migrations here are plain SQL. Guards: a three-digit name pattern (so
+`10_x.sql` can't sort before `2_x.sql`), a reused number raises (WP1 and WP3 write migrations in parallel; WP3
+uses 3xx), and a checksum mismatch raises when a file is edited after it was applied. A Postgres advisory lock
+makes a second concurrent `migrate()` wait. Without it, the second call would fail on the `schema_migrations`
+primary key and roll back, so the lock changes an error into a wait; it adds no safety beyond that.
+`docker-compose.yml` sets `name: evidence-pipeline`, so every git worktree reuses one container and volume on
+127.0.0.1:5433 (5432 is taken by another project's Postgres on this machine).
+
+### D16 — Identifiers are normalized in the shared `Record` schema
+2026-11-30 · proposed · defensible
+DOIs are lowercased and stripped of `https://doi.org/`, `http://dx.doi.org/`, and `doi:`; a value that does not
+then start with `10.` raises instead of being stored. OpenAlex ids become the bare `W123` form, PMIDs must be
+digits, and bare PMCID digits get the `PMC` prefix. Normalizing in one place means WP1 (SYNERGY+) and WP3
+(PubMed, Europe PMC) produce identical join and dedup keys without agreeing on it separately. The cost: one
+malformed DOI in a source raises during ingest, and the ingest code must decide (drop the DOI, keep the record)
+explicitly. Not handled: percent-encoded DOIs copied from URLs.
