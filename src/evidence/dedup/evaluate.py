@@ -1,0 +1,226 @@
+"""Precision and recall of the dedup passes on the silver set and on the hand labels.
+
+Silver set. Only records that carry a PMID are in its domain. Two such records are a known
+duplicate pair if their PMIDs match (in practice a PubMed record and its Europe PMC copy) and a
+known non-duplicate pair if the PMIDs differ. The fuzzy and embedding passes never read PMIDs or
+DOIs, so scoring them against this set is "ID-blind". Caveats: the positives are easy (both
+copies come from the same MEDLINE metadata), preprints and other records without PMIDs are
+outside it, and the rare PubMed record that duplicates another PubMed record counts as a false
+positive here.
+
+Hand labels. Pairs from the "candidates" design are weighted by stratum_size / labeled pairs in
+the stratum (Hajek estimator), so each estimate is about all candidate pairs, not just the
+sample. Skipped pairs are dropped before weighting, which assumes skips are random within a
+stratum. Recall from hand labels is relative to the duplicates among stored candidate pairs:
+a duplicate no pass ever proposed cannot be counted (the hard negatives report those).
+"""
+
+import math
+import random
+from collections import defaultdict
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from itertools import combinations
+
+from evidence.dedup.records import DedupRecord, Pair, pair
+
+Scores = dict[str, float]
+
+
+def silver_positives(records: list[DedupRecord]) -> set[Pair]:
+    groups: dict[str, list[int]] = defaultdict(list)
+    for r in records:
+        if r.pmid:
+            groups[r.pmid].append(r.id)
+    return {pair(a, b) for ids in groups.values() for a, b in combinations(ids, 2)}
+
+
+def silver_domain(records: list[DedupRecord]) -> set[int]:
+    return {r.id for r in records if r.pmid}
+
+
+def ratio(num: int, den: int) -> float | None:
+    return num / den if den else None
+
+
+def pr(predicted: Iterable[Pair], positives: set[Pair], domain: set[int]) -> dict:
+    """Pairwise precision and recall of `predicted` on the silver set."""
+    pred = {p for p in predicted if p[0] in domain and p[1] in domain}
+    tp = len(pred & positives)
+    return {
+        "predicted": len(pred),
+        "tp": tp,
+        "fp": len(pred) - tp,
+        "fn": len(positives) - tp,
+        "precision": ratio(tp, len(pred)),
+        "recall": ratio(tp, len(positives)),
+    }
+
+
+def at_threshold(pairs: dict[Pair, float], threshold: float) -> set[Pair]:
+    return {p for p, s in pairs.items() if s >= threshold}
+
+
+def grid(floor: float, step: float = 0.01) -> list[float]:
+    n = int(round((1.0 - floor) / step))
+    return [round(floor + i * step, 4) for i in range(n + 1)]
+
+
+def sweep(
+    pairs: dict[Pair, float], positives: set[Pair], domain: set[int], thresholds: list[float]
+) -> list[dict]:
+    return [{"threshold": t} | pr(at_threshold(pairs, t), positives, domain) for t in thresholds]
+
+
+def select_threshold(rows: list[dict], min_precision: float) -> float | None:
+    """Lowest threshold at which precision, and precision at every higher threshold, is at
+    least min_precision. A threshold with no predictions has no precision and does not break
+    the run. None if even the highest threshold fails."""
+    chosen = None
+    for row in sorted(rows, key=lambda r: -r["threshold"]):
+        p = row["precision"]
+        if p is not None and p < min_precision:
+            break
+        chosen = row["threshold"]
+    return chosen
+
+
+def cluster_pairs(assignment: dict[int, tuple[int, bool]]) -> set[Pair]:
+    """Every pair of records that share a cluster (the transitive closure of the merges)."""
+    members: dict[int, list[int]] = defaultdict(list)
+    for rid, (cid, _) in assignment.items():
+        members[cid].append(rid)
+    return {pair(a, b) for ids in members.values() for a, b in combinations(sorted(ids), 2)}
+
+
+# Hand labels
+
+
+@dataclass
+class LabeledPair:
+    pair_id: str
+    design: str
+    stratum: str
+    stratum_size: int
+    scores: Scores
+    duplicate: bool
+
+
+def labeled_pairs(sample: list[dict], labels: dict[str, str]) -> tuple[list[LabeledPair], int]:
+    """Sampled pairs answered y or n, and the number answered skip."""
+    out, skipped = [], 0
+    for row in sample:
+        answer = labels.get(row["pair_id"])
+        if answer == "skip":
+            skipped += 1
+        if answer not in ("y", "n"):
+            continue
+        out.append(
+            LabeledPair(
+                row["pair_id"],
+                row["design"],
+                row["stratum"],
+                row["stratum_size"],
+                row["scores"],
+                answer == "y",
+            )
+        )
+    return out, skipped
+
+
+def stratum_weights(rows: list[LabeledPair]) -> list[float]:
+    n = defaultdict(int)
+    for r in rows:
+        n[r.stratum] += 1
+    return [r.stratum_size / n[r.stratum] for r in rows]
+
+
+def predicate(passes: dict[str, float | None]) -> Callable[[Scores], bool]:
+    """True if any listed pass accepts the pair. A None threshold means 'any score' (exact)."""
+
+    def accepts(scores: Scores) -> bool:
+        return any(p in scores and (t is None or scores[p] >= t) for p, t in passes.items())
+
+    return accepts
+
+
+def weighted_pr(rows: list[LabeledPair], accepts: Callable[[Scores], bool]) -> dict:
+    weights = stratum_weights(rows)
+    flagged = [(w, r) for w, r in zip(weights, rows, strict=True) if accepts(r.scores)]
+    w_flagged = sum(w for w, _ in flagged)
+    w_flagged_dup = sum(w for w, r in flagged if r.duplicate)
+    w_dup = sum(w for w, r in zip(weights, rows, strict=True) if r.duplicate)
+    return {
+        "labeled_flagged": len(flagged),
+        "labeled_flagged_duplicates": sum(r.duplicate for _, r in flagged),
+        "est_pairs_flagged": round(w_flagged, 1),
+        "precision": w_flagged_dup / w_flagged if w_flagged else None,
+        "recall": w_flagged_dup / w_dup if w_dup else None,
+    }
+
+
+def bootstrap_ci(
+    rows: list[LabeledPair],
+    accepts: Callable[[Scores], bool],
+    reps: int = 1000,
+    seed: int = 0,
+) -> dict:
+    """95% percentile intervals, resampling pairs with replacement within each stratum."""
+    rng = random.Random(seed)
+    by_stratum: dict[str, list[LabeledPair]] = defaultdict(list)
+    for r in rows:
+        by_stratum[r.stratum].append(r)
+    draws: dict[str, list[float]] = {"precision": [], "recall": []}
+    for _ in range(reps):
+        resampled = [rng.choice(g) for g in by_stratum.values() for _ in g]
+        est = weighted_pr(resampled, accepts)
+        for k in draws:
+            if est[k] is not None:
+                draws[k].append(est[k])
+    out = {}
+    for k, values in draws.items():
+        if not values:
+            out[k] = None
+            continue
+        values.sort()
+        lo = values[max(0, math.floor(0.025 * len(values)))]
+        hi = values[min(len(values) - 1, math.ceil(0.975 * len(values)) - 1)]
+        out[k] = [round(lo, 4), round(hi, 4)]
+    return out
+
+
+def hard_negative_table(
+    sample: list[dict], labels: dict[str, str], accepts: dict[str, Callable[[Scores], bool]]
+) -> dict:
+    """Per hard-negative kind: answers, which passes would merge them, and what that costs."""
+    out: dict[str, dict] = {}
+    any_pass = accepts["any"]
+    for row in sample:
+        if row["design"] != "hard_negative":
+            continue
+        t = out.setdefault(
+            row["stratum"],
+            {
+                "sampled": 0,
+                "pool_size": row["stratum_size"],
+                "y": 0,
+                "n": 0,
+                "skip": 0,
+                "unlabeled": 0,
+                "flagged_by": defaultdict(int),
+                "false_merges": 0,
+                "missed_duplicates": 0,
+            },
+        )
+        t["sampled"] += 1
+        answer = labels.get(row["pair_id"], "unlabeled")
+        t[answer] += 1
+        for name, fn in accepts.items():
+            if name != "any" and fn(row["scores"]):
+                t["flagged_by"][name] += 1
+        merged = any_pass(row["scores"])
+        t["false_merges"] += merged and answer == "n"
+        t["missed_duplicates"] += (not merged) and answer == "y"
+    for t in out.values():
+        t["flagged_by"] = dict(t["flagged_by"])
+    return out

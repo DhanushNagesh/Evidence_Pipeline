@@ -1,0 +1,283 @@
+"""Hand-label candidate duplicate pairs, side by side, resumably.
+
+    uv run python -m evidence.dedup.label_cli sample   # once: draw the 200 pairs from Postgres
+    uv run python -m evidence.dedup.label_cli label    # label; quit any time, rerun to resume
+    uv run python -m evidence.dedup.label_cli status   # progress per stratum
+
+The sample (data/labels/dedup_sample.jsonl) is drawn once with a fixed seed and stores a
+snapshot of both records, so labeling never depends on the database. Each answer is appended to
+data/labels/dedup_pairs.jsonl; when a pair is answered twice (after undo), the last answer wins.
+Pass scores are not shown while labeling, so they cannot anchor the answer.
+"""
+
+import argparse
+import json
+import random
+import shutil
+import sys
+import textwrap
+from collections import Counter
+from collections.abc import Callable
+from datetime import UTC, datetime
+from pathlib import Path
+
+from evidence.config import PROJECT_ROOT
+from evidence.dedup.records import DedupRecord
+from evidence.dedup.sampling import (
+    band_edges,
+    candidate_scores,
+    sample_candidates,
+    sample_hard_negatives,
+)
+
+LABELS_DIR = PROJECT_ROOT / "data" / "labels"
+SAMPLE_PATH = LABELS_DIR / "dedup_sample.jsonl"
+LABELS_PATH = LABELS_DIR / "dedup_pairs.jsonl"
+SEED = 20261130
+TOTAL = 200
+HARD_NEGATIVES = 50
+EXACT = 10
+
+DEFINITION = """\
+Is this the SAME PUBLICATION?
+  y  same article: two database copies, or a preprint and its published version
+  n  different: another paper (even by the same authors), a conference abstract vs the full
+     paper, an erratum / comment / retraction notice vs the article it is about
+  s  skip (cannot tell)      u  undo the previous answer      q  quit (progress is saved)
+"""
+
+ANSWERS = {"y": "y", "yes": "y", "n": "n", "no": "n", "s": "skip", "skip": "skip"}
+
+
+def pair_id(a: str, b: str) -> str:
+    return "|".join(sorted((a, b)))
+
+
+def snapshot(r: DedupRecord) -> dict:
+    return {
+        "source_id": r.source_id,
+        "title": r.title,
+        "authors": r.authors,
+        "year": r.year,
+        "journal": r.journal,
+        "doi": r.doi,
+        "pmid": r.pmid,
+        "pub_types": r.pub_types,
+        "abstract": r.abstract,
+    }
+
+
+def draw_sample(conn, fuzzy_cfg, embed_cfg, seed: int = SEED) -> list[dict]:
+    from evidence.dedup.records import fetch_records
+
+    records = {r.id: r for r in fetch_records(conn)}
+    scores = candidate_scores(conn)
+    rng = random.Random(seed)
+    fuzzy_edges = band_edges(fuzzy_cfg.floor, fuzzy_cfg.threshold)
+    embed_edges = band_edges(embed_cfg.floor, embed_cfg.threshold)
+    picked = sample_candidates(scores, fuzzy_edges, embed_edges, TOTAL - HARD_NEGATIVES, EXACT, rng)
+    shortfall = TOTAL - HARD_NEGATIVES - len(picked)
+    picked += sample_hard_negatives(
+        list(records.values()),
+        scores,
+        HARD_NEGATIVES + shortfall,
+        rng,
+        exclude={p.pair for p in picked},
+    )
+    # Shuffle so strata and score order are not visible in the labeling sequence.
+    rng.shuffle(picked)
+    rows = []
+    for p in picked:
+        a, b = records[p.pair[0]], records[p.pair[1]]
+        rows.append(
+            {
+                "pair_id": pair_id(a.source_id, b.source_id),
+                "design": p.design,
+                "stratum": p.stratum,
+                "stratum_size": p.stratum_size,
+                "scores": p.scores,
+                "a": snapshot(a),
+                "b": snapshot(b),
+            }
+        )
+    return rows
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+def current_labels(path: Path = LABELS_PATH) -> dict[str, str]:
+    """pair_id -> last answer ('y', 'n', 'skip'). An 'undo' row removes the answer."""
+    out: dict[str, str] = {}
+    for row in read_jsonl(path):
+        if row["label"] == "undo":
+            out.pop(row["pair_id"], None)
+        else:
+            out[row["pair_id"]] = row["label"]
+    return out
+
+
+def _append(path: Path, row: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        f.flush()
+
+
+def _value(rec: dict, field: str, abstract_chars: int) -> str:
+    v = rec.get(field)
+    if field == "authors":
+        names = v or []
+        return ", ".join(names[:4]) + (f", ... ({len(names)} authors)" if len(names) > 4 else "")
+    if field == "pub_types":
+        return "; ".join(v or [])
+    if field == "abstract" and v and len(v) > abstract_chars:
+        return v[:abstract_chars].rstrip() + " ..."
+    return "" if v is None else str(v)
+
+
+FIELDS = (
+    "source_id",
+    "title",
+    "authors",
+    "year",
+    "journal",
+    "doi",
+    "pmid",
+    "pub_types",
+    "abstract",
+)
+
+
+def render_pair(row: dict, width: int, abstract_chars: int = 600) -> str:
+    """Both records in two columns. '=' marks a field identical in both, '~' one that differs."""
+    col = max(20, (width - 13) // 2)
+    lines = []
+    for field in FIELDS:
+        va = _value(row["a"], field, abstract_chars)
+        vb = _value(row["b"], field, abstract_chars)
+        mark = "=" if va == vb else "~"
+        left = textwrap.wrap(va, col) or [""]
+        right = textwrap.wrap(vb, col) or [""]
+        for i in range(max(len(left), len(right))):
+            label = f"{mark} {field:<9}" if i == 0 else " " * 11
+            lft = left[i] if i < len(left) else ""
+            rgt = right[i] if i < len(right) else ""
+            lines.append(f"{label}{lft:<{col}} | {rgt}")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def label_loop(
+    sample: list[dict],
+    labels_path: Path,
+    ask: Callable[[str], str] = input,
+    show: Callable[[str], None] = print,
+    width: int | None = None,
+    revisit_skips: bool = False,
+) -> Counter:
+    """Ask about every sampled pair without an answer yet. Returns this session's answers."""
+    width = width or shutil.get_terminal_size((160, 40)).columns
+    done = current_labels(labels_path)
+    if revisit_skips:
+        done = {k: v for k, v in done.items() if v != "skip"}
+    todo = [row for row in sample if row["pair_id"] not in done]
+    session: Counter = Counter()
+    history: list[str] = []
+    show(DEFINITION)
+    i = 0
+    while i < len(todo):
+        row = todo[i]
+        answered = len(sample) - len(todo) + i
+        show(f"\n--- pair {answered + 1} of {len(sample)} " + "-" * 40)
+        show(render_pair(row, width))
+        reply = ask("same publication? [y/n/s/u/q] ").strip().lower()
+        if reply == "q":
+            break
+        if reply == "u":
+            if not history:
+                show("nothing to undo in this session")
+                continue
+            last = history.pop()
+            _append(labels_path, {"pair_id": last, "label": "undo", "at": _now()})
+            session["undo"] += 1
+            i -= 1
+            continue
+        if reply not in ANSWERS:
+            show(DEFINITION)
+            continue
+        label = ANSWERS[reply]
+        _append(
+            labels_path,
+            {"pair_id": row["pair_id"], "label": label, "at": _now()},
+        )
+        history.append(row["pair_id"])
+        session[label] += 1
+        i += 1
+    final = current_labels(labels_path)
+    remaining = sum(1 for row in sample if row["pair_id"] not in final)
+    show(f"\nthis session: {dict(session)}; {remaining} pairs left")
+    return session
+
+
+def _now() -> str:
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def status(sample: list[dict], labels: dict[str, str]) -> dict:
+    out: dict[str, Counter] = {}
+    for row in sample:
+        key = f"{row['design']}: {row['stratum']}"
+        out.setdefault(key, Counter())[labels.get(row["pair_id"], "todo")] += 1
+    return {k: dict(v) for k, v in sorted(out.items())}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Hand-label candidate duplicate pairs.")
+    parser.add_argument("command", choices=["sample", "label", "status"])
+    parser.add_argument("--force", action="store_true", help="redraw the sample (no labels yet)")
+    parser.add_argument("--revisit-skips", action="store_true", help="ask skipped pairs again")
+    args = parser.parse_args(argv)
+
+    if args.command == "sample":
+        if SAMPLE_PATH.exists() and not args.force:
+            print(f"{SAMPLE_PATH} exists; labels refer to it. Use --force to redraw.")
+            return 1
+        if current_labels():
+            print(f"{LABELS_PATH} has answers for the current sample; refusing to redraw.")
+            return 1
+        from evidence.db import connect
+        from evidence.dedup.pipeline import load_config
+
+        config = load_config()
+        with connect() as conn:
+            rows = draw_sample(conn, config.fuzzy, config.embed)
+        LABELS_DIR.mkdir(parents=True, exist_ok=True)
+        SAMPLE_PATH.write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8"
+        )
+        print(json.dumps(status(rows, {}), indent=1))
+        print(f"wrote {len(rows)} pairs to {SAMPLE_PATH}")
+        return 0
+
+    sample = read_jsonl(SAMPLE_PATH)
+    if not sample:
+        print(f"no sample at {SAMPLE_PATH}; run the 'sample' command first")
+        return 1
+    if args.command == "status":
+        labels = current_labels()
+        print(json.dumps(status(sample, labels), indent=1))
+        print(f"answered {len(labels)} of {len(sample)}: {dict(Counter(labels.values()))}")
+        return 0
+    try:
+        label_loop(sample, LABELS_PATH, revisit_skips=args.revisit_skips)
+    except (KeyboardInterrupt, EOFError):
+        print("\nstopped; answers so far are saved")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
