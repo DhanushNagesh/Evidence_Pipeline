@@ -1,0 +1,79 @@
+"""Rewrite the README's results blocks from results/*.json.
+
+    uv run python -m eval.render_readme          # rewrite README.md
+    uv run python -m eval.render_readme --check  # exit 1 if README.md is out of date
+
+Each `<!-- results:NAME -->` ... `<!-- /results:NAME -->` block is replaced by RENDERERS[NAME]
+applied to results/NAME.json. A block whose renderer or JSON does not exist yet is left as it is,
+so the TBD tables of later work packages survive. Each WP adds its own entry to RENDERERS.
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections.abc import Callable
+from pathlib import Path
+
+from eval.profile_synergy import split_table
+from evidence.config import PROJECT_ROOT
+
+README = PROJECT_ROOT / "README.md"
+RESULTS = PROJECT_ROOT / "results"
+
+RENDERERS: dict[str, Callable[[dict], str]] = {
+    "synergy_profile": split_table,
+}
+
+BLOCK = re.compile(
+    r"(?P<open><!-- results:(?P<name>[a-z0-9_]+) -->\n)"
+    r"(?P<body>.*?)"
+    r"(?P<close><!-- /results:(?P=name) -->)",
+    re.DOTALL,
+)
+
+
+class ReadmeError(Exception):
+    pass
+
+
+def render(text: str, results_dir: Path = RESULTS) -> tuple[str, list[str]]:
+    """Return the rewritten text and the names of the blocks that were rendered."""
+    opens = re.findall(r"<!-- results:([a-z0-9_]+) -->", text)
+    closes = re.findall(r"<!-- /results:([a-z0-9_]+) -->", text)
+    if opens != closes or len(set(opens)) != len(opens):
+        raise ReadmeError(f"unbalanced or repeated results markers: opens {opens}, closes {closes}")
+
+    rendered: list[str] = []
+
+    def replace(m: re.Match) -> str:
+        name = m["name"]
+        path = results_dir / f"{name}.json"
+        if name not in RENDERERS or not path.exists():
+            return m[0]
+        rendered.append(name)
+        body = RENDERERS[name](json.loads(path.read_text(encoding="utf-8")))
+        return m["open"] + body + m["close"]
+
+    return BLOCK.sub(replace, text), rendered
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="fail if README.md is out of date")
+    args = parser.parse_args(argv)
+
+    old = README.read_text(encoding="utf-8")
+    new, rendered = render(old)
+    print(f"rendered: {', '.join(rendered) or 'none'}")
+    if args.check:
+        if new != old:
+            print("README.md is out of date; run `uv run python -m eval.render_readme`")
+            return 1
+        return 0
+    README.write_text(new, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -64,8 +64,12 @@ markers by hand.
 <!-- results:synergy_profile -->
 | Split | Reviews | Records | Included | Inclusion rate | Included records dropped by the abstract/OA filter |
 |---|---|---|---|---|---|
-| train | TBD | TBD | TBD | TBD | TBD |
-| test | TBD | TBD | TBD | TBD | TBD |
+| train | 91 | 135,951 | 3,802 | 2.8% | 5,384 of 9,186 (58.6%) |
+| dev | 8 | 16,939 | 272 | 1.6% | 363 of 635 (57.2%) |
+| test | 23 | 33,000 | 597 | 1.8% | 896 of 1,493 (60.0%) |
+| all | 114 | 168,951 | 4,399 | 2.6% | 6,280 of 10,679 (58.8%) |
+
+Records and Included count the benchmark pool: works the SYNERGY+ export keeps (open access with a valid abstract) that also have a title (D22). dev is a subset of train; all = train + test. A dropped included record never reaches retrieval or screening, so recall measured on the pool is capped at the recall ceiling, pool included / all labeled included = 41.2% overall (D17).
 <!-- /results:synergy_profile -->
 
 ### L0: Deduplication (robotic-surgery corpus)

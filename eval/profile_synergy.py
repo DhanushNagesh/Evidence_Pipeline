@@ -132,7 +132,8 @@ def check_against_db(reviews: list[dict], database_url: str | None = None) -> No
         raise SystemExit(f"database differs from the raw files for {diff[:5]}; rerun ingest")
 
 
-def markdown(profile: dict) -> str:
+def split_table(profile: dict) -> str:
+    """Per-split totals. Also the README's synergy_profile block (eval/render_readme.py)."""
     t = profile["totals"]
     lines = [
         "| Split | Reviews | Records | Included | Inclusion rate"
@@ -149,9 +150,17 @@ def markdown(profile: dict) -> str:
     lines += [
         "",
         "Records and Included count the benchmark pool: works the SYNERGY+ export keeps (open "
-        "access with a valid abstract) that also have a title (D22). dev is a subset of train. "
-        "Recall ceiling = pool included / all labeled included (D17).",
-        "",
+        "access with a valid abstract) that also have a title (D22). dev is a subset of train; "
+        "all = train + test. A dropped included record never reaches retrieval or screening, so "
+        "recall measured on the pool is capped at the recall ceiling, pool included / all labeled "
+        f"included = {_pct(t['all']['recall_ceiling'])} overall (D17).",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def markdown(profile: dict) -> str:
+    lines = [
+        split_table(profile),
         "| Domain | Reviews | Records | Included | Inclusion rate | Recall ceiling |",
         "|---|---|---|---|---|---|",
     ]

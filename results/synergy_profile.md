@@ -5,7 +5,7 @@
 | test | 23 | 33,000 | 597 | 1.8% | 896 of 1,493 (60.0%) |
 | all | 114 | 168,951 | 4,399 | 2.6% | 6,280 of 10,679 (58.8%) |
 
-Records and Included count the benchmark pool: works the SYNERGY+ export keeps (open access with a valid abstract) that also have a title (D22). dev is a subset of train. Recall ceiling = pool included / all labeled included (D17).
+Records and Included count the benchmark pool: works the SYNERGY+ export keeps (open access with a valid abstract) that also have a title (D22). dev is a subset of train; all = train + test. A dropped included record never reaches retrieval or screening, so recall measured on the pool is capped at the recall ceiling, pool included / all labeled included = 41.2% overall (D17).
 
 | Domain | Reviews | Records | Included | Inclusion rate | Recall ceiling |
 |---|---|---|---|---|---|
