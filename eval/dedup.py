@@ -28,7 +28,15 @@ from evidence.dedup import evaluate as ev
 from evidence.dedup.cluster import cluster, doi_conflict
 from evidence.dedup.embed import ann_misses, exact_neighbors, hnsw_neighbors, load_vectors
 from evidence.dedup.fuzzy import blocked_together, blocking_keys, title_score
-from evidence.dedup.label_cli import LABELS_PATH, SAMPLE_PATH, current_labels, read_jsonl
+from evidence.dedup.label_cli import (
+    CHECK_PATH,
+    CLAUDE_LABELS_PATH,
+    LABELS_PATH,
+    SAMPLE_PATH,
+    current_labels,
+    read_check,
+    read_jsonl,
+)
 from evidence.dedup.pipeline import EXACT_PASSES, load_config
 from evidence.dedup.records import fetch_records
 from evidence.dedup.sampling import hard_case_pools
@@ -158,18 +166,53 @@ def hnsw_section(conn, passes, config) -> dict:
 
 
 def hand_label_section(config, records=None) -> dict:
+    """Estimates from the labels of record, plus Claude-vs-Dhanush agreement (D39).
+
+    The labels of record are Dhanush's if he answered every sampled pair, else Claude's.
+    A second set of estimates uses Claude's labels with Dhanush's answers substituted on the
+    pairs he labeled.
+    """
     sample = read_jsonl(SAMPLE_PATH)
-    labels = current_labels(LABELS_PATH)
+    human = current_labels(LABELS_PATH)
+    claude = current_labels(CLAUDE_LABELS_PATH)
+    check = read_check(CHECK_PATH)
     pools = {k: len(v) for k, v in hard_case_pools(records).items()} if records else None
     if not sample:
         return {"status": "TBD: no sample drawn", "hard_case_pool_sizes": pools}
-    answered = sum(1 for row in sample if row["pair_id"] in labels)
-    if answered == 0:
-        return {
-            "status": "TBD: not labeled yet",
-            "sampled": len(sample),
-            "hard_case_pool_sizes": pools,
-        }
+
+    def counts(labels):
+        answered = [labels[row["pair_id"]] for row in sample if row["pair_id"] in labels]
+        return {"answered": len(answered)} | dict(Counter(answered))
+
+    human_done = all(row["pair_id"] in human for row in sample)
+    primary, labels = ("dhanush", human) if human_done else ("claude", claude)
+    out = {
+        "sampled": len(sample),
+        "labels_of_record": primary,
+        "label_counts": {"claude": counts(claude), "dhanush": counts(human)},
+        "check_subset": {
+            "size": len(check),
+            "answered_by_dhanush": sum(1 for p in check if p in human),
+            "agreement_claude_vs_dhanush": ev.agreement(
+                {p: claude[p] for p in check if p in claude},
+                {p: human[p] for p in check if p in human},
+            )
+            if check
+            else None,
+        },
+        "hard_case_pool_sizes": pools,
+    }
+    if not any(row["pair_id"] in labels for row in sample):
+        return {"status": "TBD: not labeled yet"} | out
+    out["status"] = "complete" if all(row["pair_id"] in labels for row in sample) else "partial"
+    out["estimates"] = _estimates(sample, labels, config)
+    if primary == "claude" and human:
+        merged = claude | {p: a for p, a in human.items() if a in ("y", "n")}
+        out["estimates_claude_with_dhanush_overrides"] = _estimates(sample, merged, config)
+    return out
+
+
+def _estimates(sample, labels, config) -> dict:
     candidates = [row for row in sample if row["design"] == "candidates"]
     rows, skipped = ev.labeled_pairs(candidates, labels)
     t_f, t_e = config.fuzzy.threshold, config.embed.threshold
@@ -192,9 +235,6 @@ def hand_label_section(config, records=None) -> dict:
     for r in rows:
         per_stratum[r.stratum]["y" if r.duplicate else "n"] += 1
     return {
-        "status": "complete" if answered == len(sample) else f"partial: {answered}/{len(sample)}",
-        "sampled": len(sample),
-        "answered": answered,
         "candidates_labeled": len(rows),
         "candidates_skipped": skipped,
         "per_stratum": {k: dict(v) for k, v in sorted(per_stratum.items())},
@@ -213,7 +253,6 @@ def hand_label_section(config, records=None) -> dict:
             ]
             for name in ("fuzzy", "embed")
         },
-        "hard_case_pool_sizes": pools,
         "hard_cases": ev.hard_case_table(
             sample, labels, rules | {"any": cumulative["exact+fuzzy+embed, DOI veto"]}
         ),

@@ -288,3 +288,26 @@ def test_label_loop_shows_abstracts_from_lookup_not_the_sample(tmp_path):
     page = "\n".join(shown)
     assert "Looked up in Postgres." in page and "(not in database)" in page
     assert "abstract" not in sample[0]["a"]  # the sample rows themselves are not modified
+
+
+def test_agreement_and_kappa():
+    from evidence.dedup.evaluate import agreement
+
+    claude = {"a": "y", "b": "y", "c": "n", "d": "n", "e": "skip", "f": "y"}
+    human = {"a": "y", "b": "n", "c": "n", "d": "n", "e": "y"}
+    out = agreement(claude, human)
+    assert (out["both_answered"], out["both_y_or_n"], out["skipped_by_either"]) == (5, 4, 1)
+    assert out["agree"] == 3 and out["disagreements"] == ["b"]
+    # p_claude_y = 2/4, p_human_y = 1/4: chance = 0.5*0.25 + 0.5*0.75 = 0.5; (0.75-0.5)/0.5
+    assert out["cohens_kappa"] == pytest.approx(0.5)
+    assert agreement({"a": "y"}, {"a": "y"})["cohens_kappa"] is None
+
+
+def test_check_subset_is_seeded_sized_and_in_sample_order():
+    from evidence.dedup.label_cli import draw_check
+
+    sample = _sample_rows(20)
+    one = draw_check(sample, n=5, seed=3)
+    assert one == draw_check(sample, n=5, seed=3) and len(one) == 5
+    order = [row["pair_id"] for row in sample]
+    assert one == sorted(one, key=order.index)

@@ -203,6 +203,43 @@ def bootstrap_ci(
     return out
 
 
+def agreement(first: dict[str, str], second: dict[str, str]) -> dict:
+    """Agreement between two labelers on the pairs both answered y or n.
+
+    Cohen's kappa corrects raw agreement for chance: if both said "y" to 70% of pairs at
+    random they would agree 0.7*0.7 + 0.3*0.3 = 58% of the time, so kappa = (observed - 0.58) /
+    (1 - 0.58). It is None when chance agreement is 1 (both gave one answer to everything).
+    """
+    both = [p for p in first if p in second]
+    yn = [p for p in both if first[p] in ("y", "n") and second[p] in ("y", "n")]
+    cells = {f"{a}{b}": 0 for a in "yn" for b in "yn"}
+    for p in yn:
+        cells[first[p] + second[p]] += 1
+    n = len(yn)
+    observed = (cells["yy"] + cells["nn"]) / n if n else None
+    kappa = None
+    if n:
+        p1 = (cells["yy"] + cells["yn"]) / n
+        p2 = (cells["yy"] + cells["ny"]) / n
+        chance = p1 * p2 + (1 - p1) * (1 - p2)
+        kappa = (observed - chance) / (1 - chance) if chance < 1 else None
+    return {
+        "both_answered": len(both),
+        "both_y_or_n": n,
+        "skipped_by_either": len(both) - n,
+        "agree": cells["yy"] + cells["nn"],
+        "percent_agreement": observed,
+        "cohens_kappa": kappa,
+        "confusion": {
+            "first_y_second_y": cells["yy"],
+            "first_y_second_n": cells["yn"],
+            "first_n_second_y": cells["ny"],
+            "first_n_second_n": cells["nn"],
+        },
+        "disagreements": sorted(p for p in yn if first[p] != second[p]),
+    }
+
+
 def hard_case_table(
     sample: list[dict], labels: dict[str, str], accepts: dict[str, Callable[..., bool]]
 ) -> dict:

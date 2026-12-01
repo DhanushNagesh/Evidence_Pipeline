@@ -158,10 +158,25 @@ def test_end_to_end_on_synthetic_corpus(fresh_database, tmp_path, config, monkey
     json.dumps(rows)  # the sample file must serialize
 
 
-def test_hand_label_section_before_and_after_labels(tmp_path, monkeypatch):
-    sample_path, labels_path = tmp_path / "s.jsonl", tmp_path / "l.jsonl"
-    monkeypatch.setattr(eval_dedup, "SAMPLE_PATH", sample_path)
-    monkeypatch.setattr(eval_dedup, "LABELS_PATH", labels_path)
+def _write_labels(path, rows, answers):
+    path.write_text(
+        "".join(
+            json.dumps({"pair_id": r["pair_id"], "label": a}) + "\n"
+            for r, a in zip(rows, answers, strict=True)
+            if a is not None
+        )
+    )
+
+
+def test_hand_label_section_claude_labels_and_blind_check(tmp_path, monkeypatch):
+    paths = {
+        "SAMPLE_PATH": tmp_path / "s.jsonl",
+        "LABELS_PATH": tmp_path / "human.jsonl",
+        "CLAUDE_LABELS_PATH": tmp_path / "claude.jsonl",
+        "CHECK_PATH": tmp_path / "check.txt",
+    }
+    for name, path in paths.items():
+        monkeypatch.setattr(eval_dedup, name, path)
     assert eval_dedup.hand_label_section(CONFIG)["status"] == "TBD: no sample drawn"
     rows = [
         {
@@ -170,6 +185,8 @@ def test_hand_label_section_before_and_after_labels(tmp_path, monkeypatch):
             "stratum": "fuzzy [0.9,0.95)",
             "stratum_size": 40,
             "scores": {"fuzzy": 0.92, "embed": 0.99},
+            "a": {"source_id": f"pubmed:{i}", "doi": None, "pub_types": []},
+            "b": {"source_id": f"europepmc:MED:{i}", "doi": None, "pub_types": []},
         }
         for i in range(4)
     ] + [
@@ -181,17 +198,26 @@ def test_hand_label_section_before_and_after_labels(tmp_path, monkeypatch):
             "scores": {},
         }
     ]
-    sample_path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    paths["SAMPLE_PATH"].write_text("".join(json.dumps(r) + "\n" for r in rows))
     assert eval_dedup.hand_label_section(CONFIG)["status"] == "TBD: not labeled yet"
-    answers = ["y", "y", "n", "skip", "n"]
-    labels_path.write_text(
-        "".join(
-            json.dumps({"pair_id": r["pair_id"], "label": a}) + "\n"
-            for r, a in zip(rows, answers, strict=True)
-        )
-    )
+
+    # Claude labels everything; Dhanush labels the 3-pair check subset and disagrees once.
+    _write_labels(paths["CLAUDE_LABELS_PATH"], rows, ["y", "y", "n", "skip", "n"])
+    paths["CHECK_PATH"].write_text("p0\np2\nh\n")
+    _write_labels(paths["LABELS_PATH"], rows, ["y", None, "y", None, "n"])
     out = eval_dedup.hand_label_section(CONFIG)
-    assert out["status"] == "complete"
-    assert out["candidates_labeled"] == 3 and out["candidates_skipped"] == 1
-    assert out["per_pass"]["fuzzy"]["precision"] == pytest.approx(2 / 3)
-    assert out["hard_cases"]["same_author_year"]["n"] == 1
+    assert out["status"] == "complete" and out["labels_of_record"] == "claude"
+    est = out["estimates"]
+    assert est["candidates_labeled"] == 3 and est["candidates_skipped"] == 1
+    assert est["per_pass"]["fuzzy"]["precision"] == pytest.approx(2 / 3)
+    assert est["hard_cases"]["same_author_year"]["n"] == 1
+    agree = out["check_subset"]["agreement_claude_vs_dhanush"]
+    assert (agree["both_y_or_n"], agree["agree"], agree["disagreements"]) == (3, 2, ["p2"])
+    # Dhanush's "y" on p2 replaces Claude's "n": all three labeled fuzzy pairs become duplicates.
+    merged = out["estimates_claude_with_dhanush_overrides"]
+    assert merged["per_pass"]["fuzzy"]["precision"] == pytest.approx(1.0)
+    assert out["label_counts"]["dhanush"]["answered"] == 3
+
+    # Once Dhanush has answered every pair, his labels are the labels of record.
+    _write_labels(paths["LABELS_PATH"], rows, ["y", "y", "y", "n", "n"])
+    assert eval_dedup.hand_label_section(CONFIG)["labels_of_record"] == "dhanush"
