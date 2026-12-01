@@ -175,7 +175,7 @@ def test_hand_label_section_before_and_after_labels(tmp_path, monkeypatch):
     ] + [
         {
             "pair_id": "h",
-            "design": "hard_negative",
+            "design": "hard_case",
             "stratum": "same_author_year",
             "stratum_size": 7,
             "scores": {},
@@ -194,4 +194,4 @@ def test_hand_label_section_before_and_after_labels(tmp_path, monkeypatch):
     assert out["status"] == "complete"
     assert out["candidates_labeled"] == 3 and out["candidates_skipped"] == 1
     assert out["per_pass"]["fuzzy"]["precision"] == pytest.approx(2 / 3)
-    assert out["hard_negatives"]["same_author_year"]["n"] == 1
+    assert out["hard_cases"]["same_author_year"]["n"] == 1

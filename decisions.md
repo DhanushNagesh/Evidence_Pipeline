@@ -183,15 +183,15 @@ descending, PubMed before Europe PMC, source_id). PMIDs join to MeSH and everyth
 abstract gives screening more to read, and the final source_id tiebreak makes the choice the same
 on every run, so cluster ids (the canonical record's id) are stable and the load stays idempotent.
 
-### D37 — Hand-label sample: stratified candidates with design weights, hard negatives apart
+### D37 — Hand-label sample: stratified candidates with design weights, hard cases apart
 2026-11-30 · proposed · defensible
-200 pairs: 150 from the union of all stored candidate pairs and 50 rule-based hard negatives.
+200 pairs: 150 from the union of all stored candidate pairs and 50 rule-based hard cases.
 Each candidate pair belongs to one stratum (exact; else a fuzzy score band; else an embedding
 band; two bands below each threshold, two above) and strata are sampled uniformly, 10 pairs for
 exact and an even split of the rest. Estimates weight each labeled pair by stratum size / labeled
 pairs in its stratum (Hajek), so precision describes all candidate pairs, not the oversampled
 bands; with equal weights a 20-pair sample of a 3,000-pair band would count as much as a 20-pair
-sample of a 50-pair band. Intervals come from a within-stratum bootstrap. Hard negatives may lie
+sample of a 50-pair band. Intervals come from a within-stratum bootstrap. Hard cases may lie
 outside the candidates, so they are reported in their own table (false merges per pass, and
 duplicates no pass proposed). Simpler alternative: a uniform random sample of candidates, which
 would be almost all easy cross-source copies and say little about the threshold region.

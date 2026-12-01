@@ -27,9 +27,9 @@ from evidence.dedup.sampling import (
     HARD_KINDS,
     band_edges,
     candidate_scores,
-    hard_negative_pools,
+    hard_case_pools,
     sample_candidates,
-    sample_hard_negatives,
+    sample_hard_cases,
 )
 
 LABELS_DIR = PROJECT_ROOT / "data" / "labels"
@@ -37,7 +37,7 @@ SAMPLE_PATH = LABELS_DIR / "dedup_sample.jsonl"
 LABELS_PATH = LABELS_DIR / "dedup_pairs.jsonl"
 SEED = 20261130
 TOTAL = 200
-HARD_NEGATIVES = 50
+HARD_CASES = 50
 EXACT = 10
 
 DEFINITION = """\
@@ -77,17 +77,17 @@ def draw_sample(conn, fuzzy_cfg, embed_cfg, seed: int = SEED) -> list[dict]:
     rng = random.Random(seed)
     fuzzy_edges = band_edges(fuzzy_cfg.floor, fuzzy_cfg.threshold)
     embed_edges = band_edges(embed_cfg.floor, embed_cfg.threshold)
-    picked = sample_candidates(scores, fuzzy_edges, embed_edges, TOTAL - HARD_NEGATIVES, EXACT, rng)
-    shortfall = TOTAL - HARD_NEGATIVES - len(picked)
-    pools = hard_negative_pools(list(records.values()))
+    picked = sample_candidates(scores, fuzzy_edges, embed_edges, TOTAL - HARD_CASES, EXACT, rng)
+    shortfall = TOTAL - HARD_CASES - len(picked)
+    pools = hard_case_pools(list(records.values()))
     kinds_of: dict = {}
     for kind in HARD_KINDS:
         for p in pools[kind]:
             kinds_of.setdefault(p, []).append(kind)
-    picked += sample_hard_negatives(
+    picked += sample_hard_cases(
         pools,
         scores,
-        HARD_NEGATIVES + shortfall,
+        HARD_CASES + shortfall,
         rng,
         exclude={p.pair for p in picked},
     )

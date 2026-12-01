@@ -1,4 +1,4 @@
-"""Stratified sample of candidate pairs for hand labeling, plus deliberate hard negatives.
+"""Stratified sample of candidate pairs for hand labeling, plus deliberate hard cases.
 
 Two designs, kept apart because they answer different questions:
 
@@ -7,11 +7,13 @@ Two designs, kept apart because they answer different questions:
   an embedding score band. Each stratum is sampled uniformly. A labeled pair then stands for
   stratum_size / labeled_in_stratum pairs of U, which is its weight in the precision and recall
   estimates (eval/dedup.py), so a 20-pair sample of a 3,000-pair band counts 150x.
-- "hard_negative": pairs picked by rule to look alike while (usually) not being the same paper:
-  same first author and year with a different title, a conference abstract and a journal paper
-  by the same first author, and an erratum or comment and the article it refers to. These may
-  lie outside U; they test whether the passes wrongly merge them, and any that turn out to be
-  real duplicates outside U are recall misses.
+- "hard_case": pairs picked by rule because they are easy to get wrong. Three kinds are hard
+  negatives (usually not the same paper): same first author and year with a different title, a
+  conference abstract and a journal paper by the same first author, and an erratum, comment, or
+  retraction notice and the article it concerns. One kind is a hard positive under D33: a
+  preprint and its published version, linked by Europe PMC ("Preprint of"). These pairs may lie
+  outside U; they test whether the passes merge what they should not, and any real duplicate
+  among them that no pass proposed is a recall miss.
 """
 
 import random
@@ -25,22 +27,26 @@ from rapidfuzz import fuzz
 from evidence.dedup.records import DedupRecord, Pair, pair
 
 EXACT_PASSES = ("exact_doi", "exact_pmid")
-HARD_KINDS = ("same_author_year", "conference_vs_journal", "erratum_or_comment")
+HARD_KINDS = (
+    "same_author_year",
+    "conference_vs_journal",
+    "erratum_or_comment",
+    "preprint_vs_published",
+)
 # Publication types that mark a conference abstract (PubMed "Congress"; Europe PMC and
 # publisher-supplied variants).
 CONFERENCE_TYPES = {"congress", "meeting abstract", "conference paper", "conference abstract"}
-# Relations from PubMed CommentsCorrections and Europe PMC commentCorrectionList that point from
-# a notice (erratum, comment, retraction, expression of concern) to the article it is about.
-NOTICE_RELATIONS = (
-    "erratumfor",
-    "erratum for",
-    "commenton",
-    "comment on",
-    "retractionof",
-    "retraction of",
-    "expressionofconcernfor",
-    "expression of concern for",
-)
+# Relations (PubMed CommentsCorrections, Europe PMC commentCorrectionList) between a notice
+# (erratum, comment, retraction, expression of concern) and its article, in either direction:
+# the article carries "ErratumIn -> notice", the notice "ErratumFor -> article". In this corpus
+# almost all links are the "In" kind, because the notices themselves rarely match the query.
+NOTICE_RELATIONS = {
+    f"{kind}{sep}{direction}"
+    for kind in ("erratum", "comment", "retraction", "expressionofconcern", "expression of concern")
+    for direction in ("in", "for", "on", "of")
+    for sep in ("", " ")
+}
+PREPRINT_RELATIONS = {"preprint of", "preprintof", "preprint in", "preprintin"}
 
 
 def band_edges(floor: float, threshold: float) -> list[float]:
@@ -106,7 +112,7 @@ def allocate(sizes: dict[str, int], total: int, fixed: dict[str, int] | None = N
 @dataclass
 class SampledPair:
     pair: Pair
-    design: str  # "candidates" or "hard_negative"
+    design: str  # "candidates" or "hard_case"
     stratum: str
     stratum_size: int
     scores: dict[str, float]
@@ -136,7 +142,7 @@ def _is_conference(r: DedupRecord) -> bool:
     return any(t.casefold() in CONFERENCE_TYPES for t in r.pub_types)
 
 
-def hard_negative_pools(records: list[DedupRecord]) -> dict[str, list[Pair]]:
+def hard_case_pools(records: list[DedupRecord]) -> dict[str, list[Pair]]:
     """All pairs matching each hard-negative rule (before sampling)."""
     pools: dict[str, set[Pair]] = {k: set() for k in HARD_KINDS}
     by_author_year: dict[tuple, list[DedupRecord]] = defaultdict(list)
@@ -164,14 +170,23 @@ def hard_negative_pools(records: list[DedupRecord]) -> dict[str, list[Pair]]:
             by_pmid[r.pmid].append(r)
     for r in records:
         for relation, target in r.links or []:
-            if relation.casefold() in NOTICE_RELATIONS:
-                for t in by_pmid.get(str(target), []):
-                    if t.id != r.id:
-                        pools["erratum_or_comment"].add(pair(r.id, t.id))
+            rel = relation.casefold()
+            kind = (
+                "erratum_or_comment"
+                if rel in NOTICE_RELATIONS
+                else "preprint_vs_published"
+                if rel in PREPRINT_RELATIONS
+                else None
+            )
+            if kind is None:
+                continue
+            for t in by_pmid.get(str(target), []):
+                if t.id != r.id:
+                    pools[kind].add(pair(r.id, t.id))
     return {k: sorted(v) for k, v in pools.items()}
 
 
-def sample_hard_negatives(
+def sample_hard_cases(
     pools: dict[str, list[Pair]],
     scores: dict[Pair, dict[str, float]],
     total: int,
@@ -186,5 +201,5 @@ def sample_hard_negatives(
         available = [p for p in pools[kind] if p not in taken]
         for p in rng.sample(available, min(alloc[kind], len(available))):
             taken.add(p)
-            out.append(SampledPair(p, "hard_negative", kind, len(pools[kind]), scores.get(p, {})))
+            out.append(SampledPair(p, "hard_case", kind, len(pools[kind]), scores.get(p, {})))
     return out

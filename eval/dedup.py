@@ -31,7 +31,7 @@ from evidence.dedup.fuzzy import blocked_together, blocking_keys, title_score
 from evidence.dedup.label_cli import LABELS_PATH, SAMPLE_PATH, current_labels, read_jsonl
 from evidence.dedup.pipeline import EXACT_PASSES, load_config
 from evidence.dedup.records import fetch_records
-from evidence.dedup.sampling import hard_negative_pools
+from evidence.dedup.sampling import hard_case_pools
 from evidence.ingest import corpus
 from evidence.ingest.rawstore import RawStore
 from evidence.normalize.records import normalize_files
@@ -143,15 +143,15 @@ def hnsw_section(conn, passes, config) -> dict:
 def hand_label_section(config, records=None) -> dict:
     sample = read_jsonl(SAMPLE_PATH)
     labels = current_labels(LABELS_PATH)
-    pools = {k: len(v) for k, v in hard_negative_pools(records).items()} if records else None
+    pools = {k: len(v) for k, v in hard_case_pools(records).items()} if records else None
     if not sample:
-        return {"status": "TBD: no sample drawn", "hard_negative_pool_sizes": pools}
+        return {"status": "TBD: no sample drawn", "hard_case_pool_sizes": pools}
     answered = sum(1 for row in sample if row["pair_id"] in labels)
     if answered == 0:
         return {
             "status": "TBD: not labeled yet",
             "sampled": len(sample),
-            "hard_negative_pool_sizes": pools,
+            "hard_case_pool_sizes": pools,
         }
     candidates = [row for row in sample if row["design"] == "candidates"]
     rows, skipped = ev.labeled_pairs(candidates, labels)
@@ -192,8 +192,8 @@ def hand_label_section(config, records=None) -> dict:
             ]
             for name in ("fuzzy", "embed")
         },
-        "hard_negative_pool_sizes": pools,
-        "hard_negatives": ev.hard_negative_table(
+        "hard_case_pool_sizes": pools,
+        "hard_cases": ev.hard_case_table(
             sample, labels, rules | {"any": cumulative["exact+fuzzy+embed"]}
         ),
     }

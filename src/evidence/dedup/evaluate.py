@@ -12,7 +12,7 @@ Hand labels. Pairs from the "candidates" design are weighted by stratum_size / l
 the stratum (Hajek estimator), so each estimate is about all candidate pairs, not just the
 sample. Skipped pairs are dropped before weighting, which assumes skips are random within a
 stratum. Recall from hand labels is relative to the duplicates among stored candidate pairs:
-a duplicate no pass ever proposed cannot be counted (the hard negatives report those).
+a duplicate no pass ever proposed cannot be counted (the hard-case table reports those).
 """
 
 import math
@@ -189,7 +189,7 @@ def bootstrap_ci(
     return out
 
 
-def hard_negative_table(
+def hard_case_table(
     sample: list[dict], labels: dict[str, str], accepts: dict[str, Callable[[Scores], bool]]
 ) -> dict:
     """Per hard-negative kind: answers, which passes would merge them, and what that costs.
@@ -200,9 +200,7 @@ def hard_negative_table(
     out: dict[str, dict] = {}
     any_pass = accepts["any"]
     for row in sample:
-        kinds = row.get("hard_kinds") or (
-            [row["stratum"]] if row["design"] == "hard_negative" else []
-        )
+        kinds = row.get("hard_kinds") or ([row["stratum"]] if row["design"] == "hard_case" else [])
         for kind in kinds:
             _tally(out, kind, row, labels, accepts, any_pass)
     for t in out.values():
@@ -215,7 +213,7 @@ def _tally(out, kind, row, labels, accepts, any_pass) -> None:
         kind,
         {
             "sampled": 0,
-            "drawn_as_hard_negative": 0,
+            "drawn_as_hard_case": 0,
             "y": 0,
             "n": 0,
             "skip": 0,
@@ -226,7 +224,7 @@ def _tally(out, kind, row, labels, accepts, any_pass) -> None:
         },
     )
     t["sampled"] += 1
-    t["drawn_as_hard_negative"] += row["design"] == "hard_negative"
+    t["drawn_as_hard_case"] += row["design"] == "hard_case"
     answer = labels.get(row["pair_id"], "unlabeled")
     t[answer] += 1
     for name, fn in accepts.items():
