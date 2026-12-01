@@ -9,7 +9,7 @@ from evidence.dedup.sampling import (
     allocate,
     band,
     band_edges,
-    hard_negative_pools,
+    hard_case_pools,
     sample_candidates,
     stratum,
 )
@@ -107,25 +107,25 @@ def test_predicate_exact_passes_need_no_threshold():
     assert not accepts({"embed": 0.9, "fuzzy": 0.99})
 
 
-def test_hard_negative_table_counts_false_merges_and_misses():
+def test_hard_case_table_counts_false_merges_and_misses():
     sample = [
         {
             "pair_id": "a",
-            "design": "hard_negative",
+            "design": "hard_case",
             "stratum": "erratum_or_comment",
             "stratum_size": 4,
             "scores": {"fuzzy": 0.97},
         },
         {
             "pair_id": "b",
-            "design": "hard_negative",
+            "design": "hard_case",
             "stratum": "erratum_or_comment",
             "stratum_size": 4,
             "scores": {},
         },
         {
             "pair_id": "c",
-            "design": "hard_negative",
+            "design": "hard_case",
             "stratum": "same_author_year",
             "stratum_size": 9,
             "scores": {},
@@ -133,7 +133,7 @@ def test_hard_negative_table_counts_false_merges_and_misses():
     ]
     labels = {"a": "n", "b": "n", "c": "y"}
     fuzzy = ev.predicate({"fuzzy": 0.95})
-    table = ev.hard_negative_table(sample, labels, {"fuzzy": fuzzy, "any": fuzzy})
+    table = ev.hard_case_table(sample, labels, {"fuzzy": fuzzy, "any": fuzzy})
     assert table["erratum_or_comment"]["false_merges"] == 1
     assert table["erratum_or_comment"]["flagged_by"] == {"fuzzy": 1}
     assert table["same_author_year"]["missed_duplicates"] == 1
@@ -176,7 +176,7 @@ def test_sample_candidates_is_seeded_and_records_stratum_sizes():
     assert sum(sizes.values()) == 300
 
 
-def test_hard_negative_pools():
+def test_hard_case_pools():
     records = [
         rec(1, pmid="1", title="Robotic hernia repair outcomes", first_author="Lee", year=2024),
         rec(
@@ -192,11 +192,15 @@ def test_hard_negative_pools():
         ),
         rec(4, pmid="4", title="Erratum", links=[["ErratumFor", "1"]]),
         rec(5, pmid="5", title="Other", links=[["Cites", "1"]]),
+        rec(6, pmid="6", title="Paper", links=[["Comment in", "7"]]),  # article -> notice
+        rec(7, pmid="7", title="Comment on: Paper"),
+        rec(8, source="europepmc", title="Paper, preprint", links=[["Preprint of", "6"]]),
     ]
-    pools = hard_negative_pools(records)
+    pools = hard_case_pools(records)
     assert (1, 2) in pools["same_author_year"] and (1, 3) not in pools["same_author_year"]
     assert pools["conference_vs_journal"] == [(1, 3)]
-    assert pools["erratum_or_comment"] == [(1, 4)]
+    assert pools["erratum_or_comment"] == [(1, 4), (6, 7)]
+    assert pools["preprint_vs_published"] == [(6, 8)]
 
 
 # Labeling loop
