@@ -113,3 +113,85 @@ digits, and bare PMCID digits get the `PMC` prefix. Normalizing in one place mea
 (PubMed, Europe PMC) produce identical join and dedup keys without agreeing on it separately. The cost: one
 malformed DOI in a source raises during ingest, and the ingest code must decide (drop the DOI, keep the record)
 explicitly. Not handled: percent-encoded DOIs copied from URLs.
+
+<!-- WP3 decisions are numbered from D30 so they cannot collide with WP1's, written in parallel. -->
+
+### D30 — Robotic-surgery corpus queries and date window
+2026-11-30 · proposed · defensible
+TBD: filled in from live counts before the corpus fetch.
+
+### D31 — Raw store keys are logical requests, not URLs; efetch is keyed without its WebEnv
+2026-11-30 · proposed · defensible
+A raw file is named by the sha256 of its canonical request (sorted-key JSON, with `api_key`,
+`email`, and `tool` removed, so a keyed and a keyless run share one cache and no secret lands in a
+file name). An efetch batch is keyed by (esearch request key, retstart, retmax), not by its URL:
+the WebEnv in the URL is a session token that changes on every esearch, so URL keys would make
+every rerun a cache miss and break "a second run makes zero network calls". Each efetch batch is
+checked against the esearch id list; when the WebEnv has expired (NCBI drops idle ones after some
+hours, so a run resumed the next day hits it) or the history batch disagrees with the id list,
+the batch is refetched by explicit ids under the same key. PMIDs still absent are reported as
+missing, not retried. Cost of the id-list check: esearch returns at most 10,000 ids, so a query
+with more hits is refused and must be split by date. Files are created with an atomic
+create-if-absent (temp file + hard link), so nothing is ever overwritten.
+
+### D32 — Request pacing: a burst-free token bucket at 95% of NCBI's limit
+2026-11-30 · proposed · defensible
+NCBI allows 10 requests/s with a key and 3/s without. A token bucket with capacity > 1 lets a
+burst out after an idle spell (capacity 3 at 3/s can put 5 sends in one second), so capacity is 1:
+sends are at least 1/rate apart. Rates are 9.5/s and 2.85/s: sends are spaced on our clock but
+counted on NCBI's, and network jitter can bunch them. Europe PMC publishes no limit; it gets 5/s.
+Retries use full-jitter exponential backoff (attempt n sleeps uniform [0, 2^(n-1)] s, capped at
+60 s, at least Retry-After) on 429, 5xx, and transport errors, up to 6 attempts; other 4xx fail at
+once. Error messages and logs pass through a redactor because NCBI echoes a rejected key in its
+JSON error body and httpx logs full URLs at INFO (silenced to WARNING in the CLIs).
+
+### D33 — What counts as a duplicate when labeling
+2026-11-30 · proposed, **needs Dhanush** · defensible
+A pair is a duplicate if both records are the same publication: two database copies of one
+article, or a preprint and its published version. Not duplicates: different papers by the same
+authors, a conference abstract and the full paper, and an erratum, comment, or retraction notice
+and the article it concerns. Reason: dedup feeds screening, where a preprint and its journal
+version get the same decision and screening both is wasted work, while a notice or an abstract is
+a different record that review tools keep and link. Alternative: count preprint/journal pairs as
+distinct, which is stricter and would lower measured recall on those pairs.
+
+### D34 — Fuzzy pass: two blocking keys, surname must agree, rapidfuzz `ratio`
+2026-11-30 · proposed · defensible
+A pair is compared if it shares the first three title tokens **or** the first author's surname
+key, has years within 1 (or a missing year), and the surnames agree (or one is missing). The score
+is `rapidfuzz.fuzz.ratio` on the folded title (normalized Indel similarity, 0–1). The surname
+block catches retitled versions whose first three words differ; the surname condition stops two
+different papers with near-identical generic titles ("Robotic surgery: a review") from matching.
+Blocking recall on the silver set is reported, so its cost is measured, not assumed. Simpler
+alternative: one key (first three title tokens), which misses any retitled version.
+
+### D35 — Thresholds: chosen on the silver set by a fixed rule, checked on hand labels
+2026-11-30 · proposed · defensible
+For the fuzzy and embedding passes the decision threshold is the lowest grid value (step 0.01)
+at which ID-blind silver precision, and precision at every higher value, is at least 0.99.
+This favors precision: a wrong merge deletes a distinct paper from the corpus, the dedup
+equivalent of a missed study. The rule was fixed before the data was seen and before any hand
+labels existed, so the hand-label precision and recall at the chosen thresholds are an
+out-of-sample check. The silver numbers at those thresholds are in-sample and say so in the
+results. Pairs below the threshold down to a storage floor (fuzzy 0.70, embed 0.85) are kept so
+the sweep and the labeling sample can see them.
+
+### D36 — Canonical record: has PMID, then longest abstract, then PubMed, then source_id
+2026-11-30 · proposed · defensible
+Within a cluster the canonical record is the first under the key (no PMID last, abstract length
+descending, PubMed before Europe PMC, source_id). PMIDs join to MeSH and everything else, a longer
+abstract gives screening more to read, and the final source_id tiebreak makes the choice the same
+on every run, so cluster ids (the canonical record's id) are stable and the load stays idempotent.
+
+### D37 — Hand-label sample: stratified candidates with design weights, hard negatives apart
+2026-11-30 · proposed · defensible
+200 pairs: 150 from the union of all stored candidate pairs and 50 rule-based hard negatives.
+Each candidate pair belongs to one stratum (exact; else a fuzzy score band; else an embedding
+band; two bands below each threshold, two above) and strata are sampled uniformly, 10 pairs for
+exact and an even split of the rest. Estimates weight each labeled pair by stratum size / labeled
+pairs in its stratum (Hajek), so precision describes all candidate pairs, not the oversampled
+bands; with equal weights a 20-pair sample of a 3,000-pair band would count as much as a 20-pair
+sample of a 50-pair band. Intervals come from a within-stratum bootstrap. Hard negatives may lie
+outside the candidates, so they are reported in their own table (false merges per pass, and
+duplicates no pass proposed). Simpler alternative: a uniform random sample of candidates, which
+would be almost all easy cross-source copies and say little about the threshold region.

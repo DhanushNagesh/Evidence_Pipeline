@@ -7,7 +7,7 @@ and, when they exist, data/labels/dedup_sample.jsonl + dedup_pairs.jsonl. Writes
   corpus      fetch and normalization counts, records per source
   silver      ID-blind precision/recall per pass and cumulative on PMID-linked pairs, threshold
               sweeps for fuzzy and embed, blocking recall, and the thresholds the selection rule
-              picks (decisions.md D19)
+              picks (decisions.md D35)
   hnsw        how many exact nearest-neighbor pairs the HNSW index returned
   hand_labels weighted precision/recall per pass and cumulative, sweeps, bootstrap intervals,
               the hard-negative table; "TBD" until Dhanush has labeled
