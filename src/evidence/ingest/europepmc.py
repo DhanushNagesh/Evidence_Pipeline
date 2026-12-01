@@ -37,16 +37,20 @@ class EuropePMCFetcher:
         page_size: int = 1000,
         client: PoliteClient | None = None,
         rate: float = DEFAULT_RATE,
+        offline: bool = False,
     ):
         self.store = store
         self.page_size = page_size
         self.rate = rate
         self._client = client
+        self.offline = offline
         self.network_calls = 0
         self.store_hits = 0
 
     @property
     def client(self) -> PoliteClient:
+        if self.offline:
+            raise FetchError("raw store miss in offline mode; run the fetch step first")
         if self._client is None:
             self._client = PoliteClient(TokenBucket(self.rate))
         return self._client
@@ -70,8 +74,9 @@ class EuropePMCFetcher:
             self.store_hits += 1
             return _parse_page(body), True
         params = {k: v for k, v in request.items() if k not in ("source", "endpoint")}
+        client = self.client  # raises first in offline mode, so the counter stays honest
         self.network_calls += 1
-        body = self.client.request("GET", SEARCH_URL, params=params).content
+        body = client.request("GET", SEARCH_URL, params=params).content
         page = _parse_page(body)
         self.store.put(SOURCE, request, "json", body)
         return page, False
@@ -79,8 +84,9 @@ class EuropePMCFetcher:
     def count(self, query: str) -> int:
         """Hit count only (pageSize=1, not stored). For sizing a query; always a network call."""
         params = {"query": query, "format": "json", "resultType": "lite", "pageSize": 1}
+        client = self.client
         self.network_calls += 1
-        body = self.client.request("GET", SEARCH_URL, params=params).content
+        body = client.request("GET", SEARCH_URL, params=params).content
         return int(_parse_page(body)["hitCount"])
 
     def fetch(self, query: str) -> FetchSummary:

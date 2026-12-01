@@ -1,0 +1,10 @@
+# Robotic-surgery corpus queries (WP3). Provisional until sized against live counts; the final
+# queries and counts are recorded in decisions.md.
+pubmed:
+  term: '"robotic surgical procedures"[MeSH] OR "da Vinci"[tiab]'
+  datetype: pdat
+  mindate: "2024/01/01"
+  maxdate: "2024/12/31"
+europepmc:
+  query: '(MESH:"Robotic Surgical Procedures" OR TITLE:"da Vinci" OR ABSTRACT:"da Vinci") AND PUB_YEAR:2024'
+  page_size: 1000
