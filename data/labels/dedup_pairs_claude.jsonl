@@ -1,0 +1,200 @@
+{"pair_id": "europepmc:MED:40569363|pubmed:40650790", "label": "n", "reason": "different papers: cervical vs lumbar screw placement, different DOIs", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39232095|europepmc:MED:39402370", "label": "n", "reason": "different meta-analyses by the same group (platform comparison vs NeuroSAFE)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR997097|pubmed:40468285", "label": "y", "reason": "Research Square preprint and its published BMC Surgery version, same title and abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40643701|pubmed:40650831", "label": "n", "reason": "two different letters by different authors about the same article", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40856864|europepmc:MED:41071415", "label": "n", "reason": "reply to a critical appraisal vs the original proposal", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40787747|europepmc:MED:40874414", "label": "n", "reason": "different video articles in one series: right vs left S3 segmentectomy", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39284034|pubmed:39864806", "label": "n", "reason": "different reviews of spinal robotics by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41151180|pubmed:40082002", "label": "n", "reason": "study protocol vs the completed network meta-analysis: separate publications", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40920355|pubmed:40920360", "label": "n", "reason": "different video articles in one series: right vs left S1+S2 segmentectomy", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40329149|pubmed:41428157", "label": "n", "reason": "different meta-analyses by the same group (cholecystectomy vs Nissen)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40009253|pubmed:40346431", "label": "n", "reason": "different gastrectomy cohort studies, different authors and journals", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39924099|pubmed:40057115", "label": "n", "reason": "same team and procedure but separate articles in JMIG and Fertility and Sterility", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40067529|pubmed:40691551", "label": "n", "reason": "different studies from one institution: urinary diversion vs neobladder", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41102825|europepmc:PPR:PPR1016268", "label": "y", "reason": "Research Square preprint and the published Trials protocol, same title and abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR1124032|pubmed:41460398", "label": "y", "reason": "Research Square preprint and its published systematic review, same title and abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40587008|europepmc:MED:41193913", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39865275|pubmed:40583450", "label": "n", "reason": "unrelated papers (knee arthroplasty vs costectomy)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40524569|pubmed:40770525", "label": "n", "reason": "different meta-analyses by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40397356|europepmc:MED:41405777", "label": "n", "reason": "different papers on surgical sustainability", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40753306|europepmc:PPR:PPR1053546", "label": "y", "reason": "preprint submitted to J Robotic Surg and its published version, same abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41249749|pubmed:41243042", "label": "y", "reason": "identical title, authors, abstract, journal; the publisher registered it twice (two DOIs)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40549444|europepmc:MED:40914745", "label": "n", "reason": "different meta-analyses (gastrectomy vs TME)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40730358|pubmed:40730358", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40067529|pubmed:40691551", "label": "n", "reason": "different studies from one institution: urinary diversion vs neobladder", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40691551|pubmed:40067529", "label": "n", "reason": "different studies from one institution: neobladder vs urinary diversion", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40285756|pubmed:40533294", "label": "n", "reason": "different papers on single-port prostatectomy", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40991408|pubmed:40991408", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40418406|pubmed:41113430", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40317374|pubmed:41297277", "label": "n", "reason": "cohort study vs a comment letter by a different group", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41023463|europepmc:MED:41359075", "label": "n", "reason": "different meta-analyses by the same group (IPOM vs gastrectomy)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41396334|pubmed:41276734", "label": "n", "reason": "survey vs bibliometric analysis", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41278228|europepmc:MED:41278234", "label": "y", "reason": "Portuguese and English versions of one article (same journal, consecutive PMIDs/DOIs)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39652134|pubmed:41305852", "label": "n", "reason": "different TORS studies by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39729917|europepmc:MED:41316194", "label": "n", "reason": "unrelated papers (dental implants vs gastric duplication)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40118371|europepmc:MED:41060471", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41460398|europepmc:PPR:PPR1124032", "label": "y", "reason": "Research Square preprint and its published systematic review, same title and abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40391953|pubmed:40875991", "label": "n", "reason": "different AI reviews by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40307626|pubmed:40425896", "label": "n", "reason": "different TKA sleep-quality studies by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40009280|pubmed:40057638", "label": "n", "reason": "different meta-analyses by the same group (urologic surgery vs prostatectomy)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41476616|europepmc:MED:41476617", "label": "y", "reason": "Portuguese and English versions of one article (same journal, consecutive PMIDs/DOIs)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39832045|pubmed:40966817", "label": "n", "reason": "different platform-comparison studies by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41071415|pubmed:40856864", "label": "n", "reason": "reply to a critical appraisal vs the original proposal", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40686054|pubmed:40840662", "label": "n", "reason": "different TKA alignment studies", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39996915|europepmc:PPR:PPR967015", "label": "y", "reason": "Preprints.org preprint and its published Current Oncology version", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40787747|pubmed:40874414", "label": "n", "reason": "different video articles in one series: left vs right S3 segmentectomy", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39622442|pubmed:40891480", "label": "n", "reason": "different ureteroplasty cohorts (lingual vs buccal graft), different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40468285|europepmc:PPR:PPR997097", "label": "y", "reason": "Research Square preprint and its published BMC Surgery version", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:41014455|pubmed:41201591", "label": "n", "reason": "unrelated papers on robotic training", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40546011|europepmc:MED:41242954", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40931101|pubmed:41288428", "label": "n", "reason": "randomized trial vs a meta-analysis of trials", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41184146|europepmc:PPR:PPR1049569", "label": "y", "reason": "Research Square preprint and its published version, same authors and study, retitled", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:41243047|pubmed:41423368", "label": "n", "reason": "different prostatectomy papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40167584|pubmed:40690133", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40787747|pubmed:41159497", "label": "n", "reason": "different video articles in one series: left S1-S3 vs right S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40412012|pubmed:41207828", "label": "n", "reason": "different liver resection cohorts", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39657986|pubmed:40521581", "label": "n", "reason": "same team, different procedures (sacrocolpopexy vs hysterectomy)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40009280|pubmed:40057638", "label": "n", "reason": "different meta-analyses by the same group (urologic surgery vs prostatectomy)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40767623|pubmed:39792047", "label": "n", "reason": "different video articles in one series: right S3 vs right S1", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41186179|pubmed:39460860", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR1101701|pubmed:41175288", "label": "y", "reason": "Research Square posting of the same manuscript (same abstract), title prefixed with an editor note", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40637829|pubmed:41274832", "label": "n", "reason": "different pancreatectomy papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39159885|europepmc:MED:40152720", "label": "n", "reason": "different thymoma cohorts", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40650831|pubmed:40643701", "label": "n", "reason": "two different letters by different authors about the same article", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40307626|europepmc:MED:40425896", "label": "n", "reason": "different TKA sleep-quality studies by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:38935118|pubmed:39715160", "label": "n", "reason": "different meta-analyses by the same group (vs laparoscopic vs open)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39792870|pubmed:40592673", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR1016268|pubmed:41102825", "label": "y", "reason": "Research Square preprint and the published Trials protocol", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40920355|europepmc:MED:41159497", "label": "n", "reason": "different video articles in one series: left S1+S2 vs left S1-S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40787747|pubmed:40464318", "label": "n", "reason": "different video articles in one series: left S8 vs right S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41577480|pubmed:40011330", "label": "n", "reason": "different lung-resection pain studies", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40643701|europepmc:MED:40650831", "label": "n", "reason": "two different letters by different authors about the same article", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40574432|pubmed:40826735", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40307469|pubmed:41402687", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40787747|pubmed:40874414", "label": "n", "reason": "different video articles in one series: left vs right S3 segmentectomy", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40379827|pubmed:40379827", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40425896|pubmed:40307626", "label": "n", "reason": "different TKA sleep-quality studies by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40067494|pubmed:40260829", "label": "n", "reason": "different RPLND studies by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40874414|europepmc:MED:40920355", "label": "n", "reason": "different video articles in one series: left S1+S2 vs left S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40874414|europepmc:MED:41159497", "label": "n", "reason": "different video articles in one series: left S1-S3 vs left S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40493772|pubmed:41223006", "label": "n", "reason": "different anesthesia reviews", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41175288|europepmc:PPR:PPR1101701", "label": "y", "reason": "Research Square posting of the same manuscript (same abstract), title prefixed with an editor note", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40787747|pubmed:40920360", "label": "n", "reason": "different video articles in one series: right S1+S2 vs right S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40464318|pubmed:40787747", "label": "n", "reason": "different video articles in one series: right S3 vs left S8", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40900088|europepmc:MED:41123454", "label": "n", "reason": "different mitral repair video articles (triangular resection vs annular plication)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41105433|pubmed:41123454", "label": "n", "reason": "different mitral repair video articles (annular plication vs folding plasty)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40116899|pubmed:40781202", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40920355|pubmed:40920360", "label": "n", "reason": "different video articles in one series: right vs left S1+S2", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39524013|pubmed:40850836", "label": "n", "reason": "different colorectal studies", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39292409|pubmed:40174702", "label": "n", "reason": "same team, different papers (recipient transplant case report vs donor hepatectomy review)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40715693|pubmed:38319759", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40754922|pubmed:40512030", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:41243042|pubmed:41249749", "label": "y", "reason": "identical title, authors, abstract, journal; the publisher registered it twice (two DOIs)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39918651|pubmed:40100356", "label": "n", "reason": "a cohort study vs a comment on a meta-analysis", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40188399|pubmed:40388024", "label": "n", "reason": "letter/comment vs the article it criticizes", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40587434|pubmed:40165103", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR998439|pubmed:40268772", "label": "y", "reason": "Research Square preprint and its published version, same abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40874414|pubmed:40920360", "label": "n", "reason": "different video articles in one series: right S1+S2 vs left S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39792047|pubmed:40767623", "label": "n", "reason": "different video articles in one series: right S1 vs right S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40920355|pubmed:41159497", "label": "n", "reason": "different video articles in one series: left S1-S3 vs left S1+S2", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40920355|pubmed:40874414", "label": "n", "reason": "different video articles in one series: left S3 vs left S1+S2", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40920355|europepmc:MED:40920360", "label": "n", "reason": "different video articles in one series: right vs left S1+S2", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:41105433|pubmed:41123454", "label": "n", "reason": "different mitral repair video articles (annular plication vs folding plasty)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40188399|pubmed:40388024", "label": "n", "reason": "letter/comment vs the article it criticizes", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:41367873|pubmed:41487581", "label": "n", "reason": "correction notice vs the article it corrects", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39823634|europepmc:MED:40658465", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40198528|pubmed:40263032", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR1088981|pubmed:41188659", "label": "y", "reason": "Research Square preprint and its published version, same title and abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:38935118|europepmc:MED:39715160", "label": "n", "reason": "different meta-analyses by the same group (vs laparoscopic vs open)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40365338|europepmc:MED:40576845", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41428157|pubmed:40329149", "label": "n", "reason": "different meta-analyses by the same group (Nissen vs cholecystectomy)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40850832|pubmed:41350694", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39690849|europepmc:MED:40783657", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR1189164|pubmed:41602367", "label": "y", "reason": "Authorea preprint and its published Frontiers version, same title", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39899324|pubmed:40327174", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40914745|pubmed:40549444", "label": "n", "reason": "different meta-analyses (gastrectomy vs TME)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40116980|pubmed:39740279", "label": "n", "reason": "cohort study vs an unrelated comment letter", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41316194|pubmed:41316194", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39761018|pubmed:40710188", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR1113851|pubmed:41342946", "label": "y", "reason": "Research Square preprint and its published version, same title and authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39792047|europepmc:MED:40767623", "label": "n", "reason": "different video articles in one series: right S1 vs right S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39548012|pubmed:40767915", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39730961|pubmed:39730961", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40464318|europepmc:MED:40874414", "label": "n", "reason": "different video articles in one series: left S8 vs left S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40464318|pubmed:40787747", "label": "n", "reason": "different video articles in one series: right S3 vs left S8", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40147895|europepmc:MED:40338394", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40001232|pubmed:41081559", "label": "n", "reason": "case report vs a different cohort study", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40844660|pubmed:40618923", "label": "n", "reason": "different TKA papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39826448|pubmed:41087780", "label": "n", "reason": "different meta-analyses by the same first author (Xi vs Si/SP, Da Vinci vs Hugo)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39630537|pubmed:40696935", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40874414|pubmed:40920355", "label": "n", "reason": "different video articles in one series: left S1+S2 vs left S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40415630|pubmed:41412891", "label": "n", "reason": "same group, different studies (living vs deceased donors)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40020946|pubmed:40450270", "label": "n", "reason": "different TKA papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39149985|pubmed:40198528", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40188399|europepmc:MED:40388024", "label": "n", "reason": "letter/comment vs the article it criticizes", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40294642|pubmed:40727071", "label": "n", "reason": "different case reports", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39956488|pubmed:40128548", "label": "n", "reason": "different TKA alignment studies", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40171564|pubmed:40379827", "label": "n", "reason": "different rectal cancer papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40067529|europepmc:MED:40691551", "label": "n", "reason": "different studies from one institution: urinary diversion vs neobladder", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40126726|europepmc:MED:40287880", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR967015|pubmed:39996915", "label": "y", "reason": "Preprints.org preprint and its published Current Oncology version", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:PPR:PPR1053546|pubmed:40753306", "label": "y", "reason": "preprint submitted to J Robotic Surg and its published version, same abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40317344|pubmed:40717067", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40660048|pubmed:41316150", "label": "n", "reason": "different meta-analyses by the same first author (CME colectomy vs lateral node dissection)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39960546|pubmed:40250266", "label": "n", "reason": "different lung surgery cohorts", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41367873|pubmed:41487581", "label": "n", "reason": "correction notice vs the article it corrects", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40019652|pubmed:40754920", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39402228|pubmed:39402228", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40830181|pubmed:40830181", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40576948|pubmed:40613997", "label": "n", "reason": "different reconstructive urology papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40920360|pubmed:40920355", "label": "n", "reason": "different video articles in one series: left vs right S1+S2", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39999009|pubmed:40176595", "label": "n", "reason": "different ethics/legal reviews", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40329149|pubmed:41428157", "label": "n", "reason": "different meta-analyses by the same group (cholecystectomy vs Nissen)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40013595|pubmed:40484637", "label": "n", "reason": "different single-port choledochal cyst case reports by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40920360|pubmed:40787747", "label": "n", "reason": "different video articles in one series: right S3 vs right S1+S2", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40388024|pubmed:40188399", "label": "n", "reason": "the article vs a letter criticizing it", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41342946|europepmc:PPR:PPR1113851", "label": "y", "reason": "Research Square preprint and its published version, same title and abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40691551|europepmc:MED:40853410", "label": "n", "reason": "meta-analysis vs a single-institution study", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40874414|pubmed:40787747", "label": "n", "reason": "different video articles in one series: right vs left S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40787747|pubmed:40920360", "label": "n", "reason": "different video articles in one series: right S1+S2 vs right S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41159497|pubmed:40874414", "label": "n", "reason": "different video articles in one series: left S3 vs left S1-S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41071388|pubmed:40214862", "label": "n", "reason": "different bibliometric studies by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40608964|pubmed:42232260", "label": "n", "reason": "different case reports", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40503789|pubmed:41092436", "label": "n", "reason": "comment letter vs the randomized trial it discusses", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40569356|pubmed:40540442", "label": "n", "reason": "same group, different AI studies (traction detection vs nerve recognition timing)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40307626|pubmed:40425896", "label": "n", "reason": "different TKA sleep-quality studies by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40549444|pubmed:39996883", "label": "n", "reason": "narrative review vs a meta-analysis by different authors", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40464318|europepmc:MED:40787747", "label": "n", "reason": "different video articles in one series: left S8 vs right S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39414669|pubmed:41444831", "label": "n", "reason": "different robotic CRS/HIPEC studies by different groups", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40691551|pubmed:40853410", "label": "n", "reason": "meta-analysis vs a single-institution study", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40087678|pubmed:40549444", "label": "n", "reason": "meta-analysis vs a case report", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40826735|pubmed:41291615", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40920355|pubmed:41159497", "label": "n", "reason": "different video articles in one series: left S1-S3 vs left S1+S2", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41159497|pubmed:40920355", "label": "n", "reason": "different video articles in one series: left S1+S2 vs left S1-S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40782722|pubmed:41417167", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41602367|europepmc:PPR:PPR1189164", "label": "y", "reason": "Authorea preprint and its published Frontiers version, same title", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40217233|europepmc:MED:40903322", "label": "n", "reason": "meta-analysis vs a case series", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40999219|pubmed:40999219", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40090378|pubmed:41375621", "label": "n", "reason": "different single-port papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40375289|pubmed:40928537", "label": "n", "reason": "different meta-analyses (kidney transplant vs gastrectomy)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40853410|pubmed:40691551", "label": "n", "reason": "single-institution study vs a meta-analysis", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41291615|pubmed:39702567", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40696935|europepmc:MED:40957761", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39414669|pubmed:41444831", "label": "n", "reason": "different robotic CRS/HIPEC studies by different groups", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41188659|europepmc:PPR:PPR1088981", "label": "y", "reason": "Research Square preprint and its published version, same title and abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40268772|europepmc:PPR:PPR998439", "label": "y", "reason": "Research Square preprint and its published version, same abstract", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40152713|pubmed:40152713", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:40130477|pubmed:40145260", "label": "n", "reason": "Part 1 and Part 2 of a two-paper series", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39209680|pubmed:39971571", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41067207|pubmed:40266310", "label": "n", "reason": "different TKA studies", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40314906|pubmed:39829349", "label": "n", "reason": "same group, different procedures (nephroureterectomy vs partial nephrectomy)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40542137|pubmed:41116056", "label": "n", "reason": "different bariatric studies", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40691551|pubmed:40853410", "label": "n", "reason": "meta-analysis vs a single-institution study", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39623953|pubmed:40836378", "label": "n", "reason": "different implant-placement studies by different groups", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40782131|pubmed:40113566", "label": "n", "reason": "unrelated papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40787747|europepmc:MED:40920360", "label": "n", "reason": "different video articles in one series: right S1+S2 vs right S3", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40057638|pubmed:40009280", "label": "n", "reason": "different meta-analyses by the same group (prostatectomy vs urologic surgery)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:41243042|europepmc:MED:41249749", "label": "y", "reason": "identical title, authors, abstract, journal; the publisher registered it twice (two DOIs)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:39905723|pubmed:39905723", "label": "y", "reason": "PubMed and Europe PMC copies of one article (same PMID and DOI)", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "pubmed:39875717|pubmed:41333988", "label": "n", "reason": "different liver-metastasis papers", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
+{"pair_id": "europepmc:MED:40900082|pubmed:40900091", "label": "n", "reason": "different video articles: female vs male patient positioning", "labeler": "claude-opus-5-5", "at": "2026-12-01T20:03:31+00:00"}
