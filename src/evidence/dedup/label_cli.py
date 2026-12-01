@@ -5,8 +5,11 @@
     uv run python -m evidence.dedup.label_cli status   # progress per stratum
 
 The sample (data/labels/dedup_sample.jsonl) is drawn once with a fixed seed and stores a
-snapshot of both records, so labeling never depends on the database. Each answer is appended to
-data/labels/dedup_pairs.jsonl; when a pair is answered twice (after undo), the last answer wins.
+snapshot of both records' metadata, so the strata, scores, and shown fields never change.
+Abstracts are left out of the committed file (publisher abstracts may be copyrighted, which is
+also why data/raw is gitignored); `label` reads them from corpus_records by source_id.
+Each answer is appended to data/labels/dedup_pairs.jsonl; when a pair is answered twice (after
+undo), the last answer wins.
 Pass scores are not shown while labeling, so they cannot anchor the answer.
 """
 
@@ -65,7 +68,6 @@ def snapshot(r: DedupRecord) -> dict:
         "doi": r.doi,
         "pmid": r.pmid,
         "pub_types": r.pub_types,
-        "abstract": r.abstract,
     }
 
 
@@ -163,7 +165,7 @@ FIELDS = (
 
 def render_pair(row: dict, width: int, abstract_chars: int = 600) -> str:
     """Both records in two columns. '=' marks a field identical in both, '~' one that differs."""
-    col = max(20, (width - 13) // 2)
+    col = max(20, (width - 15) // 2)
     lines = []
     for field in FIELDS:
         va = _value(row["a"], field, abstract_chars)
@@ -172,7 +174,7 @@ def render_pair(row: dict, width: int, abstract_chars: int = 600) -> str:
         left = textwrap.wrap(va, col) or [""]
         right = textwrap.wrap(vb, col) or [""]
         for i in range(max(len(left), len(right))):
-            label = f"{mark} {field:<9}" if i == 0 else " " * 11
+            label = f"{mark} {field:<10}" if i == 0 else " " * 12
             lft = left[i] if i < len(left) else ""
             rgt = right[i] if i < len(right) else ""
             lines.append(f"{label}{lft:<{col}} | {rgt}")
@@ -187,6 +189,7 @@ def label_loop(
     show: Callable[[str], None] = print,
     width: int | None = None,
     revisit_skips: bool = False,
+    abstracts: dict[str, str | None] | None = None,
 ) -> Counter:
     """Ask about every sampled pair without an answer yet. Returns this session's answers."""
     width = width or shutil.get_terminal_size((160, 40)).columns
@@ -202,7 +205,14 @@ def label_loop(
         row = todo[i]
         answered = len(sample) - len(todo) + i
         show(f"\n--- pair {answered + 1} of {len(sample)} " + "-" * 40)
-        show(render_pair(row, width))
+        shown = row
+        if abstracts is not None:
+            shown = row | {
+                side: row[side]
+                | {"abstract": abstracts.get(row[side]["source_id"], "(not in database)")}
+                for side in ("a", "b")
+            }
+        show(render_pair(shown, width))
         reply = ask("same publication? [y/n/s/u/q] ").strip().lower()
         if reply == "q":
             break
@@ -244,6 +254,24 @@ def status(sample: list[dict], labels: dict[str, str]) -> dict:
     return {k: dict(v) for k, v in sorted(out.items())}
 
 
+def load_abstracts(sample: list[dict]) -> dict[str, str | None] | None:
+    """source_id -> abstract for every sampled record, or None if Postgres is unreachable."""
+    import psycopg
+
+    from evidence.db import connect
+
+    ids = sorted({row[s]["source_id"] for row in sample for s in ("a", "b")})
+    try:
+        with connect() as conn:
+            rows = conn.execute(
+                "SELECT source_id, abstract FROM corpus_records WHERE source_id = ANY(%s)", (ids,)
+            ).fetchall()
+    except (psycopg.OperationalError, RuntimeError) as exc:
+        print(f"abstracts unavailable ({exc}); start Postgres with `docker compose up -d db`")
+        return None
+    return dict(rows)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Hand-label candidate duplicate pairs.")
     parser.add_argument("command", choices=["sample", "label", "status"])
@@ -282,7 +310,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"answered {len(labels)} of {len(sample)}: {dict(Counter(labels.values()))}")
         return 0
     try:
-        label_loop(sample, LABELS_PATH, revisit_skips=args.revisit_skips)
+        label_loop(
+            sample,
+            LABELS_PATH,
+            revisit_skips=args.revisit_skips,
+            abstracts=load_abstracts(sample),
+        )
     except (KeyboardInterrupt, EOFError):
         print("\nstopped; answers so far are saved")
     return 0
