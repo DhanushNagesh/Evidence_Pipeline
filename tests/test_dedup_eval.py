@@ -96,8 +96,41 @@ def test_weighted_precision_uses_stratum_weights():
     assert strict["precision"] == pytest.approx(1.0)
     assert strict["recall"] == pytest.approx(100 / 400)
     assert strict["est_pairs_flagged"] == 100.0
-    ci = ev.bootstrap_ci(rows, ev.predicate({"fuzzy": 0.7}), reps=200)
+    ci = ev.posterior_interval(rows, ev.predicate({"fuzzy": 0.7}), draws=500)
     assert ci["precision"][0] <= 0.4 <= ci["precision"][1]
+
+
+def test_posterior_interval_keeps_uncertainty_of_unanimous_strata():
+    # A: fully labeled, both flagged duplicates. B: 20 of 10,000 labeled, all unflagged "n".
+    rows = [lp("A", 2, True, fuzzy=0.99)] * 2 + [lp("B", 10_000, False, fuzzy=0.75)] * 20
+    accepts = ev.predicate({"fuzzy": 0.9})
+    assert ev.weighted_pr(rows, accepts)["recall"] == 1.0
+    ci = ev.posterior_interval(rows, accepts)
+    # Nothing unlabeled is flagged, so precision is known exactly.
+    assert ci["precision"] == [1.0, 1.0]
+    # 0 of 20 cannot rule out duplicates among B's 9,980 unlabeled pairs, so recall is uncertain,
+    # but the interval still reaches the point estimate (modified Jeffreys).
+    assert ci["recall"][0] < 0.1 and ci["recall"][1] == 1.0
+
+
+def test_posterior_interval_of_a_census_is_the_point_estimate():
+    rows = [
+        lp("A", 3, True, fuzzy=0.99),
+        lp("A", 3, False, fuzzy=0.95),
+        lp("A", 3, True, fuzzy=0.8),
+    ]
+    ci = ev.posterior_interval(rows, ev.predicate({"fuzzy": 0.9}), draws=200)
+    assert ci == {"precision": [0.5, 0.5], "recall": [0.5, 0.5]}
+
+
+def test_posterior_interval_when_nothing_is_flagged():
+    rows = [lp("A", 50, False, fuzzy=0.75)] * 3
+    # No precision without flagged pairs. Recall is 0 in every draw that puts a duplicate among
+    # the 47 unlabeled pairs, since none of them is flagged.
+    assert ev.posterior_interval(rows, ev.predicate({"fuzzy": 0.9}), draws=50) == {
+        "precision": None,
+        "recall": [0.0, 0.0],
+    }
 
 
 def test_predicate_exact_passes_need_no_threshold():
