@@ -239,3 +239,7 @@ alternative: Dhanush labels all 200 (about 1.5-2 h), which the CLI still support
 Two judgment calls in Claude's labels that D33 does not settle: a Portuguese and an English
 version of one article are labeled duplicates, and one article that the publisher registered
 twice (identical text, two DOIs) is labeled a duplicate. D38's DOI veto splits the latter.
+Amendment 2026-12-02: while Dhanush labeled, Claude answered general labeling questions and one
+specific pair. That pair, and two series pairs the answer's rule decided (labeled within a minute
+after it), are listed in `data/labels/dedup_check_discussed.jsonl`. eval/dedup.py reports agreement
+on all 50 and on the blind pairs only (`check_subset.agreement_blind_pairs_only`).
