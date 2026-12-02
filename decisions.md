@@ -201,3 +201,163 @@ are slightly smaller than the package's export (`exported` vs `pool` in the prof
 package's own counts (pool + untitled = export). Rejected alternative: make `Record.title` optional in `schemas.py`
 and keep the pool identical to the export. Dhanush chose to keep untitled works out (2026-11-30), so `Record.title`
 stays required for every source.
+
+<!-- WP3 decisions are numbered from D30 so they cannot collide with WP1's, written in parallel. -->
+
+### D30 — Robotic-surgery corpus: publication year 2025, MeSH or "da Vinci" in title/abstract
+2026-11-30 · proposed · defensible
+PubMed: `("robotic surgical procedures"[MeSH] OR "da Vinci"[tiab])`, `datetype=pdat`,
+2025/01/01–2025/12/31: 4,410 hits. Europe PMC: `(KW:"Robotic Surgical Procedures" OR
+TITLE_ABS:"da vinci") AND PUB_YEAR:2025`: 3,922 hits (3,901 MEDLINE copies, 21 preprints).
+Sizing counts (esearch/hitCount, 2026-12-01): the MeSH term alone matched 28,172 PubMed records
+over all years; with "da Vinci"[tiab] the PubMed counts were 3,156 (2023), 3,886 (2024), and
+4,410 (2025). One recent calendar year is the narrowest window near the ~5K target that is easy
+to state. "da Vinci" is restricted to title/abstract because unqualified it also matches
+affiliations ("Leonardo da Vinci" hospitals) and in Europe PMC full text. Europe PMC has no MESH
+search field (not in its /fields list; `MESH:"..."` silently returned 1,359 records over all
+years); MEDLINE MeSH headings are searchable through `KW`, which gave 3,732 for 2025 alone.
+Europe PMC's maximum `pageSize` is 1000 (1001 returns "Valid size is between 1 and 1000"), but
+1000-record `core` pages took ~53 s and drew five gateway errors in a row, so pages are 500. The
+two sources' date semantics differ (PubMed `pdat` matches print or electronic date; PUB_YEAR is
+one year), so records near the year boundary are in one source only. Only 21 Europe PMC records
+are not MEDLINE copies, so preprint/published pairs are rare in this corpus.
+
+### D31 — Raw store keys are logical requests, not URLs; efetch is keyed without its WebEnv
+2026-11-30 · proposed · defensible
+A raw file is named by the sha256 of its canonical request (sorted-key JSON, with `api_key`,
+`email`, and `tool` removed, so a keyed and a keyless run share one cache and no secret lands in a
+file name). An efetch batch is keyed by (esearch request key, retstart, retmax), not by its URL:
+the WebEnv in the URL is a session token that changes on every esearch, so URL keys would make
+every rerun a cache miss and break "a second run makes zero network calls". Each efetch batch is
+checked against the esearch id list; when the WebEnv has expired (NCBI drops idle ones after some
+hours, so a run resumed the next day hits it) or the history batch disagrees with the id list,
+the batch is refetched by explicit ids under the same key. PMIDs still absent are reported as
+missing, not retried. Cost of the id-list check: esearch returns at most 10,000 ids, so a query
+with more hits is refused and must be split by date. Files are created with an atomic
+create-if-absent (temp file + hard link), so nothing is ever overwritten.
+
+### D32 — Request pacing: a burst-free token bucket at 95% of NCBI's limit
+2026-11-30 · proposed · defensible
+NCBI allows 10 requests/s with a key and 3/s without. A token bucket with capacity > 1 lets a
+burst out after an idle spell (capacity 3 at 3/s can put 5 sends in one second), so capacity is 1:
+sends are at least 1/rate apart. Rates are 9.5/s and 2.85/s: sends are spaced on our clock but
+counted on NCBI's, and network jitter can bunch them. Europe PMC publishes no limit; it gets 5/s.
+Retries use full-jitter exponential backoff (attempt n sleeps uniform [0, 2^(n-1)] s, capped at
+60 s, at least Retry-After) on 429, 5xx, and transport errors, up to 6 attempts; other 4xx fail at
+once. Error messages and logs pass through a redactor because NCBI echoes a rejected key in its
+JSON error body and httpx logs full URLs at INFO (silenced to WARNING in the CLIs).
+
+### D33 — What counts as a duplicate when labeling
+2026-11-30 · accepted (Dhanush, 2026-12-01) · defensible
+A pair is a duplicate if both records are the same publication: two database copies of one
+article, or a preprint and its published version. Not duplicates: different papers by the same
+authors, a conference abstract and the full paper, and an erratum, comment, or retraction notice
+and the article it concerns. Reason: dedup feeds screening, where a preprint and its journal
+version get the same decision and screening both is wasted work, while a notice or an abstract is
+a different record that review tools keep and link. Alternative: count preprint/journal pairs as
+distinct, which is stricter and would lower measured recall on those pairs.
+
+### D34 — Fuzzy pass: two blocking keys, surname must agree, rapidfuzz `ratio`
+2026-11-30 · proposed · defensible
+A pair is compared if it shares the first three title tokens **or** the first author's surname
+key, has years within 1 (or a missing year), and the surnames agree (or one is missing). The score
+is `rapidfuzz.fuzz.ratio` on the folded title (normalized Indel similarity, 0–1). The surname
+block catches retitled versions whose first three words differ; the surname condition stops two
+different papers with near-identical generic titles ("Robotic surgery: a review") from matching.
+Blocking recall on the silver set is reported, so its cost is measured, not assumed. Simpler
+alternative: one key (first three title tokens), which misses any retitled version.
+
+### D35 — Thresholds: chosen on the silver set by a fixed rule, checked on hand labels
+2026-11-30 · proposed · defensible
+For the fuzzy and embedding passes the decision threshold is the lowest grid value (step 0.01)
+at which ID-blind silver precision, and precision at every higher value, is at least 0.99.
+This favors precision: a wrong merge deletes a distinct paper from the corpus, the dedup
+equivalent of a missed study. The rule was fixed before the data was seen and before any hand
+labels existed, so the hand-label precision and recall at the chosen thresholds are an
+out-of-sample check. The silver numbers at those thresholds are in-sample and say so in the
+results. Pairs below the threshold down to a storage floor (fuzzy 0.70, embed 0.85) are kept so
+the sweep and the labeling sample can see them.
+
+### D36 — Canonical record: has PMID, then longest abstract, then PubMed, then source_id
+2026-11-30 · proposed · defensible
+Within a cluster the canonical record is the first under the key (no PMID last, abstract length
+descending, PubMed before Europe PMC, source_id). PMIDs join to MeSH and everything else, a longer
+abstract gives screening more to read, and the final source_id tiebreak makes the choice the same
+on every run, so cluster ids (the canonical record's id) are stable and the load stays idempotent.
+
+### D37 — Hand-label sample: stratified candidates with design weights, hard cases apart
+2026-11-30 · proposed · defensible
+200 pairs: 150 from the union of all stored candidate pairs and 50 rule-based hard cases.
+Each candidate pair belongs to one stratum (exact; else a fuzzy score band; else an embedding
+band; two bands below each threshold, two above) and strata are sampled uniformly, 10 pairs for
+exact and an even split of the rest. Estimates weight each labeled pair by stratum size / labeled
+pairs in its stratum (Hajek), so precision describes all candidate pairs, not the oversampled
+bands; with equal weights a 20-pair sample of a 3,000-pair band would count as much as a 20-pair
+sample of a 50-pair band. Intervals come from a within-stratum bootstrap. Hard cases may lie
+outside the candidates, so they are reported in their own table (false merges per pass, and
+duplicates no pass proposed). Simpler alternative: a uniform random sample of candidates, which
+would be almost all easy cross-source copies and say little about the threshold region.
+
+### D38 — DOI-conflict veto when merging fuzzy and embedding pairs
+2026-11-30 · proposed · defensible
+A fuzzy or embedding pair above threshold is not merged when both records carry DOIs, the DOIs
+differ, and neither record is a preprint (Europe PMC source PPR, publication type "Preprint", or
+a preprint-server DOI prefix such as 10.1101/ or 10.21203/). A DOI names one article, so two DOIs
+mean two articles. The passes themselves stay ID-blind; the veto applies only at the merge step.
+**Added after looking at the data**, which the silver numbers must be read with: at the D35
+thresholds the passes merged six different video articles of one series ("Segmentectomies Made
+Easy: left S3" vs "right S3", title ratio 0.99) into a 12-record cluster. On the silver set the
+veto removed 57 accepted pairs, every one a false positive, and no true pair (none of the
+3,819 positives has conflicting DOIs); results/dedup.json `silver.with_doi_veto`. Those silver
+numbers are in-sample for this rule; the hand labels, drawn afterwards, are the out-of-sample
+check. Fragile: a publisher that re-registers an article under a new DOI, or a mistyped DOI in
+one source, splits a real duplicate.
+
+### D39 — Dedup labels: Claude labels all 200 pairs, Dhanush checks 50 blind
+2026-12-01 · accepted (Dhanush chose this on 2026-12-01) · defensible
+Claude (claude-opus-5-5) labeled all 200 sampled pairs from the fields shown in the labeling CLI,
+without pass scores, strata, or hard-case tags, with a one-line reason per answer
+(`data/labels/dedup_pairs_claude.jsonl`). Dhanush labels a seeded uniform-random 50 of them
+(`data/labels/dedup_check.txt`, drawn from the sample alone and committed before any label
+existed) without seeing Claude's answers. eval/dedup.py reports percent agreement and Cohen's
+kappa on those 50, estimates from Claude's labels (the labels of record unless Dhanush labels
+all 200), and estimates with his answers substituted where they exist. Claims must say
+"labeled by Claude, 50 checked by hand", never "200 hand-labeled pairs". Simpler and stronger
+alternative: Dhanush labels all 200 (about 1.5-2 h), which the CLI still supports (`--all`).
+Two judgment calls in Claude's labels that D33 does not settle: a Portuguese and an English
+version of one article are labeled duplicates, and one article that the publisher registered
+twice (identical text, two DOIs) is labeled a duplicate. D38's DOI veto splits the latter.
+Amendment 2026-12-02: while Dhanush labeled, Claude answered general labeling questions and one
+specific pair. That pair, and two series pairs the answer's rule decided (labeled within a minute
+after it), are listed in `data/labels/dedup_check_discussed.jsonl`. eval/dedup.py reports agreement
+on all 50 and on the blind pairs only (`check_subset.agreement_blind_pairs_only`).
+Adjudication: Dhanush makes the final call on each disagreement. His call goes in
+`data/labels/dedup_adjudicated.jsonl`, applies to every sampled pair between copies of the same
+two articles, and overrides Claude's label of record; agreement still uses his blind answer. The
+one disagreement (Video atlas of pulmonary segmentectomy, right S3 vs right S1: PMIDs 39792047
+and 40767623, DOIs 10.1510/mmcts.2024.133 and .2025.076) he called the same paper on 2026-12-02.
+That call is narrower than D33 read literally ("different papers by the same authors" are not
+duplicates) and differs from his own n on Segmentectomies Made Easy pairs that differ only by
+segment; it is recorded as his decision for this pair and does not change D33. D38's DOI veto
+splits these records, so the pair counts as a missed duplicate.
+
+### D40 — Hand-label intervals: Jeffreys posterior per stratum, not a within-stratum bootstrap
+2026-12-02 · proposed · defensible
+The first intervals resampled labeled pairs within each stratum. A stratum where every label
+agreed then contributed no variance, so the pipeline's precision came out [1.0, 1.0] from 24
+labeled pairs. `evaluate.posterior_interval` replaces it. In each of 4,000 draws, the unlabeled
+pairs of each stratum are split into flagged and unflagged (Dirichlet over the cells the labels
+occupy), each cell's duplicate rate is drawn from Beta(y + 0.5, n + 0.5), and the unlabeled
+pairs get simulated labels. A stratum labeled in full adds no uncertainty. Each end of the 95%
+interval is widened to reach the Hájek point estimate, which the modified Jeffreys interval does
+for one binomial (Brown, Cai and DasGupta 2001). Point estimates are unchanged.
+Result: the hand-label intervals are wide (`hand_labels.estimates.*.interval95`). Recall's lower
+end is about 0.45 because the two embedding bands below the threshold hold 36,935 and 8,974
+candidate pairs with 21 labels each, all "n" (`per_stratum`). Precision's lower end is about
+0.78 because few flagged pairs were labeled (10 of 3,819 exact pairs, a few dozen fuzzy or
+embedding merges).
+So the hand sample cannot bound recall; the silver set and the hard-case table are the recall
+evidence. Alternatives: per-stratum Clopper-Pearson bounds combined with a Bonferroni
+correction (valid, but very conservative across nine strata); post-stratifying on exact
+flag counts from `dedup_pairs` (tighter, but changes the point estimates). The recall interval
+would narrow most from more labels in the two large embedding bands.

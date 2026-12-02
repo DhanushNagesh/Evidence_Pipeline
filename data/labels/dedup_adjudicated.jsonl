@@ -1,0 +1,3 @@
+{"pair_id": "europepmc:MED:40767623|pubmed:39792047", "label": "y", "by": "dhanush", "at": "2026-12-02", "reason": "Dhanush's final call on the check-subset disagreement (Video atlas right S3 vs right S1): same paper"}
+{"pair_id": "europepmc:MED:39792047|pubmed:40767623", "label": "y", "by": "dhanush", "at": "2026-12-02", "reason": "same two articles (PMIDs 39792047 and 40767623) as europepmc:MED:40767623|pubmed:39792047; follows from that call"}
+{"pair_id": "europepmc:MED:39792047|europepmc:MED:40767623", "label": "y", "by": "dhanush", "at": "2026-12-02", "reason": "same two articles (PMIDs 39792047 and 40767623) as europepmc:MED:40767623|pubmed:39792047; follows from that call"}
