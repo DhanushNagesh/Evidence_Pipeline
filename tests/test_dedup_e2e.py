@@ -174,6 +174,7 @@ def test_hand_label_section_claude_labels_and_blind_check(tmp_path, monkeypatch)
         "LABELS_PATH": tmp_path / "human.jsonl",
         "CLAUDE_LABELS_PATH": tmp_path / "claude.jsonl",
         "CHECK_PATH": tmp_path / "check.txt",
+        "DISCUSSED_PATH": tmp_path / "discussed.jsonl",
     }
     for name, path in paths.items():
         monkeypatch.setattr(eval_dedup, name, path)
@@ -213,6 +214,16 @@ def test_hand_label_section_claude_labels_and_blind_check(tmp_path, monkeypatch)
     assert est["hard_cases"]["same_author_year"]["n"] == 1
     agree = out["check_subset"]["agreement_claude_vs_dhanush"]
     assert (agree["both_y_or_n"], agree["agree"], agree["disagreements"]) == (3, 2, ["p2"])
+    assert out["check_subset"]["discussed_while_labeling"] == []
+    assert out["check_subset"]["agreement_blind_pairs_only"]["both_y_or_n"] == 3
+
+    # A pair whose answer was given away during labeling drops out of the blind-only figure.
+    paths["DISCUSSED_PATH"].write_text(json.dumps({"pair_id": "p0", "reason": "x"}) + "\n")
+    check = eval_dedup.hand_label_section(CONFIG)["check_subset"]
+    assert check["discussed_while_labeling"] == ["p0"]
+    blind = check["agreement_blind_pairs_only"]
+    assert (blind["both_y_or_n"], blind["agree"], blind["disagreements"]) == (2, 1, ["p2"])
+    assert check["agreement_claude_vs_dhanush"]["both_y_or_n"] == 3
     # Dhanush's "y" on p2 replaces Claude's "n": all three labeled fuzzy pairs become duplicates.
     merged = out["estimates_claude_with_dhanush_overrides"]
     assert merged["per_pass"]["fuzzy"]["precision"] == pytest.approx(1.0)

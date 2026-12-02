@@ -46,6 +46,9 @@ SAMPLE_PATH = LABELS_DIR / "dedup_sample.jsonl"
 LABELS_PATH = LABELS_DIR / "dedup_pairs.jsonl"
 CLAUDE_LABELS_PATH = LABELS_DIR / "dedup_pairs_claude.jsonl"
 CHECK_PATH = LABELS_DIR / "dedup_check.txt"
+# Check pairs whose answer Claude gave away while Dhanush was labeling; agreement is also
+# reported without them.
+DISCUSSED_PATH = LABELS_DIR / "dedup_check_discussed.jsonl"
 CHECK_N = 50
 SEED = 20261130
 TOTAL = 200
