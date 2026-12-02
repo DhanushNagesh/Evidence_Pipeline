@@ -1,0 +1,11 @@
+# Robotic-surgery corpus queries (WP3). Sizing counts and the reasons are in decisions.md D30.
+pubmed:
+  term: '("robotic surgical procedures"[MeSH] OR "da Vinci"[tiab])'
+  datetype: pdat
+  mindate: "2025/01/01"
+  maxdate: "2025/12/31"
+europepmc:
+  # Europe PMC has no MESH field; MeSH headings of MEDLINE records are searchable through KW.
+  query: '(KW:"Robotic Surgical Procedures" OR TITLE_ABS:"da vinci") AND PUB_YEAR:2025'
+  # The API maximum is 1000, but 1000-record core pages took ~53 s and drew repeated 502/503s.
+  page_size: 500

@@ -1,0 +1,3 @@
+{"pair_id": "europepmc:MED:40874414|pubmed:40787747", "reason": "Dhanush pasted this pair (right S3 vs left S3, Segmentectomies Made Easy) at 2026-12-02T00:27:39Z; Claude answered n with the rule 'series entries that differ by side, part, case or segment are n; different non-preprint DOIs are separate articles'. Labeled 00:28:18."}
+{"pair_id": "europepmc:MED:40787747|pubmed:40920360", "reason": "Same series (right S1+S2 vs right S3); decided by the rule Claude gave at ~00:28. Labeled 00:28:27."}
+{"pair_id": "europepmc:MED:41159497|pubmed:40874414", "reason": "Same series (left S3 vs left S1-S3 trisegmentectomy); decided by the rule Claude gave at ~00:28. Labeled 00:29:20."}
