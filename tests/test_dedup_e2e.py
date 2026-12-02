@@ -175,6 +175,7 @@ def test_hand_label_section_claude_labels_and_blind_check(tmp_path, monkeypatch)
         "CLAUDE_LABELS_PATH": tmp_path / "claude.jsonl",
         "CHECK_PATH": tmp_path / "check.txt",
         "DISCUSSED_PATH": tmp_path / "discussed.jsonl",
+        "ADJUDICATED_PATH": tmp_path / "adjudicated.jsonl",
     }
     for name, path in paths.items():
         monkeypatch.setattr(eval_dedup, name, path)
@@ -224,6 +225,15 @@ def test_hand_label_section_claude_labels_and_blind_check(tmp_path, monkeypatch)
     blind = check["agreement_blind_pairs_only"]
     assert (blind["both_y_or_n"], blind["agree"], blind["disagreements"]) == (2, 1, ["p2"])
     assert check["agreement_claude_vs_dhanush"]["both_y_or_n"] == 3
+
+    # Dhanush's final call "y" on the disagreement replaces Claude's label of record, but the
+    # agreement figures still use his blind answers.
+    paths["ADJUDICATED_PATH"].write_text(json.dumps({"pair_id": "p2", "label": "y"}) + "\n")
+    out = eval_dedup.hand_label_section(CONFIG)
+    assert out["adjudications_applied"] == {"p2": "y"}
+    assert out["labels_of_record"] == "claude"
+    assert out["estimates"]["per_pass"]["fuzzy"]["precision"] == pytest.approx(1.0)
+    assert out["check_subset"]["agreement_claude_vs_dhanush"]["disagreements"] == ["p2"]
     # Dhanush's "y" on p2 replaces Claude's "n": all three labeled fuzzy pairs become duplicates.
     merged = out["estimates_claude_with_dhanush_overrides"]
     assert merged["per_pass"]["fuzzy"]["precision"] == pytest.approx(1.0)

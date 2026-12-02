@@ -29,6 +29,7 @@ from evidence.dedup.cluster import cluster, doi_conflict
 from evidence.dedup.embed import ann_misses, exact_neighbors, hnsw_neighbors, load_vectors
 from evidence.dedup.fuzzy import blocked_together, blocking_keys, title_score
 from evidence.dedup.label_cli import (
+    ADJUDICATED_PATH,
     CHECK_PATH,
     CLAUDE_LABELS_PATH,
     DISCUSSED_PATH,
@@ -169,13 +170,15 @@ def hnsw_section(conn, passes, config) -> dict:
 def hand_label_section(config, records=None) -> dict:
     """Estimates from the labels of record, plus Claude-vs-Dhanush agreement (D39).
 
-    The labels of record are Dhanush's if he answered every sampled pair, else Claude's.
-    A second set of estimates uses Claude's labels with Dhanush's answers substituted on the
-    pairs he labeled.
+    The labels of record are Dhanush's if he answered every sampled pair, else Claude's, with
+    Dhanush's final calls on disagreements (ADJUDICATED_PATH) applied on top. A second set of
+    estimates also substitutes his blind answers on the pairs he labeled. Agreement is always
+    computed on the blind answers, never the adjudicated ones.
     """
     sample = read_jsonl(SAMPLE_PATH)
     human = current_labels(LABELS_PATH)
     claude = current_labels(CLAUDE_LABELS_PATH)
+    adjudicated = {row["pair_id"]: row["label"] for row in read_jsonl(ADJUDICATED_PATH)}
     check = read_check(CHECK_PATH)
     pools = {k: len(v) for k, v in hard_case_pools(records).items()} if records else None
     if not sample:
@@ -186,7 +189,8 @@ def hand_label_section(config, records=None) -> dict:
         return {"answered": len(answered)} | dict(Counter(answered))
 
     human_done = all(row["pair_id"] in human for row in sample)
-    primary, labels = ("dhanush", human) if human_done else ("claude", claude)
+    primary, base = ("dhanush", human) if human_done else ("claude", claude)
+    labels = base | adjudicated
     discussed = [row["pair_id"] for row in read_jsonl(DISCUSSED_PATH)]
 
     def check_agreement(pairs):
@@ -202,6 +206,7 @@ def hand_label_section(config, records=None) -> dict:
     out = {
         "sampled": len(sample),
         "labels_of_record": primary,
+        "adjudications_applied": {p: a for p, a in adjudicated.items() if base.get(p) != a},
         "label_counts": {"claude": counts(claude), "dhanush": counts(human)},
         "check_subset": {
             "size": len(check),
@@ -217,7 +222,7 @@ def hand_label_section(config, records=None) -> dict:
     out["status"] = "complete" if all(row["pair_id"] in labels for row in sample) else "partial"
     out["estimates"] = _estimates(sample, labels, config)
     if primary == "claude" and human:
-        merged = claude | {p: a for p, a in human.items() if a in ("y", "n")}
+        merged = claude | {p: a for p, a in human.items() if a in ("y", "n")} | adjudicated
         out["estimates_claude_with_dhanush_overrides"] = _estimates(sample, merged, config)
     return out
 
