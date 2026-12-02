@@ -252,3 +252,24 @@ That call is narrower than D33 read literally ("different papers by the same aut
 duplicates) and differs from his own n on Segmentectomies Made Easy pairs that differ only by
 segment; it is recorded as his decision for this pair and does not change D33. D38's DOI veto
 splits these records, so the pair counts as a missed duplicate.
+
+### D40 — Hand-label intervals: Jeffreys posterior per stratum, not a within-stratum bootstrap
+2026-12-02 · proposed · defensible
+The first intervals resampled labeled pairs within each stratum. A stratum where every label
+agreed then contributed no variance, so the pipeline's precision came out [1.0, 1.0] from 24
+labeled pairs. `evaluate.posterior_interval` replaces it. In each of 4,000 draws, the unlabeled
+pairs of each stratum are split into flagged and unflagged (Dirichlet over the cells the labels
+occupy), each cell's duplicate rate is drawn from Beta(y + 0.5, n + 0.5), and the unlabeled
+pairs get simulated labels. A stratum labeled in full adds no uncertainty. Each end of the 95%
+interval is widened to reach the Hájek point estimate, which the modified Jeffreys interval does
+for one binomial (Brown, Cai and DasGupta 2001). Point estimates are unchanged.
+Result: the hand-label intervals are wide (`hand_labels.estimates.*.interval95`). Recall's lower
+end is about 0.45 because the two embedding bands below the threshold hold 36,935 and 8,974
+candidate pairs with 21 labels each, all "n" (`per_stratum`). Precision's lower end is about
+0.78 because few flagged pairs were labeled (10 of 3,819 exact pairs, a few dozen fuzzy or
+embedding merges).
+So the hand sample cannot bound recall; the silver set and the hard-case table are the recall
+evidence. Alternatives: per-stratum Clopper-Pearson bounds combined with a Bonferroni
+correction (valid, but very conservative across nine strata); post-stratifying on exact
+flag counts from `dedup_pairs` (tighter, but changes the point estimates). The recall interval
+would narrow most from more labels in the two large embedding bands.
