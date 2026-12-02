@@ -13,14 +13,15 @@ the stratum (Hajek estimator), so each estimate is about all candidate pairs, no
 sample. Skipped pairs are dropped before weighting, which assumes skips are random within a
 stratum. Recall from hand labels is relative to the duplicates among stored candidate pairs:
 a duplicate no pass ever proposed cannot be counted (the hard-case table reports those).
+Intervals come from posterior_interval (D40).
 """
 
-import math
-import random
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from itertools import combinations
+
+import numpy as np
 
 from evidence.dedup.cluster import doi_conflict
 from evidence.dedup.records import DedupRecord, Pair, pair
@@ -173,34 +174,63 @@ def weighted_pr(rows: list[LabeledPair], accepts: Callable[..., bool]) -> dict:
     }
 
 
-def bootstrap_ci(
+def posterior_interval(
     rows: list[LabeledPair],
     accepts: Callable[..., bool],
-    reps: int = 1000,
+    draws: int = 4000,
     seed: int = 0,
 ) -> dict:
-    """95% percentile intervals, resampling pairs with replacement within each stratum."""
-    rng = random.Random(seed)
+    """95% equal-tailed interval for weighted precision and recall over all candidate pairs.
+
+    Each draw fills in the pairs nobody labeled, stratum by stratum. They split into flagged and
+    unflagged in proportions drawn from a Dirichlet over the cells the labeled pairs occupy, and
+    each cell's duplicate rate is drawn from Beta(dups + 0.5, non-dups + 0.5) (Jeffreys prior).
+    Resampling only the labeled pairs (a bootstrap) gives a stratum where every label agrees no
+    uncertainty at all: 21 "n" out of 8,974 pairs would pin that stratum at 0 duplicates. Here
+    it still allows some, and a stratum labeled in full adds none.
+
+    A Jeffreys draw is never exactly 0 or 1, so when every label in a cell agrees the
+    equal-tailed interval can exclude the point estimate (weighted_pr). Each end is therefore
+    widened to reach the point estimate, as the modified Jeffreys interval for one binomial sets
+    its lower limit to 0 when x = 0 (Brown, Cai and DasGupta 2001).
+    """
+    rng = np.random.default_rng(seed)
+    tp, flagged, dups = np.zeros(draws), np.zeros(draws), np.zeros(draws)
     by_stratum: dict[str, list[LabeledPair]] = defaultdict(list)
     for r in rows:
         by_stratum[r.stratum].append(r)
-    draws: dict[str, list[float]] = {"precision": [], "recall": []}
-    for _ in range(reps):
-        resampled = [rng.choice(g) for g in by_stratum.values() for _ in g]
-        est = weighted_pr(resampled, accepts)
-        for k in draws:
-            if est[k] is not None:
-                draws[k].append(est[k])
-    out = {}
-    for k, values in draws.items():
-        if not values:
-            out[k] = None
-            continue
-        values.sort()
-        lo = values[max(0, math.floor(0.025 * len(values)))]
-        hi = values[min(len(values) - 1, math.ceil(0.975 * len(values)) - 1)]
-        out[k] = [round(lo, 4), round(hi, 4)]
-    return out
+    for group in by_stratum.values():
+        cells: dict[bool, list[int]] = defaultdict(lambda: [0, 0])  # flagged -> [y, n]
+        for r in group:
+            cells[accepts(r.scores, r.doi_conflict)][0 if r.duplicate else 1] += 1
+        keys = list(cells)
+        unseen = max(group[0].stratum_size - len(group), 0)
+        shares = rng.dirichlet([sum(cells[k]) for k in keys], size=draws)
+        unseen_by_cell = rng.multinomial(unseen, shares)
+        for j, key in enumerate(keys):
+            y, n = cells[key]
+            rate = rng.beta(y + 0.5, n + 0.5, size=draws)
+            cell_dups = y + rng.binomial(unseen_by_cell[:, j], rate)
+            dups += cell_dups
+            if key:
+                tp += cell_dups
+                flagged += y + n + unseen_by_cell[:, j]
+
+    point = weighted_pr(rows, accepts)
+
+    def interval(num, den, estimate):
+        ok = den > 0
+        if not ok.any():
+            return None
+        lo, hi = np.quantile(num[ok] / den[ok], [0.025, 0.975])
+        if estimate is not None:
+            lo, hi = min(lo, estimate), max(hi, estimate)
+        return [round(float(lo), 4), round(float(hi), 4)]
+
+    return {
+        "precision": interval(tp, flagged, point["precision"]),
+        "recall": interval(tp, dups, point["recall"]),
+    }
 
 
 def agreement(first: dict[str, str], second: dict[str, str]) -> dict:

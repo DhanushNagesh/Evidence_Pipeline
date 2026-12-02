@@ -252,13 +252,15 @@ def _estimates(sample, labels, config) -> dict:
     return {
         "candidates_labeled": len(rows),
         "candidates_skipped": skipped,
+        "interval95_method": "posterior_interval (D40): Jeffreys Beta per stratum and flag cell, "
+        "unlabeled pairs simulated, 4000 draws, seed 0, ends widened to reach the estimate",
         "per_stratum": {k: dict(v) for k, v in sorted(per_stratum.items())},
         "per_pass": {
-            k: ev.weighted_pr(rows, f) | {"ci95": ev.bootstrap_ci(rows, f)}
+            k: ev.weighted_pr(rows, f) | {"interval95": ev.posterior_interval(rows, f)}
             for k, f in rules.items()
         },
         "cumulative": {
-            k: ev.weighted_pr(rows, f) | {"ci95": ev.bootstrap_ci(rows, f)}
+            k: ev.weighted_pr(rows, f) | {"interval95": ev.posterior_interval(rows, f)}
             for k, f in cumulative.items()
         },
         "sweep": {
