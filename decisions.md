@@ -334,12 +334,12 @@ on all 50 and on the blind pairs only (`check_subset.agreement_blind_pairs_only`
 Adjudication: Dhanush makes the final call on each disagreement. His call goes in
 `data/labels/dedup_adjudicated.jsonl`, applies to every sampled pair between copies of the same
 two articles, and overrides Claude's label of record; agreement still uses his blind answer. The
-one disagreement (Video atlas of pulmonary segmentectomy, right S3 vs right S1: PMIDs 39792047
-and 40767623, DOIs 10.1510/mmcts.2024.133 and .2025.076) he called the same paper on 2026-12-02.
-That call is narrower than D33 read literally ("different papers by the same authors" are not
-duplicates) and differs from his own n on Segmentectomies Made Easy pairs that differ only by
-segment; it is recorded as his decision for this pair and does not change D33. D38's DOI veto
-splits these records, so the pair counts as a missed duplicate.
+last row for a pair wins, so a reversed call is appended, not edited. The one disagreement
+(Video atlas of pulmonary segmentectomy, right S3 vs right S1: PMIDs 39792047 and 40767623, DOIs
+10.1510/mmcts.2024.133 and .2025.076) he first called the same paper, then on 2026-12-02 ruled
+not duplicates: different DOIs, a year apart, different lung segments. That matches D33
+("different papers by the same authors" are not duplicates) and his own n on the Segmentectomies
+Made Easy pairs, so the labels of record equal Claude's and no adjudication changes them.
 
 ### D40 — Hand-label intervals: Jeffreys posterior per stratum, not a within-stratum bootstrap
 2026-12-02 · proposed · defensible
