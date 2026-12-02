@@ -99,7 +99,7 @@ def aggregate(per_review: dict[str, dict], domains: dict[str, str]) -> dict:
 
 
 def recall_ceiling(keys: list[str], domains: dict[str, str]) -> dict:
-    """Pool included / all labeled included, from WP1's profile, for exactly these reviews."""
+    """Pool included / all labeled included, from the SYNERGY+ profile, for these reviews."""
     profile = {r["key"]: r for r in json.loads(PROFILE.read_text())["reviews"]}
 
     def ceil(ks: list[str]) -> float:

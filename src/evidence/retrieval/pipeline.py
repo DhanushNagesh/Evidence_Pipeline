@@ -1,7 +1,7 @@
 """Score one review's pool with every retrieval method; the frozen configuration's schema.
 
-`score_pool` is what WP4 calls to get retrieval features (D3): it needs only the review's
-question/criteria and the pool's text, never labels.
+`score_pool` is what the screening cascade calls for retrieval features (D3): it needs only the
+review's question/criteria and the pool's text, never labels.
 """
 
 from collections.abc import Sequence
