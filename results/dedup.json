@@ -1,7 +1,7 @@
 {
  "generated_by": "eval/dedup.py",
- "generated_at": "2026-12-02T00:49:25+00:00",
- "git_commit": "dd27b4a",
+ "generated_at": "2026-12-02T02:09:50+00:00",
+ "git_commit": "8fae3ef",
  "config": {
   "fuzzy": {
    "floor": 0.7,
@@ -737,36 +737,46 @@
   "estimates": {
    "candidates_labeled": 150,
    "candidates_skipped": 0,
+   "interval95_method": "posterior_interval (D40): Jeffreys Beta per stratum and flag cell, unlabeled pairs simulated, 4000 draws, seed 0, ends widened to reach the estimate",
    "per_stratum": {
     "embed [0.85,0.915)": {
-     "n": 21
+     "n": 21,
+     "candidate_pairs": 36935
     },
     "embed [0.915,0.98)": {
-     "n": 21
+     "n": 21,
+     "candidate_pairs": 8974
     },
     "embed [0.98,0.99)": {
-     "n": 20
+     "n": 20,
+     "candidate_pairs": 22
     },
     "embed [0.99,1]": {
-     "n": 4
+     "n": 4,
+     "candidate_pairs": 4
     },
     "exact": {
-     "y": 10
+     "y": 10,
+     "candidate_pairs": 3819
     },
     "fuzzy [0.7,0.81)": {
-     "n": 20
+     "n": 20,
+     "candidate_pairs": 96
     },
     "fuzzy [0.81,0.92)": {
      "n": 17,
-     "y": 3
+     "y": 3,
+     "candidate_pairs": 77
     },
     "fuzzy [0.92,0.96)": {
      "n": 12,
-     "y": 2
+     "y": 2,
+     "candidate_pairs": 14
     },
     "fuzzy [0.96,1]": {
      "y": 18,
-     "n": 2
+     "n": 2,
+     "candidate_pairs": 33
     }
    },
    "per_pass": {
@@ -776,14 +786,14 @@
      "est_pairs_flagged": 3819.0,
      "precision": 1.0,
      "recall": 0.9888018641983302,
-     "ci95": {
+     "interval95": {
       "precision": [
-       1.0,
+       0.7701,
        1.0
       ],
       "recall": [
-       0.9851,
-       0.9921
+       0.4435,
+       0.9888
       ]
      }
     },
@@ -793,14 +803,14 @@
      "est_pairs_flagged": 3866.0,
      "precision": 0.9960424211070875,
      "recall": 0.9970095151789761,
-     "ci95": {
+     "interval95": {
       "precision": [
-       0.9947,
-       0.9972
+       0.769,
+       0.9961
       ],
       "recall": [
-       0.994,
-       1.0
+       0.4472,
+       0.997
       ]
      }
     },
@@ -810,14 +820,14 @@
      "est_pairs_flagged": 3884.4,
      "precision": 0.9933065595716198,
      "recall": 0.9990031717263254,
-     "ci95": {
+     "interval95": {
       "precision": [
-       0.9933,
+       0.7762,
        0.9933
       ],
       "recall": [
-       0.997,
-       1.0
+       0.4438,
+       0.999
       ]
      }
     }
@@ -829,14 +839,14 @@
      "est_pairs_flagged": 3819.0,
      "precision": 1.0,
      "recall": 0.9888018641983302,
-     "ci95": {
+     "interval95": {
       "precision": [
-       1.0,
+       0.7701,
        1.0
       ],
       "recall": [
-       0.9851,
-       0.9921
+       0.4435,
+       0.9888
       ]
      }
     },
@@ -846,14 +856,14 @@
      "est_pairs_flagged": 3866.0,
      "precision": 0.9960424211070875,
      "recall": 0.9970095151789761,
-     "ci95": {
+     "interval95": {
       "precision": [
-       0.9947,
-       0.9972
+       0.769,
+       0.9961
       ],
       "recall": [
-       0.994,
-       1.0
+       0.4472,
+       0.997
       ]
      }
     },
@@ -863,14 +873,14 @@
      "est_pairs_flagged": 3899.7,
      "precision": 0.9894094417519296,
      "recall": 0.9990031717263254,
-     "ci95": {
+     "interval95": {
       "precision": [
-       0.988,
-       0.9906
+       0.7794,
+       0.9894
       ],
       "recall": [
-       0.997,
-       1.0
+       0.4567,
+       0.999
       ]
      }
     },
@@ -880,14 +890,14 @@
      "est_pairs_flagged": 3845.2,
      "precision": 1.0,
      "recall": 0.9955854747880123,
-     "ci95": {
+     "interval95": {
       "precision": [
-       1.0,
+       0.7814,
        1.0
       ],
       "recall": [
-       0.9928,
-       0.9979
+       0.4464,
+       0.9956
       ]
      }
     }
@@ -1316,36 +1326,46 @@
   "estimates_claude_with_dhanush_overrides": {
    "candidates_labeled": 150,
    "candidates_skipped": 0,
+   "interval95_method": "posterior_interval (D40): Jeffreys Beta per stratum and flag cell, unlabeled pairs simulated, 4000 draws, seed 0, ends widened to reach the estimate",
    "per_stratum": {
     "embed [0.85,0.915)": {
-     "n": 21
+     "n": 21,
+     "candidate_pairs": 36935
     },
     "embed [0.915,0.98)": {
-     "n": 21
+     "n": 21,
+     "candidate_pairs": 8974
     },
     "embed [0.98,0.99)": {
-     "n": 20
+     "n": 20,
+     "candidate_pairs": 22
     },
     "embed [0.99,1]": {
-     "n": 4
+     "n": 4,
+     "candidate_pairs": 4
     },
     "exact": {
-     "y": 10
+     "y": 10,
+     "candidate_pairs": 3819
     },
     "fuzzy [0.7,0.81)": {
-     "n": 20
+     "n": 20,
+     "candidate_pairs": 96
     },
     "fuzzy [0.81,0.92)": {
      "n": 17,
-     "y": 3
+     "y": 3,
+     "candidate_pairs": 77
     },
     "fuzzy [0.92,0.96)": {
      "n": 12,
-     "y": 2
+     "y": 2,
+     "candidate_pairs": 14
     },
     "fuzzy [0.96,1]": {
      "y": 18,
-     "n": 2
+     "n": 2,
+     "candidate_pairs": 33
     }
    },
    "per_pass": {
@@ -1355,14 +1375,14 @@
      "est_pairs_flagged": 3819.0,
      "precision": 1.0,
      "recall": 0.9888018641983302,
-     "ci95": {
+     "interval95": {
       "precision": [
-       1.0,
+       0.7701,
        1.0
       ],
       "recall": [
-       0.9851,
-       0.9921
+       0.4435,
+       0.9888
       ]
      }
     },
@@ -1372,14 +1392,14 @@
      "est_pairs_flagged": 3866.0,
      "precision": 0.9960424211070875,
      "recall": 0.9970095151789761,
-     "ci95": {
+     "interval95": {
       "precision": [
-       0.9947,
-       0.9972
+       0.769,
+       0.9961
       ],
       "recall": [
-       0.994,
-       1.0
+       0.4472,
+       0.997
       ]
      }
     },
@@ -1389,14 +1409,14 @@
      "est_pairs_flagged": 3884.4,
      "precision": 0.9933065595716198,
      "recall": 0.9990031717263254,
-     "ci95": {
+     "interval95": {
       "precision": [
-       0.9933,
+       0.7762,
        0.9933
       ],
       "recall": [
-       0.997,
-       1.0
+       0.4438,
+       0.999
       ]
      }
     }
@@ -1408,14 +1428,14 @@
      "est_pairs_flagged": 3819.0,
      "precision": 1.0,
      "recall": 0.9888018641983302,
-     "ci95": {
+     "interval95": {
       "precision": [
-       1.0,
+       0.7701,
        1.0
       ],
       "recall": [
-       0.9851,
-       0.9921
+       0.4435,
+       0.9888
       ]
      }
     },
@@ -1425,14 +1445,14 @@
      "est_pairs_flagged": 3866.0,
      "precision": 0.9960424211070875,
      "recall": 0.9970095151789761,
-     "ci95": {
+     "interval95": {
       "precision": [
-       0.9947,
-       0.9972
+       0.769,
+       0.9961
       ],
       "recall": [
-       0.994,
-       1.0
+       0.4472,
+       0.997
       ]
      }
     },
@@ -1442,14 +1462,14 @@
      "est_pairs_flagged": 3899.7,
      "precision": 0.9894094417519296,
      "recall": 0.9990031717263254,
-     "ci95": {
+     "interval95": {
       "precision": [
-       0.988,
-       0.9906
+       0.7794,
+       0.9894
       ],
       "recall": [
-       0.997,
-       1.0
+       0.4567,
+       0.999
       ]
      }
     },
@@ -1459,14 +1479,14 @@
      "est_pairs_flagged": 3845.2,
      "precision": 1.0,
      "recall": 0.9955854747880123,
-     "ci95": {
+     "interval95": {
       "precision": [
-       1.0,
+       0.7814,
        1.0
       ],
       "recall": [
-       0.9928,
-       0.9979
+       0.4464,
+       0.9956
       ]
      }
     }
