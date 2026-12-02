@@ -73,16 +73,20 @@ def wss_at_recall(ranked_labels, recall: float = 0.95) -> float:
     ceiling decides: at R = 0.95 a review with 5 includes needs all 5 (ceil(4.75) = 5).
     The best possible value is (N - n_target) / N - (1 - R); a bad ranking goes negative.
     """
+    n_read = reads_to_recall(ranked_labels, recall)
+    n = len(ranked_labels)
+    return float(Fraction(n - n_read, n) - (1 - Fraction(str(recall))))
+
+
+def reads_to_recall(ranked_labels, recall: float = 0.95) -> int:
+    """Rank position (1-based) at which ceil(recall * n_includes) includes have been found."""
     if not 0 < recall <= 1:
         raise ValueError(f"recall must be in (0, 1], got {recall!r}")
     y = _binary(ranked_labels, "ranked_labels")
     n_inc = _n_includes(y)
     # Exact decimal arithmetic: in floats 0.55 * 100 == 55.00000000000001, which would ceil to 56.
-    r = Fraction(str(recall))
-    n_target = math.ceil(r * n_inc)
-    n_read = int(np.flatnonzero(y)[n_target - 1]) + 1
-    n = y.size
-    return float(Fraction(n - n_read, n) - (1 - r))
+    n_target = math.ceil(Fraction(str(recall)) * n_inc)
+    return int(np.flatnonzero(y)[n_target - 1]) + 1
 
 
 def ndcg_at_k(ranked_labels, k: int) -> float:

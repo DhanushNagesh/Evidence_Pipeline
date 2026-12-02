@@ -202,6 +202,54 @@ package's own counts (pool + untitled = export). Rejected alternative: make `Rec
 and keep the pool identical to the export. Dhanush chose to keep untitled works out (2026-11-30), so `Record.title`
 stays required for every source.
 
+### D23 — Retrieval embeddings keyed by (model, sha256 of the embedded text)
+2026-12-02 · proposed · defensible
+`retrieval_embeddings` (sql/003) has primary key (model_id, text_sha256), where the hash is of the exact model input
+(bge: "title\nabstract"; MedCPT: title and abstract joined by a NUL byte, because the model reads them as a pair).
+D21 stores the abstract per (review, work), and some works' abstracts differ between reviews, so a key of
+openalex_id alone would score a review against another review's text. The alternative key,
+(model_id, review_key, openalex_id), is also correct but embeds a work once per review that screened it; hashing
+embeds identical text once (`unique_texts` vs `texts_in_pools` in `results/retrieval_train.json` → `runtime.this_run.embedding_sync`) and makes reruns and resumes free.
+The cost: the table cannot say which review a vector belongs to without recomputing hashes from the pool, and
+`load_doc_matrix` raises if any is missing. Cross-encoder scores use the same idea (`rerank_scores`, keyed by
+model, max_length, query hash, text hash).
+
+### D24 — Retrieval configuration chosen by macro WSS@95 on train, greedily
+2026-12-02 · proposed · defensible
+Fixed before any train result existed. Primary: macro WSS@95 over the 91 train reviews; tie-break: macro nDCG@100.
+WSS@95 is the recall-first metric (how much of the pool is left unread once 95% of includes are found, CLAUDE.md
+rule 4); nDCG@100 rewards putting includes at the very top, which matters for the WP4 cascade. Macro, so the
+11,440-record review counts as much as the 54-record one. The search is greedy: the query variant per component
+(BM25; bge; MedCPT with query length 64 or 512), then the RRF combination of components (each pair and all three,
+k = 60), then the reranker's query variant over the chosen hybrid (depth 200). `final` is the best of the five
+methods. Every candidate's train numbers are kept in `results/retrieval_train.json` under `sweep`, so the choice
+can be audited. The simpler alternative, one query variant for the whole system, ignores that the encoders
+truncate differently (MedCPT queries at 64 tokens, the reranker shares 512 tokens between query and document).
+A full grid would be about 4^4 x 4 configurations of the expensive reranker for little expected gain.
+
+### D25 — BM25 tokenizer: lowercase, Unicode words, sklearn stopwords, keep numbers, no stemming
+2026-12-02 · proposed · cargo-culted
+`evidence.retrieval.bm25.tokenize`. Stopwords are scikit-learn's 318-word English list; one-character tokens
+are dropped unless they are digits (so "type 2" keeps "2"). No stemmer: none is in the dependency set, and the
+choice is not tuned. Stemming usually helps BM25 a little on biomedical text; the simpler alternative (no
+stopword removal either) would let "the" and "of" dominate long criteria queries. rank_bm25 defaults
+k1 = 1.5, b = 0.75, epsilon = 0.25, not tuned. IDF is computed within each review's pool.
+
+### D26 — MedCPT scored by dot product, as trained; bge by cosine
+2026-12-02 · proposed · defensible
+MedCPT's query and article encoders were trained contrastively with a dot product of [CLS] vectors (model card,
+Jin et al. 2023), so vectors are stored unnormalized and scored by dot product. bge-small vectors are normalized,
+so its dot product is cosine. Both are exact within the pool (D7). The card encodes queries at max_length 64;
+512 is also tried on train because research-question+criteria queries run to hundreds of tokens.
+
+### D27 — Reranker: raw logits over the top 200, the rest keep the hybrid order
+2026-12-02 · proposed · defensible
+`BAAI/bge-reranker-base` scores the top `depth` = 200 records of the hybrid list (ties at the cutoff keep pool
+order). Its raw logits are used: a sigmoid can round large logits to equal floats, which the pessimistic tie rule
+(D14) would then break against the includes. To evaluate one ordering with `rank_by_score`, the block's logits
+are shifted above every hybrid score, an order-preserving shift. Records below 200 can never move up, so
+recall@500 and WSS@95 change only through the top 200.
+
 <!-- WP3 decisions are numbered from D30 so they cannot collide with WP1's, written in parallel. -->
 
 ### D30 — Robotic-surgery corpus: publication year 2025, MeSH or "da Vinci" in title/abstract
