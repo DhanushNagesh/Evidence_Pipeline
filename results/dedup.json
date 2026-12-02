@@ -1,7 +1,7 @@
 {
  "generated_by": "eval/dedup.py",
- "generated_at": "2026-12-02T02:09:50+00:00",
- "git_commit": "8fae3ef",
+ "generated_at": "2026-12-02T02:19:03+00:00",
+ "git_commit": "9bc2429",
  "config": {
   "fuzzy": {
    "floor": 0.7,
@@ -667,11 +667,7 @@
  "hand_labels": {
   "sampled": 200,
   "labels_of_record": "claude",
-  "adjudications_applied": {
-   "europepmc:MED:40767623|pubmed:39792047": "y",
-   "europepmc:MED:39792047|pubmed:40767623": "y",
-   "europepmc:MED:39792047|europepmc:MED:40767623": "y"
-  },
+  "adjudications_applied": {},
   "label_counts": {
    "claude": {
     "answered": 200,
@@ -774,8 +770,8 @@
      "candidate_pairs": 14
     },
     "fuzzy [0.96,1]": {
-     "y": 18,
-     "n": 2,
+     "y": 15,
+     "n": 5,
      "candidate_pairs": 33
     }
    },
@@ -785,48 +781,48 @@
      "labeled_flagged_duplicates": 10,
      "est_pairs_flagged": 3819.0,
      "precision": 1.0,
-     "recall": 0.9888018641983302,
+     "recall": 0.9900707748943562,
      "interval95": {
       "precision": [
-       0.7701,
+       0.773,
        1.0
       ],
       "recall": [
-       0.4435,
-       0.9888
+       0.4451,
+       0.9901
       ]
      }
     },
     "fuzzy": {
      "labeled_flagged": 44,
-     "labeled_flagged_duplicates": 30,
+     "labeled_flagged_duplicates": 27,
      "est_pairs_flagged": 3866.0,
-     "precision": 0.9960424211070875,
-     "recall": 0.9970095151789761,
+     "precision": 0.994762027935851,
+     "recall": 0.9970056775464703,
      "interval95": {
       "precision": [
-       0.769,
-       0.9961
+       0.7708,
+       0.9948
       ],
       "recall": [
-       0.4472,
+       0.4488,
        0.997
       ]
      }
     },
     "embed": {
      "labeled_flagged": 56,
-     "labeled_flagged_duplicates": 32,
+     "labeled_flagged_duplicates": 29,
      "est_pairs_flagged": 3884.4,
-     "precision": 0.9933065595716198,
-     "recall": 0.9990031717263254,
+     "precision": 0.9920322314900628,
+     "recall": 0.9990018925154901,
      "interval95": {
       "precision": [
-       0.7762,
-       0.9933
+       0.7692,
+       0.992
       ],
       "recall": [
-       0.4438,
+       0.4442,
        0.999
       ]
      }
@@ -838,48 +834,48 @@
      "labeled_flagged_duplicates": 10,
      "est_pairs_flagged": 3819.0,
      "precision": 1.0,
-     "recall": 0.9888018641983302,
+     "recall": 0.9900707748943562,
      "interval95": {
       "precision": [
-       0.7701,
+       0.773,
        1.0
       ],
       "recall": [
-       0.4435,
-       0.9888
+       0.4451,
+       0.9901
       ]
      }
     },
     "exact+fuzzy": {
      "labeled_flagged": 44,
-     "labeled_flagged_duplicates": 30,
+     "labeled_flagged_duplicates": 27,
      "est_pairs_flagged": 3866.0,
-     "precision": 0.9960424211070875,
-     "recall": 0.9970095151789761,
+     "precision": 0.994762027935851,
+     "recall": 0.9970056775464703,
      "interval95": {
       "precision": [
-       0.769,
-       0.9961
+       0.7708,
+       0.9948
       ],
       "recall": [
-       0.4472,
+       0.4488,
        0.997
       ]
      }
     },
     "exact+fuzzy+embed": {
      "labeled_flagged": 70,
-     "labeled_flagged_duplicates": 32,
+     "labeled_flagged_duplicates": 29,
      "est_pairs_flagged": 3899.7,
-     "precision": 0.9894094417519296,
-     "recall": 0.9990031717263254,
+     "precision": 0.988140113342052,
+     "recall": 0.9990018925154901,
      "interval95": {
       "precision": [
-       0.7794,
-       0.9894
+       0.7733,
+       0.9882
       ],
       "recall": [
-       0.4567,
+       0.4527,
        0.999
       ]
      }
@@ -889,15 +885,15 @@
      "labeled_flagged_duplicates": 24,
      "est_pairs_flagged": 3845.2,
      "precision": 1.0,
-     "recall": 0.9955854747880123,
+     "recall": 0.996863090762969,
      "interval95": {
       "precision": [
-       0.7814,
+       0.7768,
        1.0
       ],
       "recall": [
        0.4464,
-       0.9956
+       0.9969
       ]
      }
     }
@@ -907,242 +903,242 @@
      {
       "threshold": 0.7,
       "labeled_flagged": 84,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4039.0,
-      "precision": 0.9562391681109186,
+      "precision": 0.9550136172319882,
       "recall": 1.0
      },
      {
       "threshold": 0.71,
       "labeled_flagged": 77,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4005.4,
-      "precision": 0.9642607479902132,
+      "precision": 0.9630249163629101,
       "recall": 1.0
      },
      {
       "threshold": 0.72,
       "labeled_flagged": 76,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4000.6,
-      "precision": 0.9654176873468979,
+      "precision": 0.9641803729440583,
       "recall": 1.0
      },
      {
       "threshold": 0.73,
       "labeled_flagged": 73,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3986.2,
-      "precision": 0.968905223019417,
+      "precision": 0.967663438864081,
       "recall": 1.0
      },
      {
       "threshold": 0.74,
       "labeled_flagged": 66,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3952.6,
-      "precision": 0.9771416282952992,
+      "precision": 0.975889288063553,
       "recall": 1.0
      },
      {
       "threshold": 0.75,
       "labeled_flagged": 66,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3952.6,
-      "precision": 0.9771416282952992,
+      "precision": 0.975889288063553,
       "recall": 1.0
      },
      {
       "threshold": 0.76,
       "labeled_flagged": 66,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3952.6,
-      "precision": 0.9771416282952992,
+      "precision": 0.975889288063553,
       "recall": 1.0
      },
      {
       "threshold": 0.77,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.78,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.79,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.8,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.81,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.82,
       "labeled_flagged": 61,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3931.4,
-      "precision": 0.9823983517531699,
+      "precision": 0.9811392743135484,
       "recall": 1.0
      },
      {
       "threshold": 0.83,
       "labeled_flagged": 60,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3927.6,
-      "precision": 0.9823810978714737,
-      "recall": 0.9990031717263254
+      "precision": 0.981120786230777,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.84,
       "labeled_flagged": 60,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3927.6,
-      "precision": 0.9823810978714737,
-      "recall": 0.9990031717263254
+      "precision": 0.981120786230777,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.85,
       "labeled_flagged": 60,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3927.6,
-      "precision": 0.9823810978714737,
-      "recall": 0.9990031717263254
+      "precision": 0.981120786230777,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.86,
       "labeled_flagged": 58,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3919.9,
-      "precision": 0.9843108242557208,
-      "recall": 0.9990031717263254
+      "precision": 0.9830480369397179,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.87,
       "labeled_flagged": 56,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3912.2,
-      "precision": 0.9862481468227595,
-      "recall": 0.9990031717263254
+      "precision": 0.9849828740861919,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.88,
       "labeled_flagged": 55,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3908.3,
-      "precision": 0.9872196707050289,
-      "recall": 0.9990031717263254
+      "precision": 0.9859531515857075,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.89,
       "labeled_flagged": 55,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3908.3,
-      "precision": 0.9872196707050289,
-      "recall": 0.9990031717263254
+      "precision": 0.9859531515857075,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.9,
       "labeled_flagged": 54,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3904.5,
-      "precision": 0.9881931105135101,
-      "recall": 0.9990031717263254
+      "precision": 0.986925342553464,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.91,
       "labeled_flagged": 50,
-      "labeled_flagged_duplicates": 30,
+      "labeled_flagged_duplicates": 27,
       "est_pairs_flagged": 3889.1,
-      "precision": 0.99012625028927,
-      "recall": 0.9970095151789761
+      "precision": 0.9888534622406211,
+      "recall": 0.9970056775464703
      },
      {
       "threshold": 0.92,
       "labeled_flagged": 44,
-      "labeled_flagged_duplicates": 30,
+      "labeled_flagged_duplicates": 27,
       "est_pairs_flagged": 3866.0,
-      "precision": 0.9960424211070875,
-      "recall": 0.9970095151789761
+      "precision": 0.994762027935851,
+      "recall": 0.9970056775464703
      },
      {
       "threshold": 0.93,
       "labeled_flagged": 42,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3864.0,
-      "precision": 0.9960403726708075,
-      "recall": 0.9964916823095347
+      "precision": 0.9947593167701864,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.94,
       "labeled_flagged": 38,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3860.0,
-      "precision": 0.9970725388601037,
-      "recall": 0.9964916823095347
+      "precision": 0.9957901554404145,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.95,
       "labeled_flagged": 34,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3856.0,
-      "precision": 0.9981068464730292,
-      "recall": 0.9964916823095347
+      "precision": 0.9968231327800829,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.96,
       "labeled_flagged": 30,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3852.0,
-      "precision": 0.9991433021806855,
-      "recall": 0.9964916823095347
+      "precision": 0.9978582554517134,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.97,
       "labeled_flagged": 30,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3852.0,
-      "precision": 0.9991433021806855,
-      "recall": 0.9964916823095347
+      "precision": 0.9978582554517134,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.98,
       "labeled_flagged": 30,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3852.0,
-      "precision": 0.9991433021806855,
-      "recall": 0.9964916823095347
+      "precision": 0.9978582554517134,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.99,
       "labeled_flagged": 28,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3848.7,
-      "precision": 1.0,
-      "recall": 0.9964916823095347
+      "precision": 0.9987138514303531,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 1.0,
@@ -1150,121 +1146,121 @@
       "labeled_flagged_duplicates": 23,
       "est_pairs_flagged": 3840.4,
       "precision": 1.0,
-      "recall": 0.9943556217230889
+      "recall": 0.9956316594509113
      }
     ],
     "embed": [
      {
       "threshold": 0.85,
       "labeled_flagged": 143,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 49940.4,
-      "precision": 0.07733718592562333,
+      "precision": 0.07723806777678993,
       "recall": 1.0
      },
      {
       "threshold": 0.86,
       "labeled_flagged": 135,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 41133.9,
-      "precision": 0.09389468227363186,
+      "precision": 0.09377434343558294,
       "recall": 1.0
      },
      {
       "threshold": 0.87,
       "labeled_flagged": 130,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 37604.7,
-      "precision": 0.10270662209184049,
+      "precision": 0.10257498955139009,
       "recall": 1.0
      },
      {
       "threshold": 0.88,
       "labeled_flagged": 123,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 30555.0,
-      "precision": 0.12640302018550595,
+      "precision": 0.12624101747985036,
       "recall": 1.0
      },
      {
       "threshold": 0.89,
       "labeled_flagged": 121,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 27037.4,
-      "precision": 0.1428482864008875,
+      "precision": 0.14266520684423414,
       "recall": 1.0
      },
      {
       "threshold": 0.9,
       "labeled_flagged": 118,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 21761.0,
-      "precision": 0.17748496955945317,
+      "precision": 0.17725749837055568,
       "recall": 1.0
      },
      {
       "threshold": 0.91,
       "labeled_flagged": 113,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 14721.0,
-      "precision": 0.26236401192145375,
+      "precision": 0.2620277566663534,
       "recall": 1.0
      },
      {
       "threshold": 0.92,
       "labeled_flagged": 102,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 9959.6,
-      "precision": 0.3877929762673744,
+      "precision": 0.3872959666919913,
       "recall": 1.0
      },
      {
       "threshold": 0.93,
       "labeled_flagged": 92,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 7376.4,
-      "precision": 0.523597886945244,
+      "precision": 0.5229268248595741,
       "recall": 1.0
      },
      {
       "threshold": 0.94,
       "labeled_flagged": 86,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4812.4,
-      "precision": 0.8025676901870873,
+      "precision": 0.8015390902605093,
       "recall": 1.0
      },
      {
       "threshold": 0.95,
       "labeled_flagged": 81,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4369.6,
-      "precision": 0.883884231323757,
+      "precision": 0.8827514131620502,
       "recall": 1.0
      },
      {
       "threshold": 0.96,
       "labeled_flagged": 76,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3925.9,
-      "precision": 0.9837746277970937,
+      "precision": 0.9825137864720641,
       "recall": 1.0
      },
      {
       "threshold": 0.97,
       "labeled_flagged": 68,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3907.8,
-      "precision": 0.9883438251701724,
+      "precision": 0.9870771277956907,
       "recall": 1.0
      },
      {
       "threshold": 0.98,
       "labeled_flagged": 56,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3884.4,
-      "precision": 0.9933065595716198,
-      "recall": 0.9990031717263254
+      "precision": 0.9920322314900628,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.99,
@@ -1272,7 +1268,7 @@
       "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3852.1,
       "precision": 0.9989616188362344,
-      "recall": 0.9963492782704383
+      "recall": 0.9976278744199311
      },
      {
       "threshold": 1.0,
@@ -1280,7 +1276,7 @@
       "labeled_flagged_duplicates": 4,
       "est_pairs_flagged": 1527.6,
       "precision": 1.0,
-      "recall": 0.39552074567933204
+      "recall": 0.39602830995774246
      }
     ]
    },
@@ -1363,8 +1359,8 @@
      "candidate_pairs": 14
     },
     "fuzzy [0.96,1]": {
-     "y": 18,
-     "n": 2,
+     "y": 15,
+     "n": 5,
      "candidate_pairs": 33
     }
    },
@@ -1374,48 +1370,48 @@
      "labeled_flagged_duplicates": 10,
      "est_pairs_flagged": 3819.0,
      "precision": 1.0,
-     "recall": 0.9888018641983302,
+     "recall": 0.9900707748943562,
      "interval95": {
       "precision": [
-       0.7701,
+       0.773,
        1.0
       ],
       "recall": [
-       0.4435,
-       0.9888
+       0.4451,
+       0.9901
       ]
      }
     },
     "fuzzy": {
      "labeled_flagged": 44,
-     "labeled_flagged_duplicates": 30,
+     "labeled_flagged_duplicates": 27,
      "est_pairs_flagged": 3866.0,
-     "precision": 0.9960424211070875,
-     "recall": 0.9970095151789761,
+     "precision": 0.994762027935851,
+     "recall": 0.9970056775464703,
      "interval95": {
       "precision": [
-       0.769,
-       0.9961
+       0.7708,
+       0.9948
       ],
       "recall": [
-       0.4472,
+       0.4488,
        0.997
       ]
      }
     },
     "embed": {
      "labeled_flagged": 56,
-     "labeled_flagged_duplicates": 32,
+     "labeled_flagged_duplicates": 29,
      "est_pairs_flagged": 3884.4,
-     "precision": 0.9933065595716198,
-     "recall": 0.9990031717263254,
+     "precision": 0.9920322314900628,
+     "recall": 0.9990018925154901,
      "interval95": {
       "precision": [
-       0.7762,
-       0.9933
+       0.7692,
+       0.992
       ],
       "recall": [
-       0.4438,
+       0.4442,
        0.999
       ]
      }
@@ -1427,48 +1423,48 @@
      "labeled_flagged_duplicates": 10,
      "est_pairs_flagged": 3819.0,
      "precision": 1.0,
-     "recall": 0.9888018641983302,
+     "recall": 0.9900707748943562,
      "interval95": {
       "precision": [
-       0.7701,
+       0.773,
        1.0
       ],
       "recall": [
-       0.4435,
-       0.9888
+       0.4451,
+       0.9901
       ]
      }
     },
     "exact+fuzzy": {
      "labeled_flagged": 44,
-     "labeled_flagged_duplicates": 30,
+     "labeled_flagged_duplicates": 27,
      "est_pairs_flagged": 3866.0,
-     "precision": 0.9960424211070875,
-     "recall": 0.9970095151789761,
+     "precision": 0.994762027935851,
+     "recall": 0.9970056775464703,
      "interval95": {
       "precision": [
-       0.769,
-       0.9961
+       0.7708,
+       0.9948
       ],
       "recall": [
-       0.4472,
+       0.4488,
        0.997
       ]
      }
     },
     "exact+fuzzy+embed": {
      "labeled_flagged": 70,
-     "labeled_flagged_duplicates": 32,
+     "labeled_flagged_duplicates": 29,
      "est_pairs_flagged": 3899.7,
-     "precision": 0.9894094417519296,
-     "recall": 0.9990031717263254,
+     "precision": 0.988140113342052,
+     "recall": 0.9990018925154901,
      "interval95": {
       "precision": [
-       0.7794,
-       0.9894
+       0.7733,
+       0.9882
       ],
       "recall": [
-       0.4567,
+       0.4527,
        0.999
       ]
      }
@@ -1478,15 +1474,15 @@
      "labeled_flagged_duplicates": 24,
      "est_pairs_flagged": 3845.2,
      "precision": 1.0,
-     "recall": 0.9955854747880123,
+     "recall": 0.996863090762969,
      "interval95": {
       "precision": [
-       0.7814,
+       0.7768,
        1.0
       ],
       "recall": [
        0.4464,
-       0.9956
+       0.9969
       ]
      }
     }
@@ -1496,242 +1492,242 @@
      {
       "threshold": 0.7,
       "labeled_flagged": 84,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4039.0,
-      "precision": 0.9562391681109186,
+      "precision": 0.9550136172319882,
       "recall": 1.0
      },
      {
       "threshold": 0.71,
       "labeled_flagged": 77,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4005.4,
-      "precision": 0.9642607479902132,
+      "precision": 0.9630249163629101,
       "recall": 1.0
      },
      {
       "threshold": 0.72,
       "labeled_flagged": 76,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4000.6,
-      "precision": 0.9654176873468979,
+      "precision": 0.9641803729440583,
       "recall": 1.0
      },
      {
       "threshold": 0.73,
       "labeled_flagged": 73,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3986.2,
-      "precision": 0.968905223019417,
+      "precision": 0.967663438864081,
       "recall": 1.0
      },
      {
       "threshold": 0.74,
       "labeled_flagged": 66,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3952.6,
-      "precision": 0.9771416282952992,
+      "precision": 0.975889288063553,
       "recall": 1.0
      },
      {
       "threshold": 0.75,
       "labeled_flagged": 66,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3952.6,
-      "precision": 0.9771416282952992,
+      "precision": 0.975889288063553,
       "recall": 1.0
      },
      {
       "threshold": 0.76,
       "labeled_flagged": 66,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3952.6,
-      "precision": 0.9771416282952992,
+      "precision": 0.975889288063553,
       "recall": 1.0
      },
      {
       "threshold": 0.77,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.78,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.79,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.8,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.81,
       "labeled_flagged": 64,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3943.0,
-      "precision": 0.9795206695409585,
+      "precision": 0.9782652802434694,
       "recall": 1.0
      },
      {
       "threshold": 0.82,
       "labeled_flagged": 61,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3931.4,
-      "precision": 0.9823983517531699,
+      "precision": 0.9811392743135484,
       "recall": 1.0
      },
      {
       "threshold": 0.83,
       "labeled_flagged": 60,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3927.6,
-      "precision": 0.9823810978714737,
-      "recall": 0.9990031717263254
+      "precision": 0.981120786230777,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.84,
       "labeled_flagged": 60,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3927.6,
-      "precision": 0.9823810978714737,
-      "recall": 0.9990031717263254
+      "precision": 0.981120786230777,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.85,
       "labeled_flagged": 60,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3927.6,
-      "precision": 0.9823810978714737,
-      "recall": 0.9990031717263254
+      "precision": 0.981120786230777,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.86,
       "labeled_flagged": 58,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3919.9,
-      "precision": 0.9843108242557208,
-      "recall": 0.9990031717263254
+      "precision": 0.9830480369397179,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.87,
       "labeled_flagged": 56,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3912.2,
-      "precision": 0.9862481468227595,
-      "recall": 0.9990031717263254
+      "precision": 0.9849828740861919,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.88,
       "labeled_flagged": 55,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3908.3,
-      "precision": 0.9872196707050289,
-      "recall": 0.9990031717263254
+      "precision": 0.9859531515857075,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.89,
       "labeled_flagged": 55,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3908.3,
-      "precision": 0.9872196707050289,
-      "recall": 0.9990031717263254
+      "precision": 0.9859531515857075,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.9,
       "labeled_flagged": 54,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3904.5,
-      "precision": 0.9881931105135101,
-      "recall": 0.9990031717263254
+      "precision": 0.986925342553464,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.91,
       "labeled_flagged": 50,
-      "labeled_flagged_duplicates": 30,
+      "labeled_flagged_duplicates": 27,
       "est_pairs_flagged": 3889.1,
-      "precision": 0.99012625028927,
-      "recall": 0.9970095151789761
+      "precision": 0.9888534622406211,
+      "recall": 0.9970056775464703
      },
      {
       "threshold": 0.92,
       "labeled_flagged": 44,
-      "labeled_flagged_duplicates": 30,
+      "labeled_flagged_duplicates": 27,
       "est_pairs_flagged": 3866.0,
-      "precision": 0.9960424211070875,
-      "recall": 0.9970095151789761
+      "precision": 0.994762027935851,
+      "recall": 0.9970056775464703
      },
      {
       "threshold": 0.93,
       "labeled_flagged": 42,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3864.0,
-      "precision": 0.9960403726708075,
-      "recall": 0.9964916823095347
+      "precision": 0.9947593167701864,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.94,
       "labeled_flagged": 38,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3860.0,
-      "precision": 0.9970725388601037,
-      "recall": 0.9964916823095347
+      "precision": 0.9957901554404145,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.95,
       "labeled_flagged": 34,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3856.0,
-      "precision": 0.9981068464730292,
-      "recall": 0.9964916823095347
+      "precision": 0.9968231327800829,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.96,
       "labeled_flagged": 30,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3852.0,
-      "precision": 0.9991433021806855,
-      "recall": 0.9964916823095347
+      "precision": 0.9978582554517134,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.97,
       "labeled_flagged": 30,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3852.0,
-      "precision": 0.9991433021806855,
-      "recall": 0.9964916823095347
+      "precision": 0.9978582554517134,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.98,
       "labeled_flagged": 30,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3852.0,
-      "precision": 0.9991433021806855,
-      "recall": 0.9964916823095347
+      "precision": 0.9978582554517134,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 0.99,
       "labeled_flagged": 28,
-      "labeled_flagged_duplicates": 28,
+      "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3848.7,
-      "precision": 1.0,
-      "recall": 0.9964916823095347
+      "precision": 0.9987138514303531,
+      "recall": 0.9964871801519197
      },
      {
       "threshold": 1.0,
@@ -1739,121 +1735,121 @@
       "labeled_flagged_duplicates": 23,
       "est_pairs_flagged": 3840.4,
       "precision": 1.0,
-      "recall": 0.9943556217230889
+      "recall": 0.9956316594509113
      }
     ],
     "embed": [
      {
       "threshold": 0.85,
       "labeled_flagged": 143,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 49940.4,
-      "precision": 0.07733718592562333,
+      "precision": 0.07723806777678993,
       "recall": 1.0
      },
      {
       "threshold": 0.86,
       "labeled_flagged": 135,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 41133.9,
-      "precision": 0.09389468227363186,
+      "precision": 0.09377434343558294,
       "recall": 1.0
      },
      {
       "threshold": 0.87,
       "labeled_flagged": 130,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 37604.7,
-      "precision": 0.10270662209184049,
+      "precision": 0.10257498955139009,
       "recall": 1.0
      },
      {
       "threshold": 0.88,
       "labeled_flagged": 123,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 30555.0,
-      "precision": 0.12640302018550595,
+      "precision": 0.12624101747985036,
       "recall": 1.0
      },
      {
       "threshold": 0.89,
       "labeled_flagged": 121,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 27037.4,
-      "precision": 0.1428482864008875,
+      "precision": 0.14266520684423414,
       "recall": 1.0
      },
      {
       "threshold": 0.9,
       "labeled_flagged": 118,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 21761.0,
-      "precision": 0.17748496955945317,
+      "precision": 0.17725749837055568,
       "recall": 1.0
      },
      {
       "threshold": 0.91,
       "labeled_flagged": 113,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 14721.0,
-      "precision": 0.26236401192145375,
+      "precision": 0.2620277566663534,
       "recall": 1.0
      },
      {
       "threshold": 0.92,
       "labeled_flagged": 102,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 9959.6,
-      "precision": 0.3877929762673744,
+      "precision": 0.3872959666919913,
       "recall": 1.0
      },
      {
       "threshold": 0.93,
       "labeled_flagged": 92,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 7376.4,
-      "precision": 0.523597886945244,
+      "precision": 0.5229268248595741,
       "recall": 1.0
      },
      {
       "threshold": 0.94,
       "labeled_flagged": 86,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4812.4,
-      "precision": 0.8025676901870873,
+      "precision": 0.8015390902605093,
       "recall": 1.0
      },
      {
       "threshold": 0.95,
       "labeled_flagged": 81,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 4369.6,
-      "precision": 0.883884231323757,
+      "precision": 0.8827514131620502,
       "recall": 1.0
      },
      {
       "threshold": 0.96,
       "labeled_flagged": 76,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3925.9,
-      "precision": 0.9837746277970937,
+      "precision": 0.9825137864720641,
       "recall": 1.0
      },
      {
       "threshold": 0.97,
       "labeled_flagged": 68,
-      "labeled_flagged_duplicates": 33,
+      "labeled_flagged_duplicates": 30,
       "est_pairs_flagged": 3907.8,
-      "precision": 0.9883438251701724,
+      "precision": 0.9870771277956907,
       "recall": 1.0
      },
      {
       "threshold": 0.98,
       "labeled_flagged": 56,
-      "labeled_flagged_duplicates": 32,
+      "labeled_flagged_duplicates": 29,
       "est_pairs_flagged": 3884.4,
-      "precision": 0.9933065595716198,
-      "recall": 0.9990031717263254
+      "precision": 0.9920322314900628,
+      "recall": 0.9990018925154901
      },
      {
       "threshold": 0.99,
@@ -1861,7 +1857,7 @@
       "labeled_flagged_duplicates": 25,
       "est_pairs_flagged": 3852.1,
       "precision": 0.9989616188362344,
-      "recall": 0.9963492782704383
+      "recall": 0.9976278744199311
      },
      {
       "threshold": 1.0,
@@ -1869,7 +1865,7 @@
       "labeled_flagged_duplicates": 4,
       "est_pairs_flagged": 1527.6,
       "precision": 1.0,
-      "recall": 0.39552074567933204
+      "recall": 0.39602830995774246
      }
     ]
    },
