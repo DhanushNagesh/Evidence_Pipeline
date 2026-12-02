@@ -49,6 +49,8 @@ CHECK_PATH = LABELS_DIR / "dedup_check.txt"
 # Check pairs whose answer Claude gave away while Dhanush was labeling; agreement is also
 # reported without them.
 DISCUSSED_PATH = LABELS_DIR / "dedup_check_discussed.jsonl"
+# Dhanush's final calls on Claude-vs-Dhanush disagreements; they override the labels of record.
+ADJUDICATED_PATH = LABELS_DIR / "dedup_adjudicated.jsonl"
 CHECK_N = 50
 SEED = 20261130
 TOTAL = 200
