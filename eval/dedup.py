@@ -31,6 +31,7 @@ from evidence.dedup.fuzzy import blocked_together, blocking_keys, title_score
 from evidence.dedup.label_cli import (
     CHECK_PATH,
     CLAUDE_LABELS_PATH,
+    DISCUSSED_PATH,
     LABELS_PATH,
     SAMPLE_PATH,
     current_labels,
@@ -186,6 +187,18 @@ def hand_label_section(config, records=None) -> dict:
 
     human_done = all(row["pair_id"] in human for row in sample)
     primary, labels = ("dhanush", human) if human_done else ("claude", claude)
+    discussed = [row["pair_id"] for row in read_jsonl(DISCUSSED_PATH)]
+
+    def check_agreement(pairs):
+        return (
+            ev.agreement(
+                {p: claude[p] for p in pairs if p in claude},
+                {p: human[p] for p in pairs if p in human},
+            )
+            if pairs
+            else None
+        )
+
     out = {
         "sampled": len(sample),
         "labels_of_record": primary,
@@ -193,12 +206,9 @@ def hand_label_section(config, records=None) -> dict:
         "check_subset": {
             "size": len(check),
             "answered_by_dhanush": sum(1 for p in check if p in human),
-            "agreement_claude_vs_dhanush": ev.agreement(
-                {p: claude[p] for p in check if p in claude},
-                {p: human[p] for p in check if p in human},
-            )
-            if check
-            else None,
+            "agreement_claude_vs_dhanush": check_agreement(check),
+            "discussed_while_labeling": [p for p in check if p in discussed],
+            "agreement_blind_pairs_only": check_agreement([p for p in check if p not in discussed]),
         },
         "hard_case_pool_sizes": pools,
     }
