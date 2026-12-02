@@ -247,14 +247,18 @@ def _estimates(sample, labels, config) -> dict:
         ),
     }
     per_stratum = defaultdict(Counter)
+    population = {}
     for r in rows:
         per_stratum[r.stratum]["y" if r.duplicate else "n"] += 1
+        population[r.stratum] = r.stratum_size
     return {
         "candidates_labeled": len(rows),
         "candidates_skipped": skipped,
         "interval95_method": "posterior_interval (D40): Jeffreys Beta per stratum and flag cell, "
         "unlabeled pairs simulated, 4000 draws, seed 0, ends widened to reach the estimate",
-        "per_stratum": {k: dict(v) for k, v in sorted(per_stratum.items())},
+        "per_stratum": {
+            k: dict(v) | {"candidate_pairs": population[k]} for k, v in sorted(per_stratum.items())
+        },
         "per_pass": {
             k: ev.weighted_pr(rows, f) | {"interval95": ev.posterior_interval(rows, f)}
             for k, f in rules.items()
