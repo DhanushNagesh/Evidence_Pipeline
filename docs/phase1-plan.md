@@ -64,7 +64,7 @@ WP0 scaffold ──┬──► WP1 SYNERGY+ ingest + splits ──► WP2 retri
 ```
 WP3 shares no files with WP1/2/4 after WP0, so it runs in parallel in its own worktree.
 
-| WP | Scope | Done when | Dhanush's part | Est. |
+| WP | Scope | Done when | My part | Est. |
 |---|---|---|---|---|
 | **0** | uv project (py3.12), ruff, pytest, docker-compose pgvector, `config/db/schemas`, `metrics.py` with hand-worked tests (recall@k, WSS@95, nDCG, confusion), CI workflow, README skeleton | `uv run pytest` green; `docker compose up` gives a DB with the `vector` extension; CI file present | none | ½ day |
 | **1** | SYNERGY+ → Postgres (idempotent); `splits.yaml` (official test + seeded dev subset of train); dataset profile incl. records dropped by the abstract/OA filter and how many of those were *included* | profile table in README; leakage tests on splits green | run `synergy get` once himself to read and accept its legal prompt | ½–1 day |

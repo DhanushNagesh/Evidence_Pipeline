@@ -10,7 +10,7 @@ and, when they exist, data/labels/dedup_sample.jsonl + dedup_pairs.jsonl. Writes
               picks (decisions.md D35)
   hnsw        how many exact nearest-neighbor pairs the HNSW index returned
   hand_labels weighted precision/recall per pass and cumulative, sweeps, bootstrap intervals,
-              the hard-negative table; "TBD" until Dhanush has labeled
+              the hard-negative table; "TBD" until the hand labels exist
   clusters    cluster sizes after dedup
   examples    real records for the worked examples in the hand-back note
 """
@@ -168,11 +168,11 @@ def hnsw_section(conn, passes, config) -> dict:
 
 
 def hand_label_section(config, records=None) -> dict:
-    """Estimates from the labels of record, plus Claude-vs-Dhanush agreement (D39).
+    """Estimates from the labels of record, plus Claude-vs-human agreement (D39).
 
-    The labels of record are Dhanush's if he answered every sampled pair, else Claude's, with
-    Dhanush's final calls on disagreements (ADJUDICATED_PATH) applied on top. A second set of
-    estimates also substitutes his blind answers on the pairs he labeled. Agreement is always
+    The labels of record are the human labels if every sampled pair has one, else Claude's,
+    with the human's final calls on disagreements (ADJUDICATED_PATH) applied on top. A second
+    set of estimates also substitutes the blind human answers where they exist. Agreement is always
     computed on the blind answers, never the adjudicated ones.
     """
     sample = read_jsonl(SAMPLE_PATH)

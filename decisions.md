@@ -2,7 +2,7 @@
 
 One entry per non-obvious choice: date, status, decision, reason. Each is labeled **defensible** (the
 tradeoff can be explained in an interview) or **cargo-culted** (with the simpler alternative).
-Status is `proposed`, `accepted` (Dhanush confirmed), or `superseded by Dn`.
+Status is `proposed`, `accepted` (I confirmed it), or `superseded by Dn`.
 
 ---
 
@@ -58,7 +58,7 @@ run on test with `gemini-3.5-flash-lite`. Avoid `gemini-3.1-flash-lite` (shutdow
 `gemini-2.5-flash` (shut down 2026-12-01). Use Batch mode for bulk eval runs (half price) once the prompt is frozen.
 
 ### D9 — Ground-truth label for title/abstract screening
-2026-11-30 · proposed, **needs Dhanush** · defensible
+2026-11-30 · proposed, **needs my call** · defensible
 Recall is measured against `label_included` (final inclusion): those are the studies whose loss matters.
 Where `label_abstract_included` exists, also report precision and specificity against it, because
 judging a TA screener's precision against full-text labels unfairly counts correct TA includes as false positives.
@@ -77,11 +77,11 @@ pinned price table, cache hit, parse success) and is cached by (model, prompt ve
 ### D12 — Phase 1 LLM budget cap: $25
 2026-11-30 · accepted
 `PHASE_BUDGET_USD=25`, enforced by the budget guard (D11). It covers gemini-2.5-flash-lite runs (~$10 est.) plus a
-gemini-3.5-flash-lite comparison on the records the cascade sends to the LLM. Raising it requires Dhanush.
+gemini-3.5-flash-lite comparison on the records the cascade sends to the LLM. Raising it needs my sign-off.
 
 ### D13 — Implementing sessions commit locally
 2026-11-30 · accepted
-One commit per logical unit, scoped message, no push. Pushing and creating the GitHub repo stay with Dhanush.
+One commit per logical unit, scoped message, no push. Pushing and creating the GitHub repo stay with me.
 
 ### D14 — Metric edge cases: pessimistic ties, raise on zero includes, None for 0/0
 2026-11-30 · proposed · defensible
@@ -199,7 +199,7 @@ OpenAlex `paratext` items such as journal front matter. `Record.title` is requir
 (`anomalies.exported_without_title_dropped_included` is 0), so recall and the recall ceiling are unchanged; pool sizes
 are slightly smaller than the package's export (`exported` vs `pool` in the profile). Ingest still checks the
 package's own counts (pool + untitled = export). Rejected alternative: make `Record.title` optional in `schemas.py`
-and keep the pool identical to the export. Dhanush chose to keep untitled works out (2026-11-30), so `Record.title`
+and keep the pool identical to the export. I chose to keep untitled works out (2026-11-30), so `Record.title`
 stays required for every source.
 
 ### D23 — Retrieval embeddings keyed by (model, sha256 of the embedded text)
@@ -296,7 +296,7 @@ once. Error messages and logs pass through a redactor because NCBI echoes a reje
 JSON error body and httpx logs full URLs at INFO (silenced to WARNING in the CLIs).
 
 ### D33 — What counts as a duplicate when labeling
-2026-11-30 · accepted (Dhanush, 2026-12-01) · defensible
+2026-11-30 · accepted (2026-12-01) · defensible
 A pair is a duplicate if both records are the same publication: two database copies of one
 article, or a preprint and its published version. Not duplicates: different papers by the same
 authors, a conference abstract and the full paper, and an erratum, comment, or retraction notice
@@ -361,32 +361,32 @@ numbers are in-sample for this rule; the hand labels, drawn afterwards, are the 
 check. Fragile: a publisher that re-registers an article under a new DOI, or a mistyped DOI in
 one source, splits a real duplicate.
 
-### D39 — Dedup labels: Claude labels all 200 pairs, Dhanush checks 50 blind
-2026-12-01 · accepted (Dhanush chose this on 2026-12-01) · defensible
+### D39 — Dedup labels: Claude labels all 200 pairs, I check 50 blind
+2026-12-01 · accepted (I chose this on 2026-12-01) · defensible
 Claude (claude-opus-5-5) labeled all 200 sampled pairs from the fields shown in the labeling CLI,
 without pass scores, strata, or hard-case tags, with a one-line reason per answer
-(`data/labels/dedup_pairs_claude.jsonl`). Dhanush labels a seeded uniform-random 50 of them
+(`data/labels/dedup_pairs_claude.jsonl`). I label a seeded uniform-random 50 of them
 (`data/labels/dedup_check.txt`, drawn from the sample alone and committed before any label
 existed) without seeing Claude's answers. eval/dedup.py reports percent agreement and Cohen's
-kappa on those 50, estimates from Claude's labels (the labels of record unless Dhanush labels
-all 200), and estimates with his answers substituted where they exist. Claims must say
+kappa on those 50, estimates from Claude's labels (the labels of record unless I label
+all 200), and estimates with my answers substituted where they exist. Claims must say
 "labeled by Claude, 50 checked by hand", never "200 hand-labeled pairs". Simpler and stronger
-alternative: Dhanush labels all 200 (about 1.5-2 h), which the CLI still supports (`--all`).
+alternative: I label all 200 (about 1.5-2 h), which the CLI still supports (`--all`).
 Two judgment calls in Claude's labels that D33 does not settle: a Portuguese and an English
 version of one article are labeled duplicates, and one article that the publisher registered
 twice (identical text, two DOIs) is labeled a duplicate. D38's DOI veto splits the latter.
-Amendment 2026-12-02: while Dhanush labeled, Claude answered general labeling questions and one
+Amendment 2026-12-02: while I labeled, Claude answered general labeling questions and one
 specific pair. That pair, and two series pairs the answer's rule decided (labeled within a minute
 after it), are listed in `data/labels/dedup_check_discussed.jsonl`. eval/dedup.py reports agreement
 on all 50 and on the blind pairs only (`check_subset.agreement_blind_pairs_only`).
-Adjudication: Dhanush makes the final call on each disagreement. His call goes in
+Adjudication: I make the final call on each disagreement. My call goes in
 `data/labels/dedup_adjudicated.jsonl`, applies to every sampled pair between copies of the same
-two articles, and overrides Claude's label of record; agreement still uses his blind answer. The
+two articles, and overrides Claude's label of record; agreement still uses my blind answer. The
 last row for a pair wins, so a reversed call is appended, not edited. The one disagreement
 (Video atlas of pulmonary segmentectomy, right S3 vs right S1: PMIDs 39792047 and 40767623, DOIs
-10.1510/mmcts.2024.133 and .2025.076) he first called the same paper, then on 2026-12-02 ruled
+10.1510/mmcts.2024.133 and .2025.076) I first called the same paper, then on 2026-12-02 ruled
 not duplicates: different DOIs, a year apart, different lung segments. That matches D33
-("different papers by the same authors" are not duplicates) and his own n on the Segmentectomies
+("different papers by the same authors" are not duplicates) and my own n on the Segmentectomies
 Made Easy pairs, so the labels of record equal Claude's and no adjudication changes them.
 
 ### D40 — Hand-label intervals: Jeffreys posterior per stratum, not a within-stratum bootstrap
