@@ -1,0 +1,45 @@
+review_key: Bindoli_2024a
+review_doi: 10.1136/ard-2024-225854
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: patients with sJIA and AOSD
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: 'Interventions considered were: (1) GCs (prednisone, methylprednisolone and dexamethasone); (2)
+    NSAIDs; (3) csDMARDs: MTX, CsA, leflunomide (LEF), azathioprine (AZA), sulfasalazine (SSZ) and hydroxychloroquine
+    (HCQ); (4) bDMARDs: anakinra (ANK), canakinumab (CAM), rilonacept (RIL), tocilizumab (TCZ), sarilumab,
+    siltuximab, etanercept (ETA), adalimumab (ADA), infliximab (IFX), secukinumab, ixekizumab, certolizumab
+    pegol and golimumab; (5) targeted synthetic (ts) DMARDs: Janus-Kinases inhibitors (JAKi): ruxolitinib
+    (RUX), tofacitinib (TOF), baricitinib (BAR), filgotinib and upadacitinib; (6) intravenous immunoglobulins
+    (IVIGs); (7) colchicine; (8) thalidomide; (9) IL-18 binding protein (BP): tadekinig-alpha; (10) emapalumab;
+    and (11) etoposide (VP-16). All doses, formulations, regimens (eg, on-demand or continuous), duration
+    and any combination were evaluated.'
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: Comparators were defined as any other active drug or placebo
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: The outcomes of interest were all relevant efficacy information
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+source_text: 'For treatment in Still''s disease, the included population were patients with sJIA and AOSD.
+  Interventions considered were: (1) GCs (prednisone, methylprednisolone and dexamethasone); (2) NSAIDs;
+  (3) csDMARDs: MTX, CsA, leflunomide (LEF), azathioprine (AZA), sulfasalazine (SSZ) and hydroxychloroquine
+  (HCQ); (4) bDMARDs: anakinra (ANK), canakinumab (CAM), rilonacept (RIL), tocilizumab (TCZ), sarilumab,
+  siltuximab, etanercept (ETA), adalimumab (ADA), infliximab (IFX), secukinumab, ixekizumab, certolizumab
+  pegol and golimumab; (5) targeted synthetic (ts) DMARDs: Janus-Kinases inhibitors (JAKi): ruxolitinib
+  (RUX), tofacitinib (TOF), baricitinib (BAR), filgotinib and upadacitinib; (6) intravenous immunoglobulins
+  (IVIGs); (7) colchicine; (8) thalidomide; (9) IL-18 binding protein (BP): tadekinig-alpha; (10) emapalumab;
+  and (11) etoposide (VP-16). All doses, formulations, regimens (eg, on-demand or continuous), duration
+  and any combination were evaluated. Comparators were defined as any other active drug or placebo. The
+  outcomes of interest were all relevant efficacy information.'

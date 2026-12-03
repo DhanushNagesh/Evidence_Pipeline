@@ -1,0 +1,74 @@
+review_key: Sanchez-Gomez_2024
+review_doi: 10.3390/bs14040308
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: empirical studies
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: narrative skills assessed in children or adolescents
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: published between 2010 and 2023
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: manuscript written in English or Spanish
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: empirical studies included descriptive studies, experiments, quasi-experimental studies, ex post
+    facto designs, and instrumental studies
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: participants were children or adolescents with ID
+  abstract_decidable: true
+- id: I7
+  kind: inclusion
+  text: 'final criterion: inclusion of participants with ID'
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: case studies
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: 'full text filtering: statistics on the measurements are included'
+  abstract_decidable: true
+- id: E3
+  kind: exclusion
+  text: 'full text filtering: oral narratives are assessed (written narratives excluded)'
+  abstract_decidable: true
+- id: E4
+  kind: exclusion
+  text: studies where participants with autism but without ID were excluded; studies with participants
+    with autism and ID were included
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  E1: 1.0
+  E2: 0.889
+  E3: 0.9
+  E4: 0.947
+source_text: 'The first filter (abstract level) verified the following criteria: (i) empirical studies;
+  (ii) narrative skills assessed in children or adolescents; (iii) were not case studies; (iv) published
+  between 2010 and 2023; and (v) manuscript written in English or Spanish. Empirical studies included
+  descriptive studies, experiments, quasi-experimental studies, ex post facto designs, and instrumental
+  studies. In a second filter (full text), the selection was limited to those studies in which (i) statistics
+  on the measurements are included and (ii) oral narratives are assessed (e.g., written narratives were
+  excluded). Finally, regarding the target population, all the studies that considered participants who
+  were children or adolescents with ID were include, even if they also included adults, TD participants,
+  or participants with other diagnosis (e.g., studies with participant with autism but without ID were
+  excluded, participants with autism and ID were included). The final criterion applied was the inclusion
+  of participants with ID (third filter).'

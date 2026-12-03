@@ -123,3 +123,8 @@ class Criterion(BaseModel):
     id: str = Field(min_length=1)
     kind: Literal["inclusion", "exclusion"]
     text: str = Field(min_length=1)
+    abstract_decidable: bool = Field(
+        default=True,
+        description="False for criteria a title/abstract cannot settle (language, peer review, "
+        "full-text access, publication date, duplicates); the screener is not asked about them.",
+    )

@@ -1,0 +1,72 @@
+review_key: Wolters_2018
+review_doi: 10.1016/j.jalz.2018.01.007
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: cohort studies or longitudinal studies conducted with routinely collected health care data (e.g.,
+    national medical registries or insurance databases)
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: determinant CHD (i.e., myocardial infarction with or without angina or coronary revascularization)
+    or CHF
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: report of incident dementia diagnosis as the outcome (i.e., at least all-cause dementia or AD
+    as its most common subtype)
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: clinical diagnosis of AD (per study protocol) as a secondary outcome measure
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: If multiple results were reported for the same cohort, we preferred the longer follow-up duration
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: prefer longer follow-up along with more comprehensive assessment of exposure
+  abstract_decidable: true
+- id: I7
+  kind: inclusion
+  text: prefer larger number of incident dementia cases
+  abstract_decidable: true
+- id: I8
+  kind: inclusion
+  text: prefer most contemporary data
+  abstract_decidable: true
+- id: I9
+  kind: inclusion
+  text: prefer the study in which selection bias was considered least likely
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: provide all-cause dementia as the main outcome measure of interest for this meta-analysis
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 0.909
+  I7: 0.857
+  I8: 0.75
+  I9: 0.909
+  E1: 1.0
+source_text: "the following inclusion criteria: (1) cohort studies or longitudinal studies conducted with\
+  \ routinely collected health care data (e.g., national medical registries or insurance databases); (2)\
+  \ determinant CHD (i.e., myocardial infarction with or without angina or coronary revascularization)\
+  \ or CHF; and (3) report of incident dementia diagnosis as the outcome (i.e., at least all-cause dementia\
+  \ or AD as its most common subtype). We chose all-cause dementia as the main outcome measure of interest\
+  \ for this meta-analysis because a syndrome diagnosis of dementia can be defined with high consistency\
+  \ across studies and is less dependent on advanced diagnostic testing that is often not feasible in\
+  \ large (population-based) studies. \n\nTo provide more insight into the association of CHDandCHFwithdementiaindependentofmanifestcerebrovascular\
+  \ disease, we therefore adopted a clinical diagnosis of AD (per study protocol) as a secondary outcome\
+  \ measure. If multiple results were reported for the same cohort, we preferred the longer follow-up\
+  \ duration [10, 11], longer follow-up along with more comprehensive assessment of exposure [12, 13],\
+  \ larger number of incident dementia cases [14–17], most contemporary data [13], or the study in which\
+  \ selection bias was considered least likely [18]. I"

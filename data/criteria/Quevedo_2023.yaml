@@ -1,0 +1,111 @@
+review_key: Quevedo_2023
+review_doi: 10.1109/access.2023.3333946
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Papers investigating the application of NLP techniques on the legal domain in general
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: Papers investigating the performance of NLP algorithms applied to any subdomain of the legal domain
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: Papers investigating the results of NLP algorithms applied to a legal domain dataset
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: Papers investigating the results of NLP algorithm using legal hand-made or automatically extracted
+    ontologies
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: Papers investigating the limitation of some NLP areas on the legal domain or NLP in general
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: Papers not in English
+  abstract_decidable: false
+- id: E2
+  kind: exclusion
+  text: Short papers (less than four pages), opinions papers, vision or roadmap or plan papers
+  abstract_decidable: true
+- id: E3
+  kind: exclusion
+  text: Secondary studies, like existing SMS or SLR
+  abstract_decidable: true
+- id: E4
+  kind: exclusion
+  text: Duplicate papers. In case of duplication, the most recent version was selected
+  abstract_decidable: false
+- id: E5
+  kind: exclusion
+  text: Case Studies without generalization
+  abstract_decidable: true
+- id: E6
+  kind: exclusion
+  text: Non peer-reviewed
+  abstract_decidable: false
+- id: E7
+  kind: exclusion
+  text: No full text available
+  abstract_decidable: false
+not_decidable_because:
+  E1: language
+  E4: duplicate
+  E6: peer_review
+  E7: full_text_availability
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+source_text: 'Our inclusion criteria in this paper are:
+
+
+  Papers investigating the application of NLP techniques on the legal domain in general.
+
+
+  Papers investigating the performance of NLP algorithms applied to any subdomain of the legal domain.
+
+
+  Papers investigating the results of NLP algorithms applied to a legal domain dataset.
+
+
+  Papers investigating the results of NLP algorithm using legal hand-made or automatically extracted ontologies.
+
+
+  Papers investigating the limitation of some NLP areas on the legal domain or NLP in general.
+
+
+  On the other hand, our exclusion criteria to exclude studies irrelevant to our goals were:
+
+
+  Papers not in English.
+
+
+  Short papers (less than four pages), opinions papers, vision or roadmap or plan papers.
+
+
+  Secondary studies, like existing SMS or SLR.
+
+
+  Duplicate papers. In case of duplication, the most recent version was selected.
+
+
+  Case Studies without generalization.
+
+
+  Non peer-reviewed.
+
+
+  No full text available.'

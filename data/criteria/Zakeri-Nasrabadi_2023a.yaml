@@ -1,0 +1,52 @@
+review_key: Zakeri-Nasrabadi_2023a
+review_doi: 10.1145/3596908
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: 'Duplicated resources: Some articles were indexed by more than one digital library. We kept one
+    copy of each duplicated paper.'
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: 'Non-English resources: We removed manuscripts written in languages other than English. We observed
+    that none of them provided a new public dataset, including code smell.'
+  abstract_decidable: false
+- id: E2
+  kind: exclusion
+  text: 'Non-primary studies: All secondary and tertiary studies were removed. We discussed them as related
+    work to our SLR in Section 2.'
+  abstract_decidable: false
+- id: E3
+  kind: exclusion
+  text: 'Full-text availability: Articles whose full-text was not available or less than two pages were
+    removed.'
+  abstract_decidable: false
+- id: E4
+  kind: exclusion
+  text: 'Irrelevant papers: Articles focused on other software engineering topics rather than code smells.
+    Our search string terms such as “code smell” and “dataset” only appeared in the related works section
+    of these articles, or each term appeared in a different article section. For instance, the word “dataset”
+    did not point to a code smells dataset in the paper.'
+  abstract_decidable: false
+not_decidable_because:
+  E1: language
+  E2: duplicate
+  E3: full_text_availability
+  E4: full_text_availability
+source_overlap:
+  I1: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+source_text: "•\t\nEC1: Duplicated resources: Some articles were indexed by more than one digital library.\
+  \ We kept one copy of each duplicated paper.\n•\t\nEC2: Non-English resources: We removed manuscripts\
+  \ written in languages other than English. We observed that none of them provided a new public dataset,\
+  \ including code smell.\n•\t\nEC3: Non-primary studies: All secondary and tertiary studies were removed.\
+  \ We discussed them as related work to our SLR in Section 2.\n•\t\nEC4: Full-text availability: Articles\
+  \ whose full-text was not available or less than two pages were removed.\n•\t\nEC5: Irrelevant papers:\
+  \ Articles focused on other software engineering topics rather than code smells. Our search string terms\
+  \ such as “code smell” and “dataset” only appeared in the related works section of these articles, or\
+  \ each term appeared in a different article section. For instance, the word “dataset” did not point\
+  \ to a code smells dataset in the paper."

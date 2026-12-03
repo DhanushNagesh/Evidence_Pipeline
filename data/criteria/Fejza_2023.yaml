@@ -1,0 +1,64 @@
+review_key: Fejza_2023
+review_doi: 10.3389/fimmu.2023.1270981
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Original research articles written in English and published before 20 January 2023
+  abstract_decidable: false
+- id: I2
+  kind: inclusion
+  text: studies reporting any relation between ECM molecules and the immune traits of the tumors, as well
+    as the response to immune checkpoint inhibition
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: studies regarding patients diagnosed with cancer, regardless of the cancer type, disease staging
+    and PD-L1 expression status
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: inclusion criteria did not involve any age restrictions, since we wished to comprise both young
+    and older patients
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: Articles not published in English
+  abstract_decidable: false
+- id: E2
+  kind: exclusion
+  text: full text not available
+  abstract_decidable: false
+- id: E3
+  kind: exclusion
+  text: letters to the editor
+  abstract_decidable: true
+- id: E4
+  kind: exclusion
+  text: case reports
+  abstract_decidable: true
+- id: E5
+  kind: exclusion
+  text: poster presentations
+  abstract_decidable: true
+not_decidable_because:
+  I1: publication_date
+  E1: language
+  E2: full_text_availability
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+source_text: Original research articles written in English and published before 20 January 2023 were eligible
+  for inclusion. We included studies reporting any relation between ECM molecules and the immune traits
+  of the tumors, as well as the response to immune checkpoint inhibition. We included studies regarding
+  patients diagnosed with cancer, regardless of the cancer type, disease staging and PD-L1 expression
+  status. Our inclusion criteria did not involve any age restrictions, since we wished to comprise both
+  young and older patients. Articles not published in English, whose full text was not available, letters
+  to the editor, case reports, and poster presentations were excluded.

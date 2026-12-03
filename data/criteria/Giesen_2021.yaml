@@ -1,0 +1,71 @@
+review_key: Giesen_2021
+review_doi: 10.29011/26889501.101265
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Original research articles written in English or Dutch
+  abstract_decidable: false
+- id: I2
+  kind: inclusion
+  text: published in peer journals in or after 2010
+  abstract_decidable: false
+- id: I3
+  kind: inclusion
+  text: data could be compared with a control or baseline measure, such as randomised controlled trials,
+    controlled before-and-after studies or interrupted time series methods
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: interventions of a Western origin
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: focused on pain care performed by a nurse
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: include adult patients >18 years
+  abstract_decidable: true
+- id: I7
+  kind: inclusion
+  text: studies conducted in a hospital or community care setting or contain an intervention transferable
+    to these settings
+  abstract_decidable: true
+- id: I8
+  kind: inclusion
+  text: intervention executed in an Organisation for Economic Co-operation and Development country
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: studies involving women in labour or breastfeeding
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: studies involving Chinese, alternative or non-Western interventions
+  abstract_decidable: true
+not_decidable_because:
+  I1: language
+  I2: publication_date
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  E1: 1.0
+  E2: 1.0
+source_text: Original research articles written in English or Dutch, published in peer journals in or
+  after 2010 were eligible. We chose only to select studies published after 2010 to ensure inclusion of
+  recent and up-to-date scientific nursing outcomes. According to the guidance of the Cochrane Effective
+  Practice and Organization of Care group, studies were included if the data could be compared with a
+  control or baseline measure, such as randomised controlled trials, controlled before-and-after studies
+  or interrupted time series methods. In addition, the studies had to include interventions of a Western
+  origin, be focused on pain care performed by a nurse and include adult patients >18 years. Finally,
+  studies had to be conducted in a hospital or community care setting or contain an intervention transferable
+  to these settings and executed in an Organisation for Economic Co-operation and Development country.
+  Studies involving women in labour or breastfeeding and/or Chinese, alternative or non-Western interventions
+  were excluded.

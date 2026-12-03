@@ -1,0 +1,36 @@
+review_key: Ward_2020
+review_doi: 10.1177/1087054720972801
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Teacher training interventions that were primarily or solely comprised of psychoeducation and/or
+    behavioral strategies to address ADHD specifically
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: If the study sample included a mixture of teachers from both mainstream and special education
+    settings, the study was included only if it was possible to obtain and extract the data for mainstream
+    teachers only
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: interventions where ADHD formed a minor part of the content
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: interventions more broadly focused on problem behaviors
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  E1: 1.0
+  E2: 0.857
+source_text: Inclusion and exclusion criteria were determined to address the research questions (see Table
+  2). Teacher training interventions that were primarily or solely comprised of psychoeducation and/ or
+  behavioral strategies to address ADHD specifically were the focus of this review and meta-analysis,
+  and interventions where ADHD formed a minor part of the content, or more broadly focused interventions
+  for problem behaviors, were excluded. If the study sample included a mixture of teachers from both mainstream
+  and special education settings, the study was only included if it was possible to obtain and extract
+  the data for mainstream teachers only.

@@ -1,0 +1,74 @@
+review_key: Farisogullari_2023
+review_doi: 10.1136/rmdopen-2023-003349
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: 'Adults (aged 18 years or over) with inflammatory rheumatic and musculoskeletal diseases (I-RMD)
+    including rheumatoid arthritis (RA), axial spondyloarthritis (axSpA), peripheral spondyloarthritis
+    (SpA), psoriatic arthritis (PsA), gout, systemic lupus erythematosus (SLE), systemic sclerosis (SSc),
+    Sjögren''s syndrome (SjS), inflammatory myopathies (IIM: dermatomyositis, polymyositis, immune-mediated
+    necrotizing myopathy, antisynthetase syndrome, inclusion body myositis) and primary systemic vasculitis
+    (large-vessel vasculitis: giant cell arteritis (GCA) and polymyalgia rheumatica; Takayasu’s arteritis;
+    medium-vessel vasculitis: polyarteritis nodosa; small-vessel vasculitis limited to ANCA-associated
+    vasculitis: granulomatosis with polyangiitis (GPA, Wegener’s), microscopic polyangiitis (MPA) and
+    eosinophilic GPA; and variable-vessel vasculitis: Behçet disease).'
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: Studies in which patients were formally diagnosed with I-RMDs or who satisfied internationally
+    accepted disease classification criteria.
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: Pharmacological interventions included (any substance or combination of substances used in or
+    administered to humans with a pharmacological, immunological or metabolic action) as defined by EU
+    Directive 2001/83/EC.
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: 'Comparator: placebo or usual care (standard care).'
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: 'Outcomes: fatigue as the core concept.'
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: 'Study design: randomized controlled trials (RCTs) or controlled clinical trials, and systemic
+    reviews (SRs) were eligible.'
+  abstract_decidable: true
+- id: I7
+  kind: inclusion
+  text: Only studies published as SRs, RCTs, or controlled clinical trials were eligible because they
+    are the most robust study designs.
+  abstract_decidable: false
+not_decidable_because:
+  I7: duplicate
+source_overlap:
+  I1: 0.812
+  I2: 1.0
+  I3: 0.9
+  I4: 1.0
+  I5: 1.0
+  I6: 0.812
+  I7: 0.95
+source_text: 'A study was eligible for inclusion if the included participants were adults (aged 18 years
+  or over) with I-RMD, specifically, RA, axSpA, peripheral SpA, PsA, gout, SLE, SSc, SjS, IIM (dermatomyositis,
+  polymyositis, immune-mediated necrotising myopathy, antisynthetase syndrome, inclusion body myositis)
+  and primary systemic vasculitis (large-vessel vasculitis: giant cell arteritis (GCA) (and the related
+  condition polymyalgia rheumatica), Takayasu’s arteritis; medium-vessel vasculitis: polyarteritis nodosa;
+  small-vessel vasculitis limited to the antineutrophilic cytoplasmic antibody (ANCA)-associated vasculitis:
+  granulomatosis with polyangiitis (GPA, previously named Wegener’s granulomatosis), microscopic polyangiitis
+  (MPA) and eosinophilic GPA (previously named Churg-Strauss); and variable-vessel vasculitis: Behçet
+  syndrome, also known as Behçet disease). Only studies in which patients were formally diagnosed with
+  I-RMDs or who satisfied internationally accepted disease classification criteria were included to maximise
+  accuracy. Regarding the eligible interventions, all pharmacological interventions were included. Pharmacological
+  interventions were classified as medicinal products in accordance with the EU Directive 2001/83/EEC
+  (EU 2001),25 which states: ‘any substance or combination of substances which may be used in or administered
+  to human beings either with a view to restoring, correcting or modifying physiological functions by
+  exerting a pharmacological, immunological or metabolic action, or to making a medical diagnosis’.25
+  The comparator was placebo or usual care (standard care). Regarding outcomes, the core concept was fatigue.
+  Only SRs and randomised controlled trials (RCTs) or controlled clinical trials were eligible because
+  they are considered the most robust study designs and represent the strongest evidence. Regarding the
+  context, there were no constraints.'

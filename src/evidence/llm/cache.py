@@ -80,7 +80,7 @@ class PostgresCache:
 
     def put(self, entry: CacheEntry) -> None:
         values = entry.model_dump(exclude={"created_at"})
-        with self.lock, self.conn.transaction():
+        with self.lock:
             self.conn.execute(
                 f"INSERT INTO llm_cache ({_COLUMNS}) VALUES"
                 f" ({', '.join(['%s'] * len(values))}) ON CONFLICT (cache_key) DO NOTHING",

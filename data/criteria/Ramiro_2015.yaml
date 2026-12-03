@@ -1,0 +1,86 @@
+review_key: Ramiro_2015
+review_doi: 10.1136/annrheumdis-2015-208466
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Adults (≥18 years old) with a clinical diagnosis of PsA
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: 'Intervention: any disease modifying antirheumatic drug (DMARD), either biological (bDMARD) or
+    synthetic (sDMARD), including conventional (csDMARD) and targeted (tsDMARD) sDMARDs; systemic glucocorticoids;
+    non-steroidal anti-inflammatory drugs (NSAIDs) or any combination of them'
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: 'The following bDMARDs were included: anakinra, infliximab, etanercept, adalimumab, rituximab,
+    abatacept, tocilizumab, golimumab, certolizumab pegol, ustekinumab (UST), secukinumab (SEC), brodalumab,
+    ixekizumab, in all formulations, and duration, as well as biosimilars if data were available'
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: 'Similarly, all sDMARDs were considered, including csDMARDs previously analysed in PsA: methotrexate
+    (MTX), leflunomide, hydroxychloroquine, sulfasalazine, gold/auranofin, azathioprine, chlorambucil,
+    chloroquine, ciclosporine, cyclophosphamide, mycophenolate, minocycline or penicillamine, but also
+    the tsDMARDs apremilast (APR) and tofacitinib'
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: 'Comparator: any bDMARD, sDMARD, glucocorticoid, NSAID, combination of any of these or placebo
+    (PBO)'
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: 'Outcomes: efficacy and safety; focus on ACR20 as primary efficacy outcome; safety primary outcome:
+    withdrawals due to adverse events (AEs); secondary efficacy outcomes include ACR50, ACR70, PASI50–70–90,
+    PsARC, EULAR good/moderate response, 28-joint count DAS components, minimum disease activity, improvement
+    in functional disability, enthesitis, dactylitis, nail involvement, absenteeism, work productivity,
+    cost-efficacy, structural damage; secondary safety outcomes include SAEs, serious infections, tuberculosis,
+    candidiasis, malignancies, skin exacerbation and demyelinating disease'
+  abstract_decidable: true
+- id: I7
+  kind: inclusion
+  text: 'Study design: randomized controlled trials (RCTs)'
+  abstract_decidable: true
+- id: I8
+  kind: inclusion
+  text: 'Time restriction: only RCTs published after 2010, including phase III or IV (including long-term
+    extensions) as well as strategy trials'
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 0.944
+  I7: 0.333
+  I8: 0.905
+source_text: 'Patients were defined as adults (≥18 years old) with a clinical diagnosis of PsA. The intervention
+  was defined as any disease modifying antirheumatic drug (DMARD), either biological (bDMARD) or synthetic
+  (sDMARD), the latter in turn including conventional (csDMARD) and targeted (tsDMARD) sDMARDs;10 systemic
+  glucocorticoids; non-steroidal anti-inflammatory drugs (NSAIDs) or any combination of them. The following
+  bDMARDs were included: anakinra, infliximab, etanercept, adalimumab, rituximab, abatacept, tocilizumab,
+  golimumab, certolizumab pegol, ustekinumab (UST), secukinumab (SEC), brodalumab, ixekizumab, in all
+  formulations, and duration, as well as biosimilars if data were available. Similarly, all sDMARDs were
+  considered, including csDMARDs previously analysed in PsA: methotrexate (MTX), leflunomide, hydroxychloroquine,
+  sulfasalazine, gold/auranofin, azathioprine, chlorambucil, chloroquine, ciclosporine, cyclophosphamide,
+  mycophenolate, minocycline or penicillamine, but also the tsDMARDs apremilast (APR) and tofacitinib.
+  The comparator was any bDMARD, sDMARD, glucocorticoid, NSAID, combination of any of these or placebo
+  (PBO).
+
+
+  The outcomes were divided into efficacy and safety. For efficacy, we report on the primary outcomes
+  of the respective trials, but focus on the American College of Rheumatology 20% improvement (ACR20),
+  as this was frequently the primary end point in trials. For safety, the primary outcome was withdrawals
+  due to adverse events (AEs). Secondary efficacy outcomes collected were ACR50, ACR70, Psoriasis Area
+  Severity Index (PASI)50–70–90, PsA response criteria (PsARC), EULAR good or moderate response, improvement
+  in the 28-joint count Disease Activity Score or its components (swollen joint count (SJC), tender joint
+  count, patient''s global assessment of disease activity, and erythrocyte sedimentation rate or C reactive
+  protein), minimum disease activity state,11 improvement in functional disability, improvement in enthesitis,
+  dactylitis and nail involvement, absenteeism, work productivity, cost-efficacy and structural damage.
+  Secondary safety outcomes were serious AEs (SAEs), serious infections, tuberculosis, candidiasis, malignancies,
+  skin exacerbation and demyelinating disease. Only RCTs published after 2010, either phase III or IV
+  (including long-term extensions) as well as strategy trials were included.'

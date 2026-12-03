@@ -53,7 +53,7 @@ class PostgresTracer:
 
     def record(self, trace: CallTrace) -> None:
         values = trace.model_dump()
-        with self.lock, self.conn.transaction():
+        with self.lock:
             self.conn.execute(
                 f"INSERT INTO llm_calls ({', '.join(values)})"
                 f" VALUES ({', '.join(['%s'] * len(values))})",

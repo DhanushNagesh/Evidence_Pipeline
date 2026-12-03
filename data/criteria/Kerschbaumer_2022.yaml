@@ -1,0 +1,60 @@
+review_key: Kerschbaumer_2022
+review_doi: 10.1136/ard-2022-223365
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: efficacy of csDMARD, bDMARD and tsDMARDs
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: efficacy differences between different DMARDs
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: differences between combination therapy versus monotherapy
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: switching between bDMARDs and tsDMARDs
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: evidence on different treatment strategies as well as DMARD dose reduction and treatment discontinuation
+    in patients with ongoing therapy
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: 'Patient populations were defined as follows: DMARD-naïve patients, patients with insufficient
+    response (IR) to csDMARD, patients who were bDMARD-IR and/or tsDMARD-IR'
+  abstract_decidable: true
+- id: I7
+  kind: inclusion
+  text: Comparator arms were required to include patients, receiving placebo or active therapy
+  abstract_decidable: true
+- id: I8
+  kind: inclusion
+  text: areas of the efficacy of csDMARDs, csDMARD combination therapies, bDMARDs and tsDMARDs (with and
+    without concomitant csDMARDs), head-to-head comparisons of different bDMARDs and tsDMARDs, DMARD switching
+    as well as DMARD tapering and stopping, and studies on biosimilars
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+source_text: 'The main research questions involved the efficacy of csDMARD, bDMARD and tsDMARDs, efficacy
+  differences between different DMARDs; differences between combination therapy versus monotherapy, switching
+  between bDMARDs and tsDMARDs, evidence on different treatment strategies as well as DMARD dose reduction
+  and treatment discontinuation in patients with ongoing therapy. Patient populations were defined as
+  follows: DMARD-naïve patients, patients with insufficient response (IR) to csDMARD, patients who were
+  bDMARD-IR and/or tsDMARD-IR. Comparator arms were required to include patients, receiving placebo or
+  active therapy. These research questions covered the areas of the efficacy of csDMARDs, csDMARD combination
+  therapies, bDMARDs and tsDMARDs (with and without concomitant csDMARDs), head-to-head comparisons of
+  different bDMARDs and tsDMARDs, DMARD switching as well as DMARD tapering and stopping, and studies
+  on biosimilars.'

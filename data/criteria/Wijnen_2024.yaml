@@ -1,0 +1,20 @@
+review_key: Wijnen_2024
+review_doi: 10.5194/gc-7-91-2024
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: the study focuses on climate communication activities by scientists
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: the study describes the output, outcome, and/or impact of climate communication activities
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+source_text: 'We used two selection criteria: (1) the study focuses on climate communication activities
+  by scientists, and (2) the study describes the output, outcome, and/or impact of climate communication
+  activities. The measurements used to evaluate the output, outcome, or impact could be either quantitative
+  or qualitative.'

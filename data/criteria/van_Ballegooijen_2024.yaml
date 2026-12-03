@@ -1,0 +1,54 @@
+review_key: van_Ballegooijen_2024
+review_doi: 10.1001/jamapsychiatry.2024.2854
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Randomized design comparing 2 or more groups
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: Examined psychotherapy targeting any mental health problem and delivered in any setting (including
+    guided digital treatments)
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: Compared the intervention with a control group (such as care as usual, enhanced care as usual,
+    or waiting list)
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: Reported suicidal ideation (SI), suicide attempts (SA), or self-harm leading to hospitalization
+    (only included if the authors’ definition of self-harm included suicide attempts)
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: Included studies on all age groups
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: Used an intervention that did not involve any psychotherapeutic technique or support (eg, unguided
+    self-help and community intervention)
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: Measured SI on a categorical scale, such as a single item of a questionnaire for depression
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+source_text: 'Studies were included if they met the following criteria: (1) had a randomized design comparing
+  2 or more groups; (2) examined psychotherapy (the use of psychological methods to change behavior or
+  overcome problems) targeting any mental health problem and delivered in any setting (including guided
+  digital treatments); (3) compared the intervention with a control group (such as care as usual, enhanced
+  care as usual, or waiting list); (4) reported suicidal ideation (SI), suicide attempts (SA), or self-harm
+  leading to hospitalization (only included if the authors’ definition of self-harm included suicide attempts).
+  Studies were excluded if they (1) used an intervention that did not involve any psychotherapeutic technique
+  or support (eg, unguided self-help and community intervention) and (2) measured SI on a categorical
+  scale, such as a single item of a questionnaire for depression. We included studies on all age groups.'

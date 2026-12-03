@@ -1,0 +1,58 @@
+review_key: Aouad_2024
+review_doi: 10.1136/ard-2024-225567
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: All types of articles reporting PRP involvement in all types of research, including trials and
+    observational studies, qualitative studies, mixed-methods studies and reports of meetings, opinion
+    papers and reviews
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: No country restriction (we did not exclude published articles from any country)
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: Recommendations and guidelines on PRPs were also analysed and were used as supportive information
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: Articles not focused on rheumatology research or not bringing any information on PRPs (ie, not
+    answering one or more research questions)
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: Articles not in English
+  abstract_decidable: false
+- id: E3
+  kind: exclusion
+  text: Articles only mentioning PRPs or their involvement, without providing any details (eg, on their
+    roles, contributions or barriers/facilitators)
+  abstract_decidable: true
+- id: E4
+  kind: exclusion
+  text: Articles with duplicate information (ie, multiple publications reporting on a single study) were
+    excluded if they did not provide additional information relevant to our research questions
+  abstract_decidable: false
+not_decidable_because:
+  E2: language
+  E4: duplicate
+source_overlap:
+  I1: 1.0
+  I2: 0.833
+  I3: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+source_text: We included all types of articles reporting PRP involvement in all types of research, including
+  trials and observational studies, qualitative studies, mixed-methods studies and reports of meetings,
+  opinion papers and reviews. We did not exclude published articles from any country, aiming to enhance
+  the generalisability of our findings. Recommendations and guidelines on PRPs were also analysed and
+  were used as supportive information. Articles not focused on rheumatology research or not bringing any
+  information on PRPs (ie, not answering one or more research questions), as well as not in English, were
+  excluded. Articles only mentioning PRPs or their involvement, without providing any details (eg, on
+  their roles, contributions or barriers/facilitators), were excluded as well. Articles with duplicate
+  information (ie, multiple publications reporting on a single study) were excluded if they did not provide
+  additional information relevant to our research questions.

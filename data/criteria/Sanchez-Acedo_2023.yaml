@@ -1,0 +1,29 @@
+review_key: Sanchez-Acedo_2023
+review_doi: 10.3390/mti7100096
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: limit the research to articles and conference papers due to their relevance as a channel for broadcasting
+    scientific knowledge
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: individual review of the retrieved items through assessing the abstract to determine whether or
+    not they relate to the area under investigation
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: records whose title is not in English or Spanish were deleted
+  abstract_decidable: false
+not_decidable_because:
+  E1: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  E1: 1.0
+source_text: Given that the Publish or Perish software categorises the retrieved items according to their
+  type, a decision was made to limit the research to articles and conference papers due to their relevance
+  as a channel for broadcasting scientific knowledge. In addition, records whose title is not in English
+  or Spanish were deleted. This was followed by an individual review of the retrieved items through assessing
+  the abstract to determine whether or not they relate to the area under investigation.

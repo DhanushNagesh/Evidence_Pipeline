@@ -1,0 +1,34 @@
+review_key: Lauper_2021
+review_doi: 10.1136/rmdopen-2021-001818
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: original longitudinal observational CER studies with ≥100 participants
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: exploring effectiveness of different drugs, even if treatment was not the main exposure, nor effectiveness
+    the only outcome
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: smaller studies (<100 participants)
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: studies evaluating extra-articular organ damage
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  E1: 1.0
+  E2: 1.0
+source_text: Studies were included if they were original longitudinal observational CER studies with ≥100
+  participants and exploring effectiveness of different drugs, even if treatment was not the main exposure,
+  nor effectiveness the only outcome. We decided a priori not to include smaller studies (<100 participants),
+  because they could have additional methodological issues that were felt to be out of the scope for this
+  Task Force. Furthermore, studies evaluating extra-articular organ damage were not included as it was
+  felt that this would be a different outcome and thus may need different type of analyses or reporting,
+  as reversibility is rarely achievable.

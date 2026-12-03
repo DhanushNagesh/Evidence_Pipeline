@@ -1,0 +1,45 @@
+review_key: Sanchez-Alvarez_2023
+review_doi: 10.1136/rmdopen-2023-003233
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: The population included patients with GCA
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: any intervention or comparator was considered
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: 'the outcomes addressed were: disease activity state, namely active disease and remission'
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: 'the outcomes addressed were: change of disease activity state, namely response, improvement,
+    worsening and relapse'
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: Criteria or descriptors reflecting disease activity state assessment and change thereof were collected
+    with their definitions
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: RCTs and LOS with more than 20 subjects, and qualitative studies without a limit of participants
+    were included
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+source_text: 'The population included patients with GCA, any intervention or comparator was considered
+  and the outcomes addressed were: (1) disease activity state, namely active disease and remission; (2)
+  change of disease activity state, namely response, improvement, worsening and relapse. Criteria or descriptors
+  reflecting disease activity state assessment and change thereof were collected with their definitions.
+  RCTs and LOS with more than 20 subjects, and qualitative studies without a limit of participants were
+  included.'

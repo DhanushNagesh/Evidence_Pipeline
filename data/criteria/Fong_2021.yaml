@@ -1,0 +1,25 @@
+review_key: Fong_2021
+review_doi: 10.1016/j.edurev.2021.100407
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Use of LASSI
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: An achievement outcome (GPA, grade, achievement test, persistence)
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: An effect size measure
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+source_text: 'Once potentially relevant studies were identified, titles and abstracts were evaluated using
+  the following inclusion criteria: (1) use of LASSI, (2) an achievement outcome (GPA, grade, achievement
+  test, persistence), and (3) an effect size measure. There was no restriction on language of publication;
+  we included studies written in any language.'

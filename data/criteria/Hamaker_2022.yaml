@@ -1,0 +1,67 @@
+review_key: Hamaker_2022
+review_doi: 10.1016/j.jgo.2022.04.008
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Any alteration in oncologic treatment plan after the geriatric assessment
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: Treatment plan determined both prior to and after the geriatric assessment or a comparison between
+    treatment choice in patient cohorts with and without a geriatric assessment
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: Number and type of recommendations for non-oncologic interventions directly resulting from the
+    findings of the geriatric assessment
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: Effect of the geriatric assessment on patient-doctor communication (e.g., differences in the content
+    of doctor-patient conversations, care planning, or patient satisfaction with the communication process)
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: Effect of the geriatric assessment on outcome of treatment (toxicity or treatment-related complications,
+    treatment completion, quality of life or physical functioning, mortality, and health care utilisation
+    such as hospitalisation, length of stay)
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: For both effect on communication and on outcome of treatment, studies had to include a control
+    group which did not undergo a geriatric assessment, and/or a control group that did not receive geriatric
+    interventions or follow-up while the intervention group did
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: Control groups had to be based on randomisation or historic/matched cohorts
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 0.964
+  I5: 1.0
+  I6: 0.953
+  E1: 1.0
+source_text: Studies were included if they fulfilled the inclusion criteria for one or more of four outcome
+  measures. The first outcome measure was any alteration in oncologic treatment plan after the geriatric
+  assessment. For this outcome measure, studies were included if a treatment plan was determined both
+  prior to and after the geriatric assessment or if a comparison was made between treatment choice in
+  patient cohorts with and without a geriatric assessment. The second outcome measure was the number and
+  type of recommendations for non-oncologic interventions directly resulting from the findings of the
+  geriatric assessment. The third outcome measure was the effect of the geriatric assessment on patient-doctor
+  communication, for example differences in the content of doctor-patient conversations, care planning,
+  or patient satisfaction with the communication process. The final outcome measure was the effect of
+  the geriatric assessment on outcome of treatment, i.e., toxicity or treatment-related complications,
+  treatment completion, quality of life or physical functioning, mortality, and health care utilisation
+  (such as hospitalisation, length of stay). For both effect on communication and on outcome of treatment,
+  studies were only included if they had a control group which did not undergo a geriatric assessment,
+  and/or if the study had a control group that did not receive geriatric interventions or follow-up whilst
+  the intervention group did. The control groups had to be either based on randomisation or historic/matched
+  cohorts. Studies using a control group that was likely to be subject to confounding or selection bias
+  were excluded (for example, if only vulnerable patients were referred for a geriatric assessment and
+  the control group consisted of non-vulnerable patients). These studies could still be included for other
+  outcome measures.

@@ -1,0 +1,103 @@
+review_key: Ferreira_2022
+review_doi: 10.1017/s0007114522003506
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Animal model of interest.
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: Study designs to be included.
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: All experimental studies with a control group, randomized or non-randomized, will be included.
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: Studies with experimental animal models of class Mammalia (mammals), order Rodentia (rodents)
+    comprising healthy individuals of both sexes subjected to Se supplementation will be included.
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: Comparison of interest. Experimental animal models of class Mammalia, order Rodentia comprising
+    healthy animals of both sexes that have been exposed to basal or standard laboratory diets without
+    supplementation of selenium for weight maintenance will be considered a control.
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: Outcome measures. The fasting plasma glucose (FPG) concentration will be considered the primary
+    outcome.
+  abstract_decidable: true
+- id: I7
+  kind: inclusion
+  text: Secondary outcomes include other glycemic markers and Se biomarkers (Table 2). All markers unrelated
+    to Se status and glycemic control will be excluded.
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: Case reports, reviews, dissertations, theses, letters, and editorials will be excluded, as well
+    as, in vitro, in silico, ex vivo, and before-after studies without a control group.
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: Studies with animal models of other designations and/or with induced diseases or clinical conditions
+    of any nature will be excluded, and so will be non-experimental models (wild or pet animals), pregnant,
+    weaned, and pubescent animal models.
+  abstract_decidable: true
+- id: E3
+  kind: exclusion
+  text: Intervention of interest. All forms of supplemented Se will be considered, including organic,
+    inorganic, and synthetic compounds, selenium-enriched yeasts, zerovalent Se nanoparticles (SeNPs),
+    and selenized polysaccharides (SPs). All supplementation dosages and administration routes will be
+    considered, including gavage, intraperitoneal, orogastric or oral, simulating the natural route of
+    the diet. Rodents subjected to Se supplementation combined with other micronutrients (vitamins or
+    minerals) will be excluded.
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+source_text: 'Animal model of interest. Study designs to be included.
+
+  All experimental studies with a control group, randomized or non-randomized, will be included. Case
+  reports, reviews, dissertations, theses, letters, and editorials will be excluded, as well as, in vitro,
+  in silico, ex vivo, and before-after studies without a control group.
+
+  Studies with experimental animal models of class Mammalia (mammals), order Rodentia (rodents) comprising
+  healthy individuals of both sexes subjected to Se supplementation will be included. Studies with animal
+  models of other designations and/or with induced diseases or clinical conditions of any nature will
+  be excluded, and so will be non-experimental models (wild or pet animals), pregnant, weaned, and pubescent
+  animal models.
+
+
+  Intervention of interest.
+
+  All forms of supplemented Se will be considered, including organic, inorganic, and synthetic compounds,
+  selenium-enriched yeasts, zerovalent Se nanoparticles (SeNPs), and selenized polysaccharides (SPs).
+  All supplementation dosages and administration routes will be considered, including gavage, intraperitoneal,
+  orogastric or oral, simulating the natural route of the diet. Rodents subjected to Se supplementation
+  combined with other micronutrients (vitamins or minerals) will be excluded.
+
+
+  Comparison of interest.
+
+  Experimental animal models of class Mammalia, order Rodentia comprising healthy animals of both sexes
+  that have been exposed to basal or standard laboratory diets without supplementation of selenium for
+  weight maintenance will be considered a control.
+
+
+  Outcome measures.
+
+  The fasting plasma glucose (FPG) concentration will be considered the primary outcome. Secondary outcomes
+  include other glycemic markers and Se biomarkers (Table 2). All markers unrelated to Se status and glycemic
+  control will be excluded.'

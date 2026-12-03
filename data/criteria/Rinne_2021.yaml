@@ -1,0 +1,103 @@
+review_key: Rinne_2021
+review_doi: 10.1016/j.healthplace.2021.102737
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: Measure or focus on the effects of the physical environment on physical activity and employ a
+    social ecological approach
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: Peer-reviewed journal papers
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: investigated the association between physical environments and any kind of human physical activity
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: written in English
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: Quantitative, qualitative, and mixed-method studies
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: focused only on indoor space
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: did not measure the physical environment
+  abstract_decidable: true
+- id: E3
+  kind: exclusion
+  text: did not have human physical activity as an outcome variable
+  abstract_decidable: true
+- id: E4
+  kind: exclusion
+  text: did not follow the principles of the ecological framework in terms of aiming at a multiple level
+    approach
+  abstract_decidable: true
+- id: E5
+  kind: exclusion
+  text: Study protocols
+  abstract_decidable: true
+- id: E6
+  kind: exclusion
+  text: books
+  abstract_decidable: true
+- id: E7
+  kind: exclusion
+  text: book chapters
+  abstract_decidable: true
+- id: E8
+  kind: exclusion
+  text: commentaries
+  abstract_decidable: true
+- id: E9
+  kind: exclusion
+  text: dissertations
+  abstract_decidable: true
+- id: E10
+  kind: exclusion
+  text: editorials
+  abstract_decidable: true
+- id: E11
+  kind: exclusion
+  text: theoretical papers
+  abstract_decidable: true
+- id: E12
+  kind: exclusion
+  text: review papers
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 1.0
+  E12: 1.0
+source_text: Included papers needed to measure or focus on the effects of the physical environment on
+  physical activity and employ a social ecological approach (Richard et al., 2011; Sallis et al., 2006).
+  Peer-reviewed journal papers were included if they investigated the association between physical environments
+  and any kind of human physical activity, followed the social ecological approach, and were written in
+  English. Quantitative, qualitative, and mixed-method studies were included in order to consider different
+  aspects of measuring the physical environment. Papers were excluded if they focused only on indoor space
+  or did not measure the physical environment, did not have human physical activity as an outcome variable,
+  or did not follow the principles of the ecological framework in terms of aiming at a multiple level
+  approach. Study protocols, books, book chapters, commentaries, dissertations, editorials, theoretical
+  and review papers were also excluded from the review.

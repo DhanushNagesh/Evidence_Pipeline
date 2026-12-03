@@ -1,0 +1,75 @@
+review_key: Brons_2024
+review_doi: 10.2196/47774
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: 'Articles: peer-reviewed articles, conference proceedings, or book chapters on qualitative, quantitative,
+    and mixed method studies or protocols'
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: 'Language: English'
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: 'Application: digital intervention, either stand-alone or hybrid with a health care provider,
+    with at least one personalized persuasive strategy'
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: 'Machine learning (ML) technique: supervised ML, unsupervised ML, or reinforcement learning'
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: 'Health behavior promoted by the intervention: physical activity (including walking, running,
+    cycling, performing exercises, and performing sports activities) either alone or as part of several
+    health behaviors'
+  abstract_decidable: true
+- id: E1
+  kind: exclusion
+  text: 'Articles: conference abstracts, reviews, letters, editorials, comments, non–peer-reviewed articles
+    or book chapters, white papers, or articles with no full text available'
+  abstract_decidable: true
+- id: E2
+  kind: exclusion
+  text: 'Language: all other languages'
+  abstract_decidable: true
+- id: E3
+  kind: exclusion
+  text: 'Application: nonadaptive intervention or persuasive strategy not specified'
+  abstract_decidable: true
+- id: E4
+  kind: exclusion
+  text: 'ML technique: rule-based if-then systems, predefined formulas, manual personalization, ML method
+    not specified, computer vision, natural language processing, or robotics'
+  abstract_decidable: true
+- id: E5
+  kind: exclusion
+  text: 'Health behavior promoted by the intervention: health behaviors other than physical activity'
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+source_text: 'Studies were included if they met the following criteria: (1) Articles: peer-reviewed articles,
+  conference proceedings, or book chapters on qualitative, quantitative, and mixed method studies or protocols;
+  (2) Language: English; (3) Application: digital intervention, either stand-alone or hybrid with a health
+  care provider, with at least one personalized persuasive strategy; (4) Machine learning (ML) technique:
+  supervised ML, unsupervised ML, or reinforcement learning; (5) Health behavior promoted by the intervention:
+  physical activity (including walking, running, cycling, performing exercises, and performing sports
+  activities) either alone or as part of several health behaviors. Studies were excluded if they (1) Articles:
+  conference abstracts, reviews, letters, editorials, comments, non–peer-reviewed articles or book chapters,
+  white papers, or articles with no full text available; (2) Language: all other languages; (3) Application:
+  nonadaptive intervention or persuasive strategy not specified; (4) ML technique: rule-based if-then
+  systems, predefined formulas, manual personalization, ML method not specified, computer vision, natural
+  language processing, or robotics; (5) Health behavior promoted by the intervention: health behaviors
+  other than physical activity.'

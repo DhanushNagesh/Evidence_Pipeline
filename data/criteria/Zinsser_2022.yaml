@@ -1,0 +1,29 @@
+review_key: Zinsser_2022
+review_doi: 10.3102/00346543211070047
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: sample of either children under the age of 6 living in the United States or early childhood care
+    and education programs located in the United States
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: a measure of exclusion (e.g., suspension, early pick-ups, or expulsion) or exclusion risk (e.g.,
+    teachers’ requests of expulsion or perceived expulsion risk)
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: published in English in a peer-reviewed academic journal
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+source_text: To address our specified research questions, studies were screened to ensure they met our
+  inclusion criteria. Specifically, studies were included if they (1) included a sample of either children
+  under the age of 6 living in the United States or early childhood care and education programs located
+  in the United States; (2) included a measure of exclusion (e.g., suspension, early pick-ups, or expulsion)
+  or exclusion risk (e.g., teachers’ requests of expulsion or perceived expulsion risk); and (3) were
+  published in English in a peer-reviewed academic journal.

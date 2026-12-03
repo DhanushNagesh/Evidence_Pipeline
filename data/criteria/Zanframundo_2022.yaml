@@ -1,0 +1,114 @@
+review_key: Zanframundo_2022
+review_doi: 10.55563/clinexprheumatol/8xj0b9
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: People with suspected ASSD (adults)
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: Patients with confirmed ASSD (adults)
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: Definition of ASSD by clinical, laboratory, imaging, instrumental testing, and histology features
+    (alone or combined)
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: Systematic literature reviews
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: metaanalyses
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: RCTs
+  abstract_decidable: true
+- id: I7
+  kind: inclusion
+  text: controlled trials
+  abstract_decidable: true
+- id: I8
+  kind: inclusion
+  text: noncontrolled trials
+  abstract_decidable: true
+- id: I9
+  kind: inclusion
+  text: diagnostic accuracy studies
+  abstract_decidable: true
+- id: I10
+  kind: inclusion
+  text: cohort studies
+  abstract_decidable: true
+- id: I11
+  kind: inclusion
+  text: cross-sectional studies
+  abstract_decidable: true
+- id: I12
+  kind: inclusion
+  text: case-control studies
+  abstract_decidable: true
+- id: I13
+  kind: inclusion
+  text: Sensitivity
+  abstract_decidable: true
+- id: I14
+  kind: inclusion
+  text: Specificity
+  abstract_decidable: true
+- id: I15
+  kind: inclusion
+  text: Positive and negative predictive values
+  abstract_decidable: true
+- id: I16
+  kind: inclusion
+  text: Positive and negative likelihood ratios
+  abstract_decidable: true
+- id: I17
+  kind: inclusion
+  text: Diagnostic Odds Ratio
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  I12: 1.0
+  I13: 1.0
+  I14: 1.0
+  I15: 1.0
+  I16: 1.0
+  I17: 1.0
+source_text: 'People with suspected ASSD (adults)
+
+  Patients with confirmed ASSD (adults), Definition of ASSD by clinical, laboratory,
+
+  imaging, instrumental testing, and
+
+  histology features (alone or combined), Systematic literature reviews, metaanalyses, RCTs, controlled
+  trials, noncontrolled trials, diagnostic accuracy
+
+  studies, cohort studies, cross-sectional
+
+  studies, and case-control studies, Sensitivity
+
+  Specificity
+
+  Positive and negative predictive
+
+  values
+
+  Positive and negative likelihood ratios
+
+  Diagnostic Odds Ratio'

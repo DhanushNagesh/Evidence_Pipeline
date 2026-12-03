@@ -1,0 +1,74 @@
+review_key: Noetel_2021
+review_doi: 10.3102/00346543211052329
+produced_by: gpt-5-nano via criteria_parse/v2
+criteria:
+- id: I1
+  kind: inclusion
+  text: 'Design: We included systematic reviews, meta-analyses, or similar reviews characterized by Grant
+    and Booth (2009), which includes rapid reviews, scoping reviews, state-of-the-art reviews, systematic
+    searches with review, systematized reviews, mapping reviews, or systematic maps. All these methods
+    have focused research questions and reproducible methods for sourcing and evaluating research, so
+    are less likely to be subject to biases like selective reporting. For these reasons, we excluded non–systematic
+    reviews, primary studies, theory papers, or narrative reviews (e.g., Sweller, 2010).'
+  abstract_decidable: true
+- id: I2
+  kind: inclusion
+  text: 'Interventions: We included any modification to a multimedia intervention designed to influence
+    learning or cognitive load. We excluded reviews only comparing the effects of multimedia against other
+    instructional technologies (e.g., multimedia vs. nothing, multimedia vs. tutoring; e.g., Baker et
+    al., 2018; Noetel et al., 2021).'
+  abstract_decidable: true
+- id: I3
+  kind: inclusion
+  text: 'Comparisons: We included reviews that compared multimedia with and without a multimedia design
+    feature (e.g., with and without signaling). To be eligible, the participants did not need to be randomized
+    in all primary studies (e.g., we included reviews that contained pre-post or quasi-experimental primary
+    studies).'
+  abstract_decidable: true
+- id: I4
+  kind: inclusion
+  text: 'Outcome: We only included reviews that reported learning, achievement, or cognitive load. We
+    excluded reviews that only reported effects on other outcomes (e.g., health; Hirschey et al., 2020;
+    or enjoyment), but extracted all outcomes from reviews that met criteria.'
+  abstract_decidable: true
+- id: I5
+  kind: inclusion
+  text: 'Participants/context: Reviews on any participants were eligible for inclusion. Similarly, reviews
+    on learning in any context (e.g., schools, universities, adult learning, public health) were eligible
+    for inclusion; as presented below, results were moderated by the context in which they were observed
+    (where reported).'
+  abstract_decidable: true
+- id: I6
+  kind: inclusion
+  text: Finally, reviews published in any language were eligible, but searches were limited to post-1989
+    when systematic forms of review were introduced (Smith et al., 2011).
+  abstract_decidable: true
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+source_text: "1.\t\nDesign: We included systematic reviews, meta-analyses, or similar reviews characterized\
+  \ by Grant and Booth (2009), which includes rapid reviews, scoping reviews, state-of-the-art reviews,\
+  \ systematic searches with review, systematized reviews, mapping reviews, or systematic maps. All these\
+  \ methods have focused research questions and reproducible methods for sourcing and evaluating research,\
+  \ so are less likely to be subject to biases like selective reporting. For these reasons, we excluded\
+  \ non–systematic reviews, primary studies, theory papers, or narrative reviews (e.g., Sweller, 2010).\n\
+  2.\t\nInterventions: We included any modification to a multimedia intervention designed to influence\
+  \ learning or cognitive load. We excluded reviews only comparing the effects of multimedia against other\
+  \ instructional technologies (e.g., multimedia vs. nothing, multimedia vs. tutoring; e.g., Baker et\
+  \ al., 2018; Noetel et al., 2021).\n3.\t\nComparisons: We included reviews that compared multimedia\
+  \ with and without a multimedia design feature (e.g., with and without signaling). To be eligible, the\
+  \ participants did not need to be randomized in all primary studies (e.g., we included reviews that\
+  \ contained pre-post or quasi-experimental primary studies).\n4.\t\nOutcome: We only included reviews\
+  \ that reported learning, achievement, or cognitive load. We excluded reviews that only reported effects\
+  \ on other outcomes (e.g., health; Hirschey et al., 2020; or enjoyment), but extracted all outcomes\
+  \ from reviews that met criteria.\n5.\t\nParticipants/context: Reviews on any participants were eligible\
+  \ for inclusion. Similarly, reviews on learning in any context (e.g., schools, universities, adult learning,\
+  \ public health) were eligible for inclusion; as presented below, results were moderated by the context\
+  \ in which they were observed (where reported).\n6.\t\nFinally, reviews published in any language were\
+  \ eligible, but searches were limited to post-1989 when systematic forms of review were introduced (Smith\
+  \ et al., 2011)."
