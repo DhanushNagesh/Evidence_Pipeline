@@ -1,0 +1,1303 @@
+{
+  "generated_by": "eval/stage_a.py --freeze",
+  "split": "train",
+  "date": "2026-12-02",
+  "n_reviews": 91,
+  "n_records": 135951,
+  "n_included": 3802,
+  "features": [
+    "pct_bm25",
+    "pct_bge",
+    "pct_medcpt",
+    "pct_hybrid",
+    "pct_rerank",
+    "in_rerank_top",
+    "log_rank_hybrid",
+    "log_pool_size"
+  ],
+  "cv": {
+    "folds": 5,
+    "grouped_by": "review",
+    "seed": 20261202
+  },
+  "target_macro_recall": 0.95,
+  "threshold": 0.2666053547833247,
+  "recall_ceiling": {
+    "source": "results/synergy_profile.json",
+    "all": 0.4139,
+    "by_domain": {
+      "Health Sciences": 0.4759,
+      "Life Sciences": 0.4077,
+      "Physical Sciences": 0.2544,
+      "Social Sciences": 0.3499
+    }
+  },
+  "out_of_fold": {
+    "macro_recall": 0.95,
+    "worst_review": {
+      "key": "Monschau_2025",
+      "recall": 0.5686
+    },
+    "reviews_below_target": 25,
+    "macro_auto_excluded": 0.4044,
+    "pooled_auto_excluded": 0.5157,
+    "pooled_recall": 0.914
+  },
+  "out_of_fold_dev_reviews": {
+    "macro_recall": 0.9264,
+    "worst_review": {
+      "key": "Monschau_2025",
+      "recall": 0.5686
+    },
+    "reviews_below_target": 3,
+    "macro_auto_excluded": 0.422,
+    "pooled_auto_excluded": 0.5314,
+    "pooled_recall": 0.8934
+  },
+  "in_sample_final_model": {
+    "macro_recall": 0.9579,
+    "worst_review": {
+      "key": "Monschau_2025",
+      "recall": 0.5686
+    },
+    "reviews_below_target": 25,
+    "macro_auto_excluded": 0.4033,
+    "pooled_auto_excluded": 0.5133,
+    "pooled_recall": 0.9385
+  },
+  "sweep_out_of_fold": [
+    {
+      "target_macro_recall": 0.9,
+      "threshold": 0.4227190448803326,
+      "macro_recall": 0.9,
+      "worst_review": {
+        "key": "Monschau_2025",
+        "recall": 0.3529
+      },
+      "reviews_below_target": 42,
+      "macro_auto_excluded": 0.5409,
+      "pooled_auto_excluded": 0.6441,
+      "pooled_recall": 0.8217
+    },
+    {
+      "target_macro_recall": 0.925,
+      "threshold": 0.35211280495597347,
+      "macro_recall": 0.925,
+      "worst_review": {
+        "key": "Monschau_2025",
+        "recall": 0.451
+      },
+      "reviews_below_target": 35,
+      "macro_auto_excluded": 0.4819,
+      "pooled_auto_excluded": 0.5904,
+      "pooled_recall": 0.868
+    },
+    {
+      "target_macro_recall": 0.95,
+      "threshold": 0.2666053547833247,
+      "macro_recall": 0.95,
+      "worst_review": {
+        "key": "Monschau_2025",
+        "recall": 0.5686
+      },
+      "reviews_below_target": 25,
+      "macro_auto_excluded": 0.4044,
+      "pooled_auto_excluded": 0.5157,
+      "pooled_recall": 0.914
+    },
+    {
+      "target_macro_recall": 0.97,
+      "threshold": 0.19097429223897375,
+      "macro_recall": 0.9705,
+      "worst_review": {
+        "key": "Monschau_2025",
+        "recall": 0.7255
+      },
+      "reviews_below_target": 17,
+      "macro_auto_excluded": 0.3206,
+      "pooled_auto_excluded": 0.4348,
+      "pooled_recall": 0.9498
+    },
+    {
+      "target_macro_recall": 0.98,
+      "threshold": 0.15145725534482857,
+      "macro_recall": 0.9803,
+      "worst_review": {
+        "key": "Giesen_2021",
+        "recall": 0.7273
+      },
+      "reviews_below_target": 12,
+      "macro_auto_excluded": 0.2695,
+      "pooled_auto_excluded": 0.3827,
+      "pooled_recall": 0.9658
+    },
+    {
+      "target_macro_recall": 0.99,
+      "threshold": 0.10246197937457441,
+      "macro_recall": 0.9901,
+      "worst_review": {
+        "key": "Monschau_2025",
+        "recall": 0.8235
+      },
+      "reviews_below_target": 5,
+      "macro_auto_excluded": 0.1929,
+      "pooled_auto_excluded": 0.2997,
+      "pooled_recall": 0.9832
+    },
+    {
+      "target_macro_recall": 1.0,
+      "threshold": 0.01691709566721642,
+      "macro_recall": 1.0,
+      "worst_review": {
+        "key": "Adamo_2021",
+        "recall": 1.0
+      },
+      "reviews_below_target": 0,
+      "macro_auto_excluded": 0.0048,
+      "pooled_auto_excluded": 0.0231,
+      "pooled_recall": 1.0
+    }
+  ],
+  "model": {
+    "features": [
+      "pct_bm25",
+      "pct_bge",
+      "pct_medcpt",
+      "pct_hybrid",
+      "pct_rerank",
+      "in_rerank_top",
+      "log_rank_hybrid",
+      "log_pool_size"
+    ],
+    "mean": [
+      0.49999999999999484,
+      0.5000000000000001,
+      0.49999999999999967,
+      0.5000000000000001,
+      0.5000000000000001,
+      0.12844333620201395,
+      6.909375852612499,
+      7.906529622035247
+    ],
+    "scale": [
+      0.28885737040741055,
+      0.28886875377284865,
+      0.2888687537843714,
+      0.28886874526757295,
+      0.2888687530619426,
+      0.33458279332200414,
+      1.4172981464439312,
+      1.016909787007456
+    ],
+    "coef": [
+      0.0860986357547879,
+      0.9942402891197669,
+      0.5082139758461799,
+      -0.5554506967150359,
+      0.6337503400161143,
+      -0.13322362314585187,
+      -0.23061261924346005,
+      -0.3431657290554712
+    ],
+    "intercept": -1.0743020505883085
+  },
+  "ranking_out_of_fold": {
+    "macro_wss@95": 0.5308,
+    "note": "WSS@95 of the stage-A score used as a ranking, for comparison with results/retrieval_train.json (hybrid macro WSS@95)"
+  },
+  "per_review_out_of_fold": {
+    "Adamo_2021": {
+      "n": 1151,
+      "included": 16,
+      "recall": 1.0,
+      "auto_excluded": 0.3736,
+      "confusion": {
+        "tp": 16,
+        "fp": 705,
+        "fn": 0,
+        "tn": 430
+      }
+    },
+    "Ali_2024": {
+      "n": 515,
+      "included": 30,
+      "recall": 1.0,
+      "auto_excluded": 0.2272,
+      "confusion": {
+        "tp": 30,
+        "fp": 368,
+        "fn": 0,
+        "tn": 117
+      }
+    },
+    "Anmarkrud_2021": {
+      "n": 593,
+      "included": 16,
+      "recall": 1.0,
+      "auto_excluded": 0.4148,
+      "confusion": {
+        "tp": 16,
+        "fp": 331,
+        "fn": 0,
+        "tn": 246
+      }
+    },
+    "Aouad_2024": {
+      "n": 714,
+      "included": 30,
+      "recall": 1.0,
+      "auto_excluded": 0.4342,
+      "confusion": {
+        "tp": 30,
+        "fp": 374,
+        "fn": 0,
+        "tn": 310
+      }
+    },
+    "Appenzeller-Herzog_2019": {
+      "n": 582,
+      "included": 8,
+      "recall": 1.0,
+      "auto_excluded": 0.2423,
+      "confusion": {
+        "tp": 8,
+        "fp": 433,
+        "fn": 0,
+        "tn": 141
+      }
+    },
+    "Bakker-Jacobs_2022": {
+      "n": 549,
+      "included": 8,
+      "recall": 1.0,
+      "auto_excluded": 0.4098,
+      "confusion": {
+        "tp": 8,
+        "fp": 316,
+        "fn": 0,
+        "tn": 225
+      }
+    },
+    "Bech_2019": {
+      "n": 556,
+      "included": 15,
+      "recall": 1.0,
+      "auto_excluded": 0.3543,
+      "confusion": {
+        "tp": 15,
+        "fp": 344,
+        "fn": 0,
+        "tn": 197
+      }
+    },
+    "Bindoli_2024a": {
+      "n": 1449,
+      "included": 64,
+      "recall": 1.0,
+      "auto_excluded": 0.4741,
+      "confusion": {
+        "tp": 64,
+        "fp": 698,
+        "fn": 0,
+        "tn": 687
+      }
+    },
+    "Bindoli_2024b": {
+      "n": 341,
+      "included": 7,
+      "recall": 0.5714,
+      "auto_excluded": 0.4135,
+      "confusion": {
+        "tp": 4,
+        "fp": 196,
+        "fn": 3,
+        "tn": 138
+      }
+    },
+    "Bosch_2023": {
+      "n": 2341,
+      "included": 19,
+      "recall": 1.0,
+      "auto_excluded": 0.5126,
+      "confusion": {
+        "tp": 19,
+        "fp": 1122,
+        "fn": 0,
+        "tn": 1200
+      }
+    },
+    "Brons_2024": {
+      "n": 172,
+      "included": 25,
+      "recall": 0.84,
+      "auto_excluded": 0.3198,
+      "confusion": {
+        "tp": 21,
+        "fp": 96,
+        "fn": 4,
+        "tn": 51
+      }
+    },
+    "Brouwer_2019": {
+      "n": 11440,
+      "included": 14,
+      "recall": 1.0,
+      "auto_excluded": 0.6004,
+      "confusion": {
+        "tp": 14,
+        "fp": 4557,
+        "fn": 0,
+        "tn": 6869
+      }
+    },
+    "Burska_2023": {
+      "n": 3247,
+      "included": 158,
+      "recall": 0.9937,
+      "auto_excluded": 0.5584,
+      "confusion": {
+        "tp": 157,
+        "fp": 1277,
+        "fn": 1,
+        "tn": 1812
+      }
+    },
+    "Butink_2023": {
+      "n": 3090,
+      "included": 30,
+      "recall": 1.0,
+      "auto_excluded": 0.5133,
+      "confusion": {
+        "tp": 30,
+        "fp": 1474,
+        "fn": 0,
+        "tn": 1586
+      }
+    },
+    "Cinquin_2018": {
+      "n": 290,
+      "included": 9,
+      "recall": 1.0,
+      "auto_excluded": 0.1345,
+      "confusion": {
+        "tp": 9,
+        "fp": 242,
+        "fn": 0,
+        "tn": 39
+      }
+    },
+    "Clarinval_2021": {
+      "n": 446,
+      "included": 19,
+      "recall": 1.0,
+      "auto_excluded": 0.3543,
+      "confusion": {
+        "tp": 19,
+        "fp": 269,
+        "fn": 0,
+        "tn": 158
+      }
+    },
+    "Clark_2021": {
+      "n": 199,
+      "included": 3,
+      "recall": 1.0,
+      "auto_excluded": 0.3266,
+      "confusion": {
+        "tp": 3,
+        "fp": 131,
+        "fn": 0,
+        "tn": 65
+      }
+    },
+    "Cozim-Melges_2024": {
+      "n": 630,
+      "included": 95,
+      "recall": 0.7053,
+      "auto_excluded": 0.4365,
+      "confusion": {
+        "tp": 67,
+        "fp": 288,
+        "fn": 28,
+        "tn": 247
+      }
+    },
+    "de_Matteis_2024a": {
+      "n": 140,
+      "included": 3,
+      "recall": 1.0,
+      "auto_excluded": 0.3071,
+      "confusion": {
+        "tp": 3,
+        "fp": 94,
+        "fn": 0,
+        "tn": 43
+      }
+    },
+    "de_Matteis_2024b": {
+      "n": 553,
+      "included": 24,
+      "recall": 1.0,
+      "auto_excluded": 0.387,
+      "confusion": {
+        "tp": 24,
+        "fp": 315,
+        "fn": 0,
+        "tn": 214
+      }
+    },
+    "Deckers_2022": {
+      "n": 106,
+      "included": 3,
+      "recall": 1.0,
+      "auto_excluded": 0.3113,
+      "confusion": {
+        "tp": 3,
+        "fp": 70,
+        "fn": 0,
+        "tn": 33
+      }
+    },
+    "Dolinska_2022": {
+      "n": 3231,
+      "included": 15,
+      "recall": 1.0,
+      "auto_excluded": 0.5398,
+      "confusion": {
+        "tp": 15,
+        "fp": 1472,
+        "fn": 0,
+        "tn": 1744
+      }
+    },
+    "Dornauer_2023": {
+      "n": 259,
+      "included": 5,
+      "recall": 1.0,
+      "auto_excluded": 0.1081,
+      "confusion": {
+        "tp": 5,
+        "fp": 226,
+        "fn": 0,
+        "tn": 28
+      }
+    },
+    "Endedijk_2021": {
+      "n": 1092,
+      "included": 89,
+      "recall": 0.7865,
+      "auto_excluded": 0.4332,
+      "confusion": {
+        "tp": 70,
+        "fp": 549,
+        "fn": 19,
+        "tn": 454
+      }
+    },
+    "Farisogullari_2023": {
+      "n": 1439,
+      "included": 59,
+      "recall": 0.9661,
+      "auto_excluded": 0.4475,
+      "confusion": {
+        "tp": 57,
+        "fp": 738,
+        "fn": 2,
+        "tn": 642
+      }
+    },
+    "Fejza_2023": {
+      "n": 1499,
+      "included": 45,
+      "recall": 1.0,
+      "auto_excluded": 0.4423,
+      "confusion": {
+        "tp": 45,
+        "fp": 791,
+        "fn": 0,
+        "tn": 663
+      }
+    },
+    "Ferreira_2022": {
+      "n": 223,
+      "included": 3,
+      "recall": 1.0,
+      "auto_excluded": 0.3363,
+      "confusion": {
+        "tp": 3,
+        "fp": 145,
+        "fn": 0,
+        "tn": 75
+      }
+    },
+    "Filges_2018": {
+      "n": 925,
+      "included": 20,
+      "recall": 0.95,
+      "auto_excluded": 0.413,
+      "confusion": {
+        "tp": 19,
+        "fp": 524,
+        "fn": 1,
+        "tn": 381
+      }
+    },
+    "Filges_2022": {
+      "n": 781,
+      "included": 6,
+      "recall": 0.8333,
+      "auto_excluded": 0.379,
+      "confusion": {
+        "tp": 5,
+        "fp": 480,
+        "fn": 1,
+        "tn": 295
+      }
+    },
+    "Fong_2021": {
+      "n": 489,
+      "included": 44,
+      "recall": 1.0,
+      "auto_excluded": 0.4335,
+      "confusion": {
+        "tp": 44,
+        "fp": 233,
+        "fn": 0,
+        "tn": 212
+      }
+    },
+    "Giesen_2021": {
+      "n": 1293,
+      "included": 11,
+      "recall": 0.7273,
+      "auto_excluded": 0.447,
+      "confusion": {
+        "tp": 8,
+        "fp": 707,
+        "fn": 3,
+        "tn": 575
+      }
+    },
+    "Greca_2023": {
+      "n": 328,
+      "included": 24,
+      "recall": 0.875,
+      "auto_excluded": 0.3171,
+      "confusion": {
+        "tp": 21,
+        "fp": 203,
+        "fn": 3,
+        "tn": 101
+      }
+    },
+    "Hamaker_2022": {
+      "n": 1313,
+      "included": 13,
+      "recall": 1.0,
+      "auto_excluded": 0.3991,
+      "confusion": {
+        "tp": 13,
+        "fp": 776,
+        "fn": 0,
+        "tn": 524
+      }
+    },
+    "Hanlon_2022": {
+      "n": 77,
+      "included": 6,
+      "recall": 1.0,
+      "auto_excluded": 0.2727,
+      "confusion": {
+        "tp": 6,
+        "fp": 50,
+        "fn": 0,
+        "tn": 21
+      }
+    },
+    "Hilfiker_2017": {
+      "n": 7573,
+      "included": 749,
+      "recall": 0.8585,
+      "auto_excluded": 0.7096,
+      "confusion": {
+        "tp": 643,
+        "fp": 1556,
+        "fn": 106,
+        "tn": 5268
+      }
+    },
+    "Kapuka_2021": {
+      "n": 151,
+      "included": 8,
+      "recall": 0.875,
+      "auto_excluded": 0.3841,
+      "confusion": {
+        "tp": 7,
+        "fp": 86,
+        "fn": 1,
+        "tn": 57
+      }
+    },
+    "Kerschbaumer_2022": {
+      "n": 2605,
+      "included": 29,
+      "recall": 1.0,
+      "auto_excluded": 0.5209,
+      "confusion": {
+        "tp": 29,
+        "fp": 1219,
+        "fn": 0,
+        "tn": 1357
+      }
+    },
+    "Kerschbaumer_2024a": {
+      "n": 1947,
+      "included": 29,
+      "recall": 1.0,
+      "auto_excluded": 0.4612,
+      "confusion": {
+        "tp": 29,
+        "fp": 1020,
+        "fn": 0,
+        "tn": 898
+      }
+    },
+    "Lauper_2021": {
+      "n": 5691,
+      "included": 137,
+      "recall": 0.8832,
+      "auto_excluded": 0.579,
+      "confusion": {
+        "tp": 121,
+        "fp": 2275,
+        "fn": 16,
+        "tn": 3279
+      }
+    },
+    "Leenaars_2019": {
+      "n": 1395,
+      "included": 7,
+      "recall": 1.0,
+      "auto_excluded": 0.4846,
+      "confusion": {
+        "tp": 7,
+        "fp": 712,
+        "fn": 0,
+        "tn": 676
+      }
+    },
+    "Leenaars_2020": {
+      "n": 1956,
+      "included": 199,
+      "recall": 0.8342,
+      "auto_excluded": 0.4765,
+      "confusion": {
+        "tp": 166,
+        "fp": 858,
+        "fn": 33,
+        "tn": 899
+      }
+    },
+    "Low_2023": {
+      "n": 556,
+      "included": 36,
+      "recall": 0.8889,
+      "auto_excluded": 0.4047,
+      "confusion": {
+        "tp": 32,
+        "fp": 299,
+        "fn": 4,
+        "tn": 221
+      }
+    },
+    "Maciel_2024": {
+      "n": 274,
+      "included": 31,
+      "recall": 0.9032,
+      "auto_excluded": 0.4051,
+      "confusion": {
+        "tp": 28,
+        "fp": 135,
+        "fn": 3,
+        "tn": 108
+      }
+    },
+    "Marques_2021": {
+      "n": 713,
+      "included": 16,
+      "recall": 1.0,
+      "auto_excluded": 0.3941,
+      "confusion": {
+        "tp": 16,
+        "fp": 416,
+        "fn": 0,
+        "tn": 281
+      }
+    },
+    "Meijboom_2021": {
+      "n": 464,
+      "included": 21,
+      "recall": 1.0,
+      "auto_excluded": 0.3901,
+      "confusion": {
+        "tp": 21,
+        "fp": 262,
+        "fn": 0,
+        "tn": 181
+      }
+    },
+    "Mejean_2024": {
+      "n": 486,
+      "included": 66,
+      "recall": 0.9697,
+      "auto_excluded": 0.3683,
+      "confusion": {
+        "tp": 64,
+        "fp": 243,
+        "fn": 2,
+        "tn": 177
+      }
+    },
+    "Mohamed_2023": {
+      "n": 2699,
+      "included": 80,
+      "recall": 0.9875,
+      "auto_excluded": 0.5339,
+      "confusion": {
+        "tp": 79,
+        "fp": 1179,
+        "fn": 1,
+        "tn": 1440
+      }
+    },
+    "Monschau_2025": {
+      "n": 7381,
+      "included": 51,
+      "recall": 0.5686,
+      "auto_excluded": 0.603,
+      "confusion": {
+        "tp": 29,
+        "fp": 2901,
+        "fn": 22,
+        "tn": 4429
+      }
+    },
+    "Moseng_2024": {
+      "n": 3554,
+      "included": 38,
+      "recall": 0.8684,
+      "auto_excluded": 0.5763,
+      "confusion": {
+        "tp": 33,
+        "fp": 1473,
+        "fn": 5,
+        "tn": 2043
+      }
+    },
+    "Muthu_2020": {
+      "n": 923,
+      "included": 20,
+      "recall": 0.9,
+      "auto_excluded": 0.3283,
+      "confusion": {
+        "tp": 18,
+        "fp": 602,
+        "fn": 2,
+        "tn": 301
+      }
+    },
+    "Nobrega-Dos_Santos_2023": {
+      "n": 277,
+      "included": 8,
+      "recall": 1.0,
+      "auto_excluded": 0.4152,
+      "confusion": {
+        "tp": 8,
+        "fp": 154,
+        "fn": 0,
+        "tn": 115
+      }
+    },
+    "Noetel_2021": {
+      "n": 444,
+      "included": 6,
+      "recall": 1.0,
+      "auto_excluded": 0.2117,
+      "confusion": {
+        "tp": 6,
+        "fp": 344,
+        "fn": 0,
+        "tn": 94
+      }
+    },
+    "Oliveira_2021": {
+      "n": 184,
+      "included": 17,
+      "recall": 1.0,
+      "auto_excluded": 0.087,
+      "confusion": {
+        "tp": 17,
+        "fp": 151,
+        "fn": 0,
+        "tn": 16
+      }
+    },
+    "Oud_2018": {
+      "n": 243,
+      "included": 5,
+      "recall": 1.0,
+      "auto_excluded": 0.358,
+      "confusion": {
+        "tp": 5,
+        "fp": 151,
+        "fn": 0,
+        "tn": 87
+      }
+    },
+    "Parodis_2023a": {
+      "n": 4125,
+      "included": 52,
+      "recall": 0.9808,
+      "auto_excluded": 0.5605,
+      "confusion": {
+        "tp": 51,
+        "fp": 1762,
+        "fn": 1,
+        "tn": 2311
+      }
+    },
+    "Pijls_2017": {
+      "n": 54,
+      "included": 3,
+      "recall": 1.0,
+      "auto_excluded": 0.1852,
+      "confusion": {
+        "tp": 3,
+        "fp": 41,
+        "fn": 0,
+        "tn": 10
+      }
+    },
+    "Pijls_2018": {
+      "n": 301,
+      "included": 16,
+      "recall": 1.0,
+      "auto_excluded": 0.3887,
+      "confusion": {
+        "tp": 16,
+        "fp": 168,
+        "fn": 0,
+        "tn": 117
+      }
+    },
+    "Pinos-Cisneros_2023": {
+      "n": 108,
+      "included": 21,
+      "recall": 0.9048,
+      "auto_excluded": 0.2685,
+      "confusion": {
+        "tp": 19,
+        "fp": 60,
+        "fn": 2,
+        "tn": 27
+      }
+    },
+    "Quevedo_2023": {
+      "n": 199,
+      "included": 18,
+      "recall": 1.0,
+      "auto_excluded": 0.3266,
+      "confusion": {
+        "tp": 18,
+        "fp": 116,
+        "fn": 0,
+        "tn": 65
+      }
+    },
+    "Ramiro_2015": {
+      "n": 338,
+      "included": 18,
+      "recall": 1.0,
+      "auto_excluded": 0.1627,
+      "confusion": {
+        "tp": 18,
+        "fp": 265,
+        "fn": 0,
+        "tn": 55
+      }
+    },
+    "Rinne_2021": {
+      "n": 815,
+      "included": 194,
+      "recall": 0.8763,
+      "auto_excluded": 0.4282,
+      "confusion": {
+        "tp": 170,
+        "fp": 296,
+        "fn": 24,
+        "tn": 325
+      }
+    },
+    "Ruggeri_2019": {
+      "n": 2265,
+      "included": 11,
+      "recall": 1.0,
+      "auto_excluded": 0.521,
+      "confusion": {
+        "tp": 11,
+        "fp": 1074,
+        "fn": 0,
+        "tn": 1180
+      }
+    },
+    "Sanchez-Acedo_2023": {
+      "n": 345,
+      "included": 20,
+      "recall": 0.9,
+      "auto_excluded": 0.2725,
+      "confusion": {
+        "tp": 18,
+        "fp": 233,
+        "fn": 2,
+        "tn": 92
+      }
+    },
+    "Sanchez-Alvarez_2023": {
+      "n": 2289,
+      "included": 80,
+      "recall": 1.0,
+      "auto_excluded": 0.5007,
+      "confusion": {
+        "tp": 80,
+        "fp": 1063,
+        "fn": 0,
+        "tn": 1146
+      }
+    },
+    "Sanchez-Gomez_2024": {
+      "n": 384,
+      "included": 7,
+      "recall": 1.0,
+      "auto_excluded": 0.3646,
+      "confusion": {
+        "tp": 7,
+        "fp": 237,
+        "fn": 0,
+        "tn": 140
+      }
+    },
+    "Santos_2018": {
+      "n": 488,
+      "included": 7,
+      "recall": 1.0,
+      "auto_excluded": 0.373,
+      "confusion": {
+        "tp": 7,
+        "fp": 299,
+        "fn": 0,
+        "tn": 182
+      }
+    },
+    "Sep_2021": {
+      "n": 147,
+      "included": 28,
+      "recall": 0.7857,
+      "auto_excluded": 0.381,
+      "confusion": {
+        "tp": 22,
+        "fp": 69,
+        "fn": 6,
+        "tn": 50
+      }
+    },
+    "Sepriano_2020": {
+      "n": 1905,
+      "included": 29,
+      "recall": 1.0,
+      "auto_excluded": 0.5034,
+      "confusion": {
+        "tp": 29,
+        "fp": 917,
+        "fn": 0,
+        "tn": 959
+      }
+    },
+    "Sepriano_2022": {
+      "n": 1759,
+      "included": 57,
+      "recall": 1.0,
+      "auto_excluded": 0.4525,
+      "confusion": {
+        "tp": 57,
+        "fp": 906,
+        "fn": 0,
+        "tn": 796
+      }
+    },
+    "Smid_2019": {
+      "n": 770,
+      "included": 11,
+      "recall": 1.0,
+      "auto_excluded": 0.3883,
+      "confusion": {
+        "tp": 11,
+        "fp": 460,
+        "fn": 0,
+        "tn": 299
+      }
+    },
+    "Taschner_2024": {
+      "n": 1323,
+      "included": 34,
+      "recall": 0.8235,
+      "auto_excluded": 0.4754,
+      "confusion": {
+        "tp": 28,
+        "fp": 666,
+        "fn": 6,
+        "tn": 623
+      }
+    },
+    "Tektonidou_2019": {
+      "n": 1251,
+      "included": 58,
+      "recall": 0.9828,
+      "auto_excluded": 0.4333,
+      "confusion": {
+        "tp": 57,
+        "fp": 652,
+        "fn": 1,
+        "tn": 541
+      }
+    },
+    "van_Ballegooijen_2024": {
+      "n": 3295,
+      "included": 87,
+      "recall": 0.9425,
+      "auto_excluded": 0.5229,
+      "confusion": {
+        "tp": 82,
+        "fp": 1490,
+        "fn": 5,
+        "tn": 1718
+      }
+    },
+    "van_de_Schoot_2025": {
+      "n": 6947,
+      "included": 100,
+      "recall": 0.91,
+      "auto_excluded": 0.5925,
+      "confusion": {
+        "tp": 91,
+        "fp": 2740,
+        "fn": 9,
+        "tn": 4107
+      }
+    },
+    "van_der_Valk_2021": {
+      "n": 362,
+      "included": 46,
+      "recall": 0.9565,
+      "auto_excluded": 0.3591,
+      "confusion": {
+        "tp": 44,
+        "fp": 188,
+        "fn": 2,
+        "tn": 128
+      }
+    },
+    "van_Dis_2019": {
+      "n": 3154,
+      "included": 20,
+      "recall": 0.95,
+      "auto_excluded": 0.5159,
+      "confusion": {
+        "tp": 19,
+        "fp": 1508,
+        "fn": 1,
+        "tn": 1626
+      }
+    },
+    "van_Heugten_Breurkes_2022": {
+      "n": 303,
+      "included": 13,
+      "recall": 1.0,
+      "auto_excluded": 0.33,
+      "confusion": {
+        "tp": 13,
+        "fp": 190,
+        "fn": 0,
+        "tn": 100
+      }
+    },
+    "van_Hoorn_2020": {
+      "n": 1154,
+      "included": 15,
+      "recall": 1.0,
+      "auto_excluded": 0.4671,
+      "confusion": {
+        "tp": 15,
+        "fp": 600,
+        "fn": 0,
+        "tn": 539
+      }
+    },
+    "Verdugo-Castro_2022": {
+      "n": 1243,
+      "included": 10,
+      "recall": 1.0,
+      "auto_excluded": 0.469,
+      "confusion": {
+        "tp": 10,
+        "fp": 650,
+        "fn": 0,
+        "tn": 583
+      }
+    },
+    "Viguie_2020": {
+      "n": 1978,
+      "included": 104,
+      "recall": 0.9519,
+      "auto_excluded": 0.4833,
+      "confusion": {
+        "tp": 99,
+        "fp": 923,
+        "fn": 5,
+        "tn": 951
+      }
+    },
+    "Ward_2020": {
+      "n": 374,
+      "included": 8,
+      "recall": 1.0,
+      "auto_excluded": 0.3797,
+      "confusion": {
+        "tp": 8,
+        "fp": 224,
+        "fn": 0,
+        "tn": 142
+      }
+    },
+    "Wassenaar_2017": {
+      "n": 1523,
+      "included": 23,
+      "recall": 1.0,
+      "auto_excluded": 0.4957,
+      "confusion": {
+        "tp": 23,
+        "fp": 745,
+        "fn": 0,
+        "tn": 755
+      }
+    },
+    "Webers_2022": {
+      "n": 8078,
+      "included": 84,
+      "recall": 1.0,
+      "auto_excluded": 0.5947,
+      "confusion": {
+        "tp": 84,
+        "fp": 3190,
+        "fn": 0,
+        "tn": 4804
+      }
+    },
+    "Wijnen_2024": {
+      "n": 399,
+      "included": 6,
+      "recall": 0.8333,
+      "auto_excluded": 0.3584,
+      "confusion": {
+        "tp": 5,
+        "fp": 251,
+        "fn": 1,
+        "tn": 142
+      }
+    },
+    "Williamson_2023": {
+      "n": 258,
+      "included": 5,
+      "recall": 1.0,
+      "auto_excluded": 0.3488,
+      "confusion": {
+        "tp": 5,
+        "fp": 163,
+        "fn": 0,
+        "tn": 90
+      }
+    },
+    "Wolters_2018": {
+      "n": 1682,
+      "included": 9,
+      "recall": 0.8889,
+      "auto_excluded": 0.4316,
+      "confusion": {
+        "tp": 8,
+        "fp": 948,
+        "fn": 1,
+        "tn": 725
+      }
+    },
+    "Xu_2022": {
+      "n": 960,
+      "included": 21,
+      "recall": 1.0,
+      "auto_excluded": 0.4437,
+      "confusion": {
+        "tp": 21,
+        "fp": 513,
+        "fn": 0,
+        "tn": 426
+      }
+    },
+    "Zakeri-Nasrabadi_2023a": {
+      "n": 627,
+      "included": 9,
+      "recall": 1.0,
+      "auto_excluded": 0.2839,
+      "confusion": {
+        "tp": 9,
+        "fp": 440,
+        "fn": 0,
+        "tn": 178
+      }
+    },
+    "Zakeri-Nasrabadi_2023b": {
+      "n": 1720,
+      "included": 46,
+      "recall": 0.9783,
+      "auto_excluded": 0.4744,
+      "confusion": {
+        "tp": 45,
+        "fp": 859,
+        "fn": 1,
+        "tn": 815
+      }
+    },
+    "Zanframundo_2022": {
+      "n": 1334,
+      "included": 40,
+      "recall": 1.0,
+      "auto_excluded": 0.4355,
+      "confusion": {
+        "tp": 40,
+        "fp": 713,
+        "fn": 0,
+        "tn": 581
+      }
+    },
+    "Zinsser_2022": {
+      "n": 125,
+      "included": 3,
+      "recall": 1.0,
+      "auto_excluded": 0.064,
+      "confusion": {
+        "tp": 3,
+        "fp": 114,
+        "fn": 0,
+        "tn": 8
+      }
+    }
+  },
+  "wall_seconds": 58.1
+}

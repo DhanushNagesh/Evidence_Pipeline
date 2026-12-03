@@ -483,3 +483,23 @@ cost more per call than gpt-6-luna on the criteria-parsing run, the choice is re
 screening run. Cost: gpt-5-nano accepts no temperature, so replies are not deterministic and only the cache
 makes reruns stable. The comparison model for the test run (D8 named gemini-3.5-flash-lite) is chosen in
 the final step, after a priced estimate. Proposed by Claude from the smoke results; I asked for OpenAI.
+
+### D45 — Stage A: rank-percentile features, out-of-fold threshold at macro recall 0.95
+2026-12-02 · proposed · defensible
+Features per (review, record) pair, from `score_pool` under the frozen retrieval config: the within-review
+rank percentile of BM25, bge-small, MedCPT, the hybrid RRF score, and the reranked order (`hybrid+rerank`,
+D27), plus an in-reranker-top-200 indicator, log of the hybrid rank, and log of the pool size. The model
+uses only these; raw scores are not inputs, because their scales differ by review (BM25 grows with query
+length, MedCPT dot products are unnormalized, D26) and a coefficient on them would not transfer to a new
+review. The log rank and log pool size let the model tell "top 5% of 100 records" from "top 5% of 8,000".
+Logistic regression, `class_weight="balanced"`, C = 1, standardized inputs, fit on all train reviews and
+stored as plain coefficients in `configs/frozen/cascade.yaml`. Threshold: out-of-fold scores from 5 folds
+grouped by review (seeded shuffle of review keys, seed 20261202); the highest threshold whose macro recall
+over the 91 train reviews is at least 0.95. Records below it are auto-excluded. The threshold comes from
+out-of-fold models but is applied to the model refit on all train; `results/stage_a_train.json` reports
+both (out-of-fold and in-sample at the same threshold) so the gap is visible. Dev reviews are part of
+train, so stage A's dev numbers are reported from out-of-fold scores only. Simpler alternative: threshold
+the hybrid rank percentile alone; the stage-A score's macro WSS@95 as a ranking is close to the hybrid's
+(both in the results), so the model mainly buys a threshold that transfers across pool sizes.
+Macro recall 0.95 still leaves individual reviews well below it (worst review and the count below target
+are in the results); the target is a macro average by design (the brief's rule), not a per-review floor.
