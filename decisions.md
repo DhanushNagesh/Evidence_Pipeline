@@ -251,7 +251,7 @@ are shifted above every hybrid score, an order-preserving shift. Records below 2
 recall@500 and WSS@95 change only through the top 200.
 
 ### D28 — Frozen retrieval: RRF of bge-small and MedCPT, no reranker, no BM25
-2026-12-02 · proposed · defensible
+2026-12-02 · accepted (2026-12-02) · defensible
 Applying D24 mechanically to `results/retrieval_train.json` gave `configs/frozen/retrieval.yaml`: bge-small with
 research_question+criteria, MedCPT with title+criteria at query length 512, fused by RRF (k = 60); `final: hybrid`.
 Two outcomes went against the plan's assumptions, and both are kept rather than overridden. First, reranking the
@@ -261,6 +261,11 @@ decision turns on study design and population, which an abstract-relevance score
 the fusion lowered WSS@95 against the two dense models alone. The test run still reports all five methods with
 their train-chosen settings, so both observations can be checked on test without having chosen anything there.
 Changing `final` after seeing test numbers would need a new entry here and is not planned.
+Amendment 2026-12-02: on the one sealed test run (`results/retrieval_test.json` → `methods.*.macro`, 23
+reviews), bge-small alone beat the hybrid on WSS@95 (0.4863 vs 0.4644) and nDCG@100 (0.3992 vs 0.3718); the
+hybrid was higher on recall@100 (0.6051 vs 0.5790). I kept `final: hybrid`. Switching to bge-small now would
+be choosing on test, and the gap is small across 23 reviews, with no interval computed. The screening cascade
+uses the frozen config as it stands; the test retrieval numbers stay as reported, not re-run.
 
 <!-- WP3 decisions are numbered from D30 so they cannot collide with WP1's, written in parallel. -->
 
