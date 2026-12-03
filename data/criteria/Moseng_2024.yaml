@@ -1,46 +1,38 @@
 review_key: Moseng_2024
 review_doi: 10.1136/ard-2023-225041
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: studies were SRs, including a meta-analysis of two or more RCTs on people diagnosed with hip or
-    knee OA or with persisting knee pain in people 45 years or older and investigating non-pharmacological
-    core management strategies
-  abstract_decidable: true
-- id: I2
-  kind: inclusion
-  text: investigating non-pharmacological core management strategies
-  abstract_decidable: true
-- id: I3
-  kind: inclusion
-  text: people diagnosed with hip or knee OA or with persisting knee pain in people 45 years or older
-  abstract_decidable: true
-- id: I4
-  kind: inclusion
   text: SRs, including a meta-analysis of two or more RCTs
   abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: People diagnosed with hip or knee OA
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: People with persisting knee pain in people 45 years or older
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: Investigating non-pharmacological core management strategies
+  abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
-  text: a meta-analysis of two or more RCTs
+  text: Comparisons of no intervention, usual care or any other intervention
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
-  text: relevant outcomes were pain, physical function, quality of life (QoL), patient global assessment
+  text: Reported outcomes of pain, physical function, quality of life (QoL), patient global assessment
     of target joint, adverse effects or cost-effectiveness
   abstract_decidable: true
-- id: E1
-  kind: exclusion
-  text: no intervention
-  abstract_decidable: true
-- id: E2
-  kind: exclusion
-  text: usual care
-  abstract_decidable: true
-- id: E3
-  kind: exclusion
-  text: any other intervention
-  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
@@ -48,10 +40,7 @@ source_overlap:
   I3: 1.0
   I4: 1.0
   I5: 1.0
-  I6: 1.0
-  E1: 1.0
-  E2: 1.0
-  E3: 1.0
+  I6: 0.952
 source_text: Studies were included if they were SRs, including a meta-analysis of two or more RCTs on
   people diagnosed with hip or knee OA or with persisting knee pain in people 45 years or older and investigating
   non-pharmacological core management strategies. Relevant comparisons were no intervention, usual care

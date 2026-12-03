@@ -1,6 +1,6 @@
 review_key: Brouwer_2019
 review_doi: 10.1016/j.cpr.2019.101773
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
@@ -8,66 +8,89 @@ criteria:
     determined through a clinical interview (e.g., SCID, KSADS from DSM, CIDI from ICD) or by a clinician
     at the start of the study
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: At some point during the study, participants needed to be in (partial) remission or recovery as
-    determined by a clinical interview or clinician assessment
+  text: At some point during the study, participants were in (partial) remission or recovery as determined
+    by a clinical interview or clinician assessment
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
-  text: relapse or recurrence was diagnosed through a clinical interview or by a clinician
+  text: Relapse or recurrence was diagnosed through a clinical interview or by a clinician
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
   text: The study design was longitudinal and prospective
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
   text: The theory-derived predictor (i.e., the proposed factors) was assessed before the relapse or recurrence
     of MDD
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
   text: The predictor was derived from one of the leading psychological theories
   abstract_decidable: true
+  role: required
 - id: I7
   kind: inclusion
   text: Sufficient information was reported to calculate effect sizes (or was made available upon request)
   abstract_decidable: true
+  role: required
 - id: I8
   kind: inclusion
-  text: Language was restricted to English
+  text: Language restricted to English
   abstract_decidable: false
+  role: required
 - id: E1
   kind: exclusion
-  text: presence of bipolar disorder
+  text: Presence of bipolar disorder
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: dysthymia
+  text: Presence of dysthymia
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: seasonal affective disorder
+  text: Presence of seasonal affective disorder
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
-  text: postpartum depression
+  text: Presence of postpartum depression
   abstract_decidable: true
+  role: required
 - id: E5
   kind: exclusion
-  text: late-life MDD
+  text: Presence of late-life MDD
   abstract_decidable: true
+  role: required
 - id: E6
   kind: exclusion
-  text: MDD due to medical disorders
+  text: Presence of MDD due to medical disorders
   abstract_decidable: true
+  role: required
 - id: E7
   kind: exclusion
   text: Studies that solely included people with a first onset MDD when they were older than 65 years
   abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: When multiple publications from the same study cohort were available with exactly the same factors,
+    exclude the duplicates in favour of the publication with the longest follow-up time or the largest
+    number of participants in case of equal follow-up time
+  abstract_decidable: false
+  role: note
 not_decidable_because:
   I8: language
+  E8: duplicate
 source_overlap:
   I1: 1.0
   I2: 1.0
@@ -84,6 +107,7 @@ source_overlap:
   E5: 1.0
   E6: 1.0
   E7: 1.0
+  E8: 0.929
 source_text: 'Criteria for studies to be included in the review were: (1) Presence of a diagnostic status
   of MDD (MDD absence and/or presence) for all participants, as determined through a clinical interview
   (e.g., SCID, KSADS from DSM, CIDI from ICD) or by a clinician at the start of the study; (2) At some

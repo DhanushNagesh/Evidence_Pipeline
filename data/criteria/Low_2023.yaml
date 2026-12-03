@@ -1,21 +1,24 @@
 review_key: Low_2023
 review_doi: 10.1016/j.agsy.2023.103606
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: the paper is set in the developed economies of Europe (EU28), Northern America, Australasia, and
     Eastern Asia (excluding China)
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: the paper has a focus on agricultural and/or food production, or on agricultural supply and/or
     value chains
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
   text: the paper can specify a mixed farming or agroforestry system
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0

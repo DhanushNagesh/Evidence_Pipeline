@@ -32,6 +32,7 @@ def make_provider(
     reasoning_effort: str | None = None,
     thinking_level: str | None = None,
     tier: Tier = "standard",
+    max_output_tokens: int = 2048,
     remaining: float,
 ) -> LLMProvider:
     prices = load_prices()
@@ -48,7 +49,9 @@ def make_provider(
     if provider == "openai":
         from evidence.llm.openai_provider import OpenAIProvider
 
-        return OpenAIProvider(model, reasoning_effort=reasoning_effort, **common)
+        return OpenAIProvider(
+            model, reasoning_effort=reasoning_effort, max_output_tokens=max_output_tokens, **common
+        )
     if provider == "gemini":
         from evidence.llm.gemini import GeminiProvider
 

@@ -1,39 +1,53 @@
 review_key: Butink_2023
 review_doi: 10.1136/rmdopen-2022-002903
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Population, Intervention, Comparator and Outcome were specified to identify eligible randomised
-    controlled trials (RCTs) and longitudinal observational studies (LOS) with any follow-up duration
-    evaluating non-pharmacological interventions in people with any RMD
+  text: randomised controlled trials (RCTs) and longitudinal observational studies (LOS)
   abstract_decidable: true
+  role: required
 - id: I2
+  kind: inclusion
+  text: any follow-up duration
+  abstract_decidable: true
+  role: note
+- id: I3
+  kind: inclusion
+  text: evaluating non-pharmacological interventions (ie, non-drug, non-surgical)
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: people with any rheumatic and musculoskeletal disease (RMD)
+  abstract_decidable: true
+  role: required
+- id: I5
   kind: inclusion
   text: Active treatment, usual care, waiting list and no intervention were eligible comparators
   abstract_decidable: true
-- id: I3
+  role: required
+- id: I6
   kind: inclusion
-  text: Work outcome domains included sick leave, work status (eg, being unemployed/work disabled/retired
+  text: Work outcome domains included sick leave, work status (eg, being (un)employed/work disabled/retired
     for any reason) and presenteeism (eg, loss of work ability/productivity while at work due to ill health)
   abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: except studies that considered only or a majority (≥50%) of people with low back pain or work-related
+  text: studies that considered only or a majority (≥50%) of people with low back pain or work-related
     musculoskeletal injuries
   abstract_decidable: true
-- id: E2
-  kind: exclusion
-  text: There were no restrictions in language, publication year or country
-  abstract_decidable: false
-not_decidable_because:
-  E2: language
+  role: required
+not_decidable_because: {}
 source_overlap:
   I1: 1.0
   I2: 1.0
-  I3: 0.969
+  I3: 1.0
+  I4: 0.75
+  I5: 1.0
+  I6: 1.0
   E1: 1.0
-  E2: 1.0
 source_text: Population, Intervention, Comparator and Outcome were specified to identify eligible randomised
   controlled trials (RCTs) and longitudinal observational studies (LOS) with any follow-up duration evaluating
   non-pharmacological interventions (ie, non-drug, non-surgical) in people with any RMD (except studies

@@ -1,74 +1,97 @@
 review_key: Greca_2023
 review_doi: 10.1145/3579851
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
+  kind: inclusion
+  text: 'to be included in the review, a paper must satisfy at least one of these inclusion criteria:'
+  abstract_decidable: true
+  role: note
+- id: I2
   kind: inclusion
   text: It introduces a new regression testing technique and provides evidence that it addresses a real-world
     concern or provides substantial benefits in experiments performed with real software
   abstract_decidable: true
-- id: I2
+  role: any_of_1
+- id: I3
   kind: inclusion
   text: It introduces and/or discusses a metric for evaluating regression testing techniques with evidence
     that it might be valuable in practice
   abstract_decidable: true
-- id: I3
+  role: any_of_1
+- id: I4
   kind: inclusion
   text: It provides a case study of how regression testing is done in a certain team or company and provides
     some insight into the actual needs of practitioners
   abstract_decidable: true
-- id: I4
+  role: any_of_1
+- id: I5
+  kind: inclusion
+  text: We also want to avoid certain topics that are related to regression testing but would increase
+    the scope of the review beyond necessary.
+  abstract_decidable: true
+  role: note
+- id: I6
   kind: inclusion
   text: The writing and presentation quality should not hinder comprehension
   abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: A paper should provide evidence that they address a problem found in real-world software development
+    and/or that the technique was evaluated on real-world software
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: The metrics used for evaluation should be clear and the authors should provide some reasoning
+    as to why they are relevant
+  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
   text: It is regarding software testing education, as this is a completely different challenge
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
   text: It proposes a technique for test suite generation, which is a related albeit distinct problem
     from TSA 4
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: It is concerning security testing, because it typically requires specific types of techniques
-    [35]
+  text: It is concerning security testing
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
-  text: It is concerning software product lines or highly configurable software, as these also present
-    quite different challenges from typical regression testing [29]
+  text: It is concerning software product lines or highly configurable software
   abstract_decidable: true
+  role: required
 - id: E5
   kind: exclusion
-  text: A paper should provide evidence that they address a problem found in real-world software development
-    and/or that the technique was evaluated on real-world software
-  abstract_decidable: true
-- id: E6
-  kind: exclusion
-  text: The metrics used for evaluation should be clear and the authors should provide some reasoning
-    as to why they are relevant; and
-  abstract_decidable: true
-- id: E7
-  kind: exclusion
-  text: In case there are multiple papers by the same group of authors that reference versions of the
-    same work, we keep the most extensive one, avoiding, for instance, a conference paper and a journal
-    paper that address the same research (if they are equivalent, we keep the most recent one)
-  abstract_decidable: true
-not_decidable_because: {}
+  text: When multiple papers by the same group of authors reference versions of the same work, keep the
+    most extensive one, avoiding, for instance, a conference paper and a journal paper that address the
+    same research (if they are equivalent, keep the most recent one)
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  E5: duplicate
 source_overlap:
   I1: 1.0
   I2: 1.0
   I3: 1.0
   I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0
   E4: 1.0
-  E5: 1.0
-  E6: 1.0
-  E7: 1.0
+  E5: 0.977
 source_text: "to be included in the review, a paper must satisfy at least one of these inclusion criteria:\n\
   •\t\nIt introduces a new regression testing technique and provides evidence that it addresses a real-world\
   \ concern or provides substantial benefits in experiments performed with real software;\n•\t\nIt introduces\

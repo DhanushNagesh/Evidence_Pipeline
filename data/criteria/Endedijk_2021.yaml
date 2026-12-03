@@ -1,29 +1,35 @@
 review_key: Endedijk_2021
 review_doi: 10.3102/00346543211051428
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Empirical study
+  text: the study had to be an empirical study
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: Sample drawn from preschool, primary, or (middle or) secondary education (ages 3–18 years)
+  text: the sample had to be drawn from preschool, primary, or (middle or) secondary education (ages 3–18
+    years)
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
-  text: Report measures of affective aspects of both the teacher–student relationship or interactions
-    and peer relationships
+  text: the study had to report measures of affective aspects of both the teacher–student relationship
+    or interactions and peer relationships
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: Analyses performed at the level of the individual student, such that individual scores were included
-    for each participant on both teacher–student relationships and peer relationships
+  text: analyses had to be performed at the level of the individual student, such that individual scores
+    were included for each participant on both teacher–student relationships and peer relationships
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
-  text: Peer relationships assessed in terms of relationships with classmates
+  text: peer relationships had to be assessed in terms of relationships with classmates
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0

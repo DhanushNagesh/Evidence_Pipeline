@@ -1,37 +1,104 @@
 review_key: Bindoli_2024b
 review_doi: 10.1136/ard-2024-225854
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: 'Population: patients with sJIA and AOSD'
+  text: Patients with systemic juvenile idiopathic arthritis (sJIA) and adult-onset Still's disease (AOSD)
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: 'Interventions considered were: (1) GCs (prednisone, methylprednisolone and dexamethasone); (2)
-    NSAIDs; (3) csDMARDs: MTX, CsA, leflunomide (LEF), azathioprine (AZA), sulfasalazine (SSZ) and hydroxychloroquine
-    (HCQ); (4) bDMARDs: anakinra (ANK), canakinumab (CAM), rilonacept (RIL), tocilizumab (TCZ), sarilumab,
-    siltuximab, etanercept (ETA), adalimumab (ADA), infliximab (IFX), secukinumab, ixekizumab, certolizumab
-    pegol and golimumab; (5) targeted synthetic (ts) DMARDs: Janus-Kinases inhibitors (JAKi): ruxolitinib
-    (RUX), tofacitinib (TOF), baricitinib (BAR), filgotinib and upadacitinib; (6) intravenous immunoglobulins
-    (IVIGs); (7) colchicine; (8) thalidomide; (9) IL-18 binding protein (BP): tadekinig-alpha; (10) emapalumab;
-    and (11) etoposide (VP-16). All doses, formulations, regimens (eg, on-demand or continuous), duration
-    and any combination were evaluated.'
+  text: Glucocorticoids (GCs) (prednisone, methylprednisolone and dexamethasone)
   abstract_decidable: true
+  role: any_of_1
 - id: I3
   kind: inclusion
-  text: Comparators were defined as any other active drug or placebo
+  text: NSAIDs
   abstract_decidable: true
+  role: any_of_1
 - id: I4
+  kind: inclusion
+  text: 'Conventional synthetic DMARDs (csDMARDs): methotrexate (MTX), ciclosporin A (CsA), leflunomide
+    (LEF), azathioprine (AZA), sulfasalazine (SSZ) and hydroxychloroquine (HCQ)'
+  abstract_decidable: true
+  role: any_of_1
+- id: I5
+  kind: inclusion
+  text: 'Biologic DMARDs (bDMARDs): anakinra (ANK), canakinumab (CAM), rilonacept (RIL), tocilizumab (TCZ),
+    sarilumab, siltuximab, etanercept (ETA), adalimumab (ADA), infliximab (IFX), secukinumab, ixekizumab,
+    certolizumab pegol and golimumab'
+  abstract_decidable: true
+  role: any_of_1
+- id: I6
+  kind: inclusion
+  text: 'Targeted synthetic DMARDs (tsDMARDs): Janus-kinase inhibitors (JAKi) including ruxolitinib (RUX),
+    tofacitinib (TOF), baricitinib (BAR), filgotinib and upadacitinib'
+  abstract_decidable: true
+  role: any_of_1
+- id: I7
+  kind: inclusion
+  text: Intravenous immunoglobulins (IVIGs)
+  abstract_decidable: true
+  role: any_of_1
+- id: I8
+  kind: inclusion
+  text: Colchicine
+  abstract_decidable: true
+  role: any_of_1
+- id: I9
+  kind: inclusion
+  text: Thalidomide
+  abstract_decidable: true
+  role: any_of_1
+- id: I10
+  kind: inclusion
+  text: IL-18 binding protein (tadekinig-alpha)
+  abstract_decidable: true
+  role: any_of_1
+- id: I11
+  kind: inclusion
+  text: Emapalumab
+  abstract_decidable: true
+  role: any_of_1
+- id: I12
+  kind: inclusion
+  text: Etoposide (VP-16)
+  abstract_decidable: true
+  role: any_of_1
+- id: I13
+  kind: inclusion
+  text: All doses, formulations, regimens (eg, on-demand or continuous), duration and any combination
+    were evaluated
+  abstract_decidable: true
+  role: note
+- id: I14
+  kind: inclusion
+  text: Comparators defined as any other active drug or placebo
+  abstract_decidable: true
+  role: required
+- id: I15
   kind: inclusion
   text: Outcomes of interest were all relevant safety information
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
-  I1: 1.0
-  I2: 1.0
+  I1: 0.571
+  I2: 0.833
   I3: 1.0
-  I4: 1.0
+  I4: 0.778
+  I5: 0.96
+  I6: 0.833
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  I12: 1.0
+  I13: 1.0
+  I14: 1.0
+  I15: 1.0
 source_text: 'For treatment in Still''s disease, the included population were patients with sJIA and AOSD.
   Interventions considered were: (1) GCs (prednisone, methylprednisolone and dexamethasone); (2) NSAIDs;
   (3) csDMARDs: MTX, CsA, leflunomide (LEF), azathioprine (AZA), sulfasalazine (SSZ) and hydroxychloroquine

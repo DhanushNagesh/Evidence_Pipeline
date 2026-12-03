@@ -43,6 +43,9 @@ class ScreenerConfig(_Strict):
     prompt_name: str
     prompt_version: int
     criteria_prompt_version: int
+    criteria_model: str
+    criteria_reasoning_effort: str | None
+    criteria_max_output_tokens: int
     few_shot_seed: int | None
 
 

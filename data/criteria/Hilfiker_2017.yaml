@@ -1,42 +1,106 @@
 review_key: Hilfiker_2017
 review_doi: 10.1136/bjsports-2016-096422
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Published randomised or quasi-randomised trials evaluating the effect of all kind of exercise
-    or other non-pharmaceutical interventions such as cognitive–behavioural or relaxation interventions
-    on CRF or vitality in patients with CRF during or after active cancer treatments were eligible for
-    inclusion.
+  text: Published randomised or quasi-randomised trials
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: All cancer types were included, because we assumed that CRF is a general cancer problem and that
-    the working mechanisms and effects of the different interventions targeting CRF would be similar across
-    all cancer diagnoses.
+  text: Evaluating the effect of all kind of exercise interventions
   abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: Evaluating the effect of other non-pharmaceutical interventions such as cognitive–behavioural
+    or relaxation interventions
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Conventional physiotherapy-related interventions (eg, movement therapy, relaxation or massage)
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Outcomes measuring cancer-related fatigue (CRF) or vitality
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Patients with cancer-related fatigue during or after active cancer treatments
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: All cancer types
+  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: trials comparing drugs or nutritional supplementations, acupuncture, electroacupuncture, acupressure,
-    moxibustion or healing without touching the patients (eg, Reiki or healing over the phone), as well
-    as expressive writing intervention because we focused on exercise and conventional physiotherapy-related
-    interventions (eg, movement therapy, relaxation or massage).
+  text: Comparing drugs or nutritional supplementations
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: Studies with an intervention duration of <3 weeks
+  text: Acupuncture
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: interventions aiming to improve sleep quality
+  text: Electroacupuncture
   abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Acupressure
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Moxibustion
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: Healing without touching the patients (eg, Reiki or healing over the phone)
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Expressive writing intervention
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: Intervention duration of <3 weeks
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: Interventions aiming to improve sleep quality
+  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
   I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 0.625
+  I6: 0.909
+  I7: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
 source_text: 'Inclusion criteria for study selection
 
   Published randomised or quasi-randomised trials evaluating the effect of all kind of exercise or other

@@ -1,16 +1,18 @@
 review_key: Pijls_2017
 review_doi: 10.1177/0284185117719575
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: patient report or patient series of patients diagnosed with Ribbing disease/multiple diaphyseal
     sclerosis
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: clinical data on diagnosis and/or treatment
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0

@@ -1,32 +1,38 @@
 review_key: Ali_2024
 review_doi: 10.1007/s12599-024-00868-5
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: The paper presents/demonstrates a method, approach or technique to identify/analyze waiting times
     in business processes
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: The method, approach or technique presented/demonstrated in the paper uses event logs
   abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
   text: The paper is digitally inaccessible
   abstract_decidable: false
+  role: required
 - id: E2
   kind: exclusion
   text: The paper is written in language other than English
   abstract_decidable: false
+  role: required
 - id: E3
   kind: exclusion
   text: The paper is a duplicate
   abstract_decidable: false
+  role: required
 - id: E4
   kind: exclusion
   text: The paper is published in a non-peer-reviewed journal or other source
   abstract_decidable: false
+  role: required
 not_decidable_because:
   E1: full_text_availability
   E2: language

@@ -20,8 +20,8 @@ REVIEW = Review(
 )
 
 
-def item(kind, text, why="decidable"):
-    return {"kind": kind, "text": text, "not_decidable_because": why}
+def item(kind, text, why="decidable", role="required"):
+    return {"kind": kind, "text": text, "not_decidable_because": why, "role": role}
 
 
 def test_parse_assigns_ids_and_flags_undecidable(tmp_path):
@@ -80,3 +80,27 @@ def test_parse_schema_is_openai_strict():
     from evidence.llm.openai_provider import strict_schema
 
     strict_schema(cr.CriteriaParse.model_json_schema())
+
+
+def test_roles_notes_and_exclusion_alternatives():
+    reply = json.dumps(
+        {
+            "criteria": [
+                item("inclusion", "Adults having inguinal hernia repair", role="any_of_1"),
+                item("inclusion", "RCTs only", role="any_of_1"),
+                item("inclusion", "Adults means 18 or older", role="note"),
+                item("exclusion", "Case reports", role="any_of_2"),
+            ]
+        }
+    )
+    rc = cr.parse_review(Scripted([reply]), REVIEW)
+    roles = {c.id: c.role for c in rc.criteria}
+    assert roles == {"I1": "any_of_1", "I2": "any_of_1", "I3": "note", "E1": "required"}
+    assert [c.id for c in rc.decidable()] == ["I1", "I2", "E1"]
+    assert [c.id for c in rc.notes()] == ["I3"]
+
+
+def test_only_notes_raise():
+    reply = json.dumps({"criteria": [item("inclusion", "Adults means 18+", role="note")]})
+    with pytest.raises(StructuredOutputError):
+        cr.parse_review(Scripted([reply]), REVIEW)

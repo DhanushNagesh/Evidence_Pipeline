@@ -1,48 +1,63 @@
 review_key: Tektonidou_2019
 review_doi: 10.1136/rmdopen-2019-000924
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: E1
   kind: exclusion
   text: Animal studies
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
   text: Basic science studies, laboratory definition studies
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
   text: Pediatric studies
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
   text: Narrative review, editorials, letters
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: E5
   kind: exclusion
   text: Case reports
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: E6
   kind: exclusion
   text: Conference abstracts
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: E7
   kind: exclusion
   text: Non-English language publications
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: E8
   kind: exclusion
   text: Not related to PICO questions (unrelated topic)
   abstract_decidable: true
+  role: required
 - id: E9
   kind: exclusion
   text: Publications on the same cohort (same cohorts)
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: E10
   kind: exclusion
   text: Other (other disorder or not related to prevention or management topics in APS)
   abstract_decidable: true
-not_decidable_because: {}
+  role: required
+not_decidable_because:
+  E4: peer_review
+  E5: peer_review
+  E6: peer_review
+  E7: language
+  E9: duplicate
 source_overlap:
   E1: 1.0
   E2: 1.0

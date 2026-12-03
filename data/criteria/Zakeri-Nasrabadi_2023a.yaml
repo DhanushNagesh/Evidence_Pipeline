@@ -1,45 +1,69 @@
 review_key: Zakeri-Nasrabadi_2023a
 review_doi: 10.1145/3596908
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
-- id: I1
-  kind: inclusion
-  text: 'Duplicated resources: Some articles were indexed by more than one digital library. We kept one
-    copy of each duplicated paper.'
-  abstract_decidable: true
 - id: E1
   kind: exclusion
-  text: 'Non-English resources: We removed manuscripts written in languages other than English. We observed
-    that none of them provided a new public dataset, including code smell.'
+  text: Duplicated resources (same paper indexed by more than one digital library)
   abstract_decidable: false
+  role: required
 - id: E2
   kind: exclusion
-  text: 'Non-primary studies: All secondary and tertiary studies were removed. We discussed them as related
-    work to our SLR in Section 2.'
+  text: Manuscripts written in languages other than English
   abstract_decidable: false
+  role: required
 - id: E3
   kind: exclusion
-  text: 'Full-text availability: Articles whose full-text was not available or less than two pages were
-    removed.'
-  abstract_decidable: false
+  text: Secondary and tertiary studies
+  abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
-  text: 'Irrelevant papers: Articles focused on other software engineering topics rather than code smells.
-    Our search string terms such as “code smell” and “dataset” only appeared in the related works section
-    of these articles, or each term appeared in a different article section. For instance, the word “dataset”
-    did not point to a code smells dataset in the paper.'
+  text: Articles whose full-text was not available
   abstract_decidable: false
+  role: required
+- id: E5
+  kind: exclusion
+  text: Articles with full-text less than two pages
+  abstract_decidable: false
+  role: required
+- id: E6
+  kind: exclusion
+  text: Articles focused on other software engineering topics rather than code smells
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Articles where the search terms (e.g., “code smell” and “dataset”) only appear in the related
+    works section
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: Articles where each search term appears in a different article section such that they are not
+    used together to indicate a code smells dataset
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: Articles where the word “dataset” does not refer to a code smells dataset
+  abstract_decidable: true
+  role: required
 not_decidable_because:
-  E1: language
-  E2: duplicate
-  E3: full_text_availability
+  E1: duplicate
+  E2: language
   E4: full_text_availability
+  E5: full_text_availability
 source_overlap:
-  I1: 1.0
-  E1: 1.0
+  E1: 0.909
   E2: 1.0
   E3: 1.0
   E4: 1.0
+  E5: 0.875
+  E6: 1.0
+  E7: 0.778
+  E8: 0.708
+  E9: 0.769
 source_text: "•\t\nEC1: Duplicated resources: Some articles were indexed by more than one digital library.\
   \ We kept one copy of each duplicated paper.\n•\t\nEC2: Non-English resources: We removed manuscripts\
   \ written in languages other than English. We observed that none of them provided a new public dataset,\

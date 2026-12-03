@@ -1,29 +1,39 @@
 review_key: Pijls_2018
 review_doi: 10.1080/17453674.2018.1443635
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: primary TKR
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: MTPM
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
-  text: Migration pattern defined as at least 2 postoperative follow-up moments within the first 2 years
-    of follow-up
+  text: MTPM is the unit of measurement for the largest 3D migration of any point on the prosthesis surface
   abstract_decidable: true
+  role: note
+- id: I4
+  kind: inclusion
+  text: Migration pattern was defined as at least 2 postoperative follow-up moments within the first 2
+    years of follow-up
+  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
   text: Non-clinical studies (animal, phantom)
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
   I2: 1.0
-  I3: 0.895
+  I3: 1.0
+  I4: 0.9
   E1: 1.0
 source_text: 'The inclusion criteria
 

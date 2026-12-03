@@ -1,33 +1,67 @@
 review_key: Williamson_2023
 review_doi: 10.1007/s11160-022-09751-6
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: title contained one of the terms ‘eel’, ‘fish’, ‘movement’, ‘telemetry’, ‘environmental’ or ‘ecology’
-    (or correlates of these terms)
+  text: Eel species were the primary or secondary model species
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: eel species are the primary or secondary model species AND the study is undertaken in a lentic
-    system AND the study is not ex situ AND the article is in English
+  text: The study was undertaken in a lentic system
   abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: The study was not ex situ
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: The article was in English
+  abstract_decidable: false
+  role: required
 - id: E1
   kind: exclusion
-  text: eel is not the model species OR the study is not undertaken in a lentic system OR the study is
-    not movement ecology focused
+  text: Titles did not contain one of the terms ‘eel’, ‘fish’, ‘movement’, ‘telemetry’, ‘environmental’
+    or ‘ecology’ (or correlates of these terms)
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: a full text could not be retrieved using either the Institute of Zoology or the University College
-    London institution subscriptions
+  text: Eels were not the model species
   abstract_decidable: true
-not_decidable_because: {}
+  role: required
+- id: E3
+  kind: exclusion
+  text: The study was not undertaken in a lentic system
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: The study was not movement ecology focused
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: A full text could not be retrieved using either the Institute of Zoology or the University College
+    London institution subscriptions
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  I4: language
+  E5: full_text_availability
 source_overlap:
-  I1: 0.889
-  I2: 0.871
-  E1: 0.875
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  E1: 1.0
   E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
 source_text: In detail, articles were excluded if, first, their titles did not contain one of the terms
   ‘eel’, ‘fish’, ‘movement’, ‘telemetry’, ‘environmental’ or ‘ecology’ (or correlates of these terms);
   second, if it was clear that eels were not the model species, that the study was not undertaken in a

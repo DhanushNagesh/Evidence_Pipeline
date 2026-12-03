@@ -1,46 +1,56 @@
 review_key: Clark_2021
 review_doi: 10.1044/2021_lshss-20-00123
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: studies were group studies, randomized controlled trials, single case experimental design studies,
-    case series, and/or multiple case studies
+  text: were group studies, randomized controlled trials, single case experimental design studies, case
+    series, and/or multiple case studies
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: participants under age 18 years
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
   text: participants belonging to a clinical category (i.e., DLD, ASD, Down syndrome, dyslexia, intellectual
     disability, hearing impairment, or cerebral palsy)
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
   text: outcomes that include word learning
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
   text: an experimental or quasi-experimental design
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
   text: publication in a peer-reviewed journal
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: I7
   kind: inclusion
   text: orthography as a manipulated condition
   abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
   text: outcome measures solely targeting reading or spelling ability
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
   text: adult populations
   abstract_decidable: true
-not_decidable_because: {}
+  role: required
+not_decidable_because:
+  I6: peer_review
 source_overlap:
   I1: 1.0
   I2: 1.0

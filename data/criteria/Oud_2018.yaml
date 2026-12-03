@@ -1,32 +1,104 @@
 review_key: Oud_2018
 review_doi: 10.1177/0004867418791257
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: RCTs on four specialized psychotherapies (DBT, MBT, TFP and ST) for adults (18 years and older)
-    with BPD, which included an individual psychotherapy component and had a duration of 16 weeks or more
+  text: Randomized controlled trials (RCTs)
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: Eligible comparison groups were other protocolized and specialized psychotherapies, or control
-    groups, for example, treatment as usual (TAU), waiting list, attention control or community treatment
-    by experts (CTBE)
+  text: Dialectical behavior therapy (DBT)
   abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: Mentalization-based treatment (MBT)
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: Transference-focused therapy (TFP)
+  abstract_decidable: true
+  role: any_of_1
+- id: I5
+  kind: inclusion
+  text: Schema therapy (ST)
+  abstract_decidable: true
+  role: any_of_1
+- id: I6
+  kind: inclusion
+  text: Adults (18 years and older) with borderline personality disorder (BPD)
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: Included an individual psychotherapy component
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: Duration of 16 weeks or more
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: Other protocolized psychotherapies
+  abstract_decidable: true
+  role: any_of_2
+- id: I10
+  kind: inclusion
+  text: Other specialized psychotherapies
+  abstract_decidable: true
+  role: any_of_2
+- id: I11
+  kind: inclusion
+  text: Control groups (for example, treatment as usual (TAU))
+  abstract_decidable: true
+  role: any_of_2
+- id: I12
+  kind: inclusion
+  text: Control groups (for example, waiting list)
+  abstract_decidable: true
+  role: any_of_2
+- id: I13
+  kind: inclusion
+  text: Control groups (for example, attention control)
+  abstract_decidable: true
+  role: any_of_2
+- id: I14
+  kind: inclusion
+  text: Control groups (for example, community treatment by experts (CTBE))
+  abstract_decidable: true
+  role: any_of_2
 - id: E1
   kind: exclusion
-  text: Studies excluded with an arbitrary cut-off of <66% of the participants having BPD, unless disaggregated
-    data were provided
+  text: Studies with <66% of the participants having BPD, unless disaggregated data were provided
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: Studies that tested incomplete versions of specialized treatment, for example, studies that investigated
-    only skills training instead of the full DBT program
+  text: Studies that tested incomplete versions of specialized treatment (for example, studies that investigated
+    only skills training instead of the full DBT program)
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
-  I1: 1.0
-  I2: 1.0
+  I1: 0.25
+  I2: 0.25
+  I3: 0.5
+  I4: 0.25
+  I5: 0.333
+  I6: 0.7
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  I12: 1.0
+  I13: 1.0
+  I14: 1.0
   E1: 1.0
   E2: 1.0
 source_text: We included RCTs on four specialized psychotherapies (DBT, MBT, TFP and ST) for adults (18

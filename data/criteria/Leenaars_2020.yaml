@@ -1,44 +1,52 @@
 review_key: Leenaars_2020
 review_doi: 10.3390/ani10061047
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: MTX was administered to RA patients or RA animal models
+  text: MTX was administered to RA patients
   abstract_decidable: true
+  role: any_of_1
+- id: I2
+  kind: inclusion
+  text: MTX was administered to RA animal models
+  abstract_decidable: true
+  role: any_of_1
 - id: E1
   kind: exclusion
   text: studies on other diseases than RA
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: in vivo studies
+  text: studies that were not in vivo
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: MTX was not administered
+  text: studies that did not administer MTX (or only had treatment groups co-administering MTX with other
+    experimental drugs)
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
-  text: treatment groups co-administering MTX with other experimental drugs
+  text: studies that did not analyse efficacy (e.g., safety studies)
   abstract_decidable: true
+  role: required
 - id: E5
   kind: exclusion
-  text: studies that did not analyse efficacy
+  text: publications that did not contain new data (e.g., reviews and editorials)
   abstract_decidable: true
-- id: E6
-  kind: exclusion
-  text: publications that did not contain new data
-  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
+  I2: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0
   E4: 1.0
   E5: 1.0
-  E6: 1.0
 source_text: We included all studies in which MTX was administered to RA patients or RA animal models
   in our ongoing review. We excluded studies on other diseases than RA, studies that were not in vivo,
   studies that did not administer MTX (or only had treatment groups co-administering MTX with other experimental

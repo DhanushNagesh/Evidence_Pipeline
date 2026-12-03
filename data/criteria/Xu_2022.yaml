@@ -1,65 +1,87 @@
 review_key: Xu_2022
 review_doi: 10.1016/j.edurev.2022.100474
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: The participants in the study were diploma-seeking undergraduate and/or graduate international
     students enrolled in non-domestic international higher education
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: The study investigated students' needs, expectations, motivations, satisfaction and/or experiences
     related to international higher education
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
   text: The study focused on students' perspectives on international higher education
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
   text: The research outcomes could be used by host institutions to improve their international higher
     education to optimally meet students' needs and expectations
   abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
   text: The participants of the study were not diploma-seeking undergraduate and/or graduate international
-    students studying abroad, students from outside the field of higher education, but, for instance,
-    PhD students, vocational students, short-term exchange students, or domestic international students
-    (i.e. students participating in an international study in their home countries)
+    students studying abroad
   abstract_decidable: true
+  role: required
 - id: E2
+  kind: exclusion
+  text: The participants of the study were students from outside the field of higher education, for instance
+    PhD students, vocational students, or short-term exchange students
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: The participants of the study were domestic international students (students participating in
+    an international study in their home countries)
+  abstract_decidable: true
+  role: required
+- id: E4
   kind: exclusion
   text: The study did not include any empirical investigation among students
   abstract_decidable: true
-- id: E3
+  role: required
+- id: E5
   kind: exclusion
   text: The study went beyond the local, host institutional level to investigate students' expectations
-    of international higher education and focused, for example, on the national or global level
+    of international higher education and focused on the national or global level
   abstract_decidable: true
-- id: E4
+  role: required
+- id: E6
   kind: exclusion
   text: The study did not focus on students' perspectives on international higher education
   abstract_decidable: true
-- id: E5
+  role: required
+- id: E7
   kind: exclusion
   text: The study did not address international higher education
   abstract_decidable: true
-- id: E6
+  role: required
+- id: E8
   kind: exclusion
   text: Internationalization was only a minor aspect of the study
   abstract_decidable: true
-- id: E7
+  role: required
+- id: E9
   kind: exclusion
   text: The study focused only on a specific aspect of internationalization, such as internationalization
     of the curriculum or distance learning
   abstract_decidable: true
-- id: E8
+  role: required
+- id: E10
   kind: exclusion
-  text: The study was published as an abstract (paper or poster abstract), a dissertation abstracts, an
-    editorial, a letter, a book review, a literature review or a paper or abstract in proceedings of a
-    conference
+  text: The study was published as an abstract (paper or poster abstract), a dissertation abstract, an
+    editorial, a letter, a book review, a literature review, or a paper or abstract in proceedings of
+    a conference
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
@@ -74,6 +96,8 @@ source_overlap:
   E6: 1.0
   E7: 1.0
   E8: 1.0
+  E9: 1.0
+  E10: 1.0
 source_text: '2.2. Inclusion criteria
 
   a.

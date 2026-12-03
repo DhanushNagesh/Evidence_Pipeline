@@ -1,47 +1,56 @@
 review_key: Cinquin_2018
 review_doi: 10.1016/j.compedu.2018.12.004
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Studies that focused on online e-learning accessibility for individuals with cognitive impairment
+  text: Only studies that focused on online e-learning accessibility for individuals with cognitive impairment
+    were included in the review.
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: E-learning defined as instruction delivered via a digital device intended to support learning
-    (Clark and Mayer 2016)
+  text: Following Clark and Mayer (2016), we defined e-learning as instruction delivered via a digital
+    device intended to support learning.
   abstract_decidable: true
+  role: note
 - id: I3
   kind: inclusion
-  text: Only include studies that explicitly refer to client/server architecture such as the web
+  text: we only included studies that explicitly refer to client/server architecture such as the web.
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: Only include studies that proposed guidelines or a framework
+  text: we only included studies that proposed guidelines or a framework
   abstract_decidable: true
+  role: any_of_1
 - id: I5
   kind: inclusion
-  text: Only include studies with a purpose of intervention instead of instruction if they explicitly
+  text: we only included studies with a purpose of intervention instead of instruction if they explicitly
     expected a possible transfer for learning
   abstract_decidable: true
+  role: any_of_1
 - id: I6
   kind: inclusion
-  text: Only include studies that explicitly refer to people with cognitive impairments exclusively or
-    people with cognitive impairments along with other impairments
+  text: we only included studies that explicitly refer to people with cognitive impairments exclusively
+    (for instance, studies focusing on people with attention disorders)
   abstract_decidable: true
-- id: E1
-  kind: exclusion
-  text: No publication period nor participant age limitations were specified
+  role: required
+- id: I7
+  kind: inclusion
+  text: we only included studies that explicitly refer to people with cognitive impairments along with
+    other impairments (studies not focusing on a specific disability but considering cognitive impairments)
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
   I2: 1.0
-  I3: 0.929
-  I4: 0.889
-  I5: 0.95
-  I6: 0.952
-  E1: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
 source_text: Only studies that focused on online e-learning accessibility for individuals with cognitive
   impairment were included in the review. No publication period nor participant age limitations were specified.
   Following Clark and Mayer (2016), we defined e-learning as instruction delivered via a digital device

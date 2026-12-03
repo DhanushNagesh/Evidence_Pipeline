@@ -202,3 +202,42 @@ def test_test_run_needs_final_even_with_a_committed_config(monkeypatch):
         pytest.skip("cascade.yaml has no screener block yet")
     with pytest.raises(SealedSplitError):
         ev.run_test(final=False, confirm_spend=False)
+
+
+GROUPED = [
+    Criterion(id="I1", kind="inclusion", text="Children", role="required"),
+    Criterion(id="I2", kind="inclusion", text="Diagnosed DCD", role="any_of_1"),
+    Criterion(id="I3", kind="inclusion", text="Probable DCD by questionnaire", role="any_of_1"),
+    Criterion(id="E1", kind="exclusion", text="Case reports"),
+]
+
+
+@pytest.mark.parametrize(
+    ("v", "expected"),
+    [
+        ({"I1": "met", "I2": "not_met", "I3": "met", "E1": "not_met"}, "include"),
+        ({"I1": "met", "I2": "not_met", "I3": "unclear", "E1": "not_met"}, "uncertain"),
+        ({"I1": "met", "I2": "not_met", "I3": "not_met", "E1": "not_met"}, "exclude"),
+        ({"I1": "not_met", "I2": "met", "I3": "met", "E1": "not_met"}, "exclude"),
+        ({"I1": "met", "I2": "met", "I3": "met", "E1": "met"}, "exclude"),
+    ],
+)
+def test_any_of_group_needs_one_member(v, expected):
+    assert sl.decide_from_verdicts(GROUPED, v) == expected
+
+
+def test_notes_are_shown_without_ids_and_never_judged():
+    crit = CRIT.model_copy(
+        update={
+            "criteria": [
+                *CRIT.criteria,
+                Criterion(id="I3", kind="inclusion", text="Adults means 18 or older", role="note"),
+            ]
+        }
+    )
+    sent = sl.request(Scripted([]), "zero_shot", REVIEW, crit, RECORD)[2]["criteria"]
+    assert "- Adults means 18 or older" in sent and "I3" not in sent
+    with pytest.raises(ValueError):
+        sl.decide_from_verdicts(crit.criteria, {})
+    block = sl.criteria_block(GROUPED)
+    assert "at least one of I2, I3 must be met" in block

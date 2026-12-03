@@ -1,56 +1,69 @@
 review_key: Santos_2018
 review_doi: 10.1016/j.jss.2018.07.035
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: Papers written in English.
   abstract_decidable: false
+  role: required
 - id: I2
   kind: inclusion
-  text: Papers from journal, conference or workshop.
-  abstract_decidable: true
+  text: Papers from journal, conference or workshop (exclude gray literature such as technical reports
+    or Ph.D. thesis).
+  abstract_decidable: false
+  role: required
 - id: I3
   kind: inclusion
-  text: Full papers.
+  text: Full papers (not short papers).
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: Not considered gray literature, such as technical reports or Ph.D. thesis.
+  text: Short paper defined as a paper with less than five pages.
   abstract_decidable: true
+  role: note
 - id: E1
   kind: exclusion
   text: Not from software engineering.
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
   text: Not addressing smell effect.
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
   text: Focused on evaluation of automatic detection tools and heuristics.
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
   text: Focused on refactoring issues.
   abstract_decidable: true
+  role: required
 - id: E5
   kind: exclusion
   text: Focused on visualization tools.
   abstract_decidable: true
+  role: required
 - id: E6
   kind: exclusion
   text: Focused on metrics for smells.
   abstract_decidable: true
+  role: required
 - id: E7
   kind: exclusion
   text: Not focused on smells for code design.
   abstract_decidable: true
+  role: required
 not_decidable_because:
   I1: language
+  I2: peer_review
 source_overlap:
   I1: 1.0
-  I2: 1.0
+  I2: 0.941
   I3: 1.0
   I4: 1.0
   E1: 1.0

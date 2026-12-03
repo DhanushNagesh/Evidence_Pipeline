@@ -1,60 +1,137 @@
 review_key: Ferreira_2022
 review_doi: 10.1017/s0007114522003506
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Animal model of interest.
-  abstract_decidable: true
-- id: I2
-  kind: inclusion
-  text: Study designs to be included.
-  abstract_decidable: true
-- id: I3
-  kind: inclusion
   text: All experimental studies with a control group, randomized or non-randomized, will be included.
   abstract_decidable: true
-- id: I4
+  role: required
+- id: I2
   kind: inclusion
   text: Studies with experimental animal models of class Mammalia (mammals), order Rodentia (rodents)
     comprising healthy individuals of both sexes subjected to Se supplementation will be included.
   abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: All forms of supplemented Se will be considered, including organic, inorganic, and synthetic compounds,
+    selenium-enriched yeasts, zerovalent Se nanoparticles (SeNPs), and selenized polysaccharides (SPs).
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: All supplementation dosages and administration routes will be considered, including gavage, intraperitoneal,
+    orogastric or oral, simulating the natural route of the diet.
+  abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
-  text: Comparison of interest. Experimental animal models of class Mammalia, order Rodentia comprising
-    healthy animals of both sexes that have been exposed to basal or standard laboratory diets without
-    supplementation of selenium for weight maintenance will be considered a control.
+  text: Experimental animal models of class Mammalia, order Rodentia comprising healthy animals of both
+    sexes that have been exposed to basal or standard laboratory diets without supplementation of selenium
+    for weight maintenance will be considered a control.
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
-  text: Outcome measures. The fasting plasma glucose (FPG) concentration will be considered the primary
-    outcome.
+  text: The fasting plasma glucose (FPG) concentration will be considered the primary outcome.
   abstract_decidable: true
+  role: required
 - id: I7
   kind: inclusion
-  text: Secondary outcomes include other glycemic markers and Se biomarkers (Table 2). All markers unrelated
-    to Se status and glycemic control will be excluded.
+  text: Secondary outcomes include other glycemic markers and Se biomarkers.
   abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: Case reports, reviews, dissertations, theses, letters, and editorials will be excluded, as well
-    as, in vitro, in silico, ex vivo, and before-after studies without a control group.
+  text: Case reports
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: Studies with animal models of other designations and/or with induced diseases or clinical conditions
-    of any nature will be excluded, and so will be non-experimental models (wild or pet animals), pregnant,
-    weaned, and pubescent animal models.
+  text: Reviews
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: Intervention of interest. All forms of supplemented Se will be considered, including organic,
-    inorganic, and synthetic compounds, selenium-enriched yeasts, zerovalent Se nanoparticles (SeNPs),
-    and selenized polysaccharides (SPs). All supplementation dosages and administration routes will be
-    considered, including gavage, intraperitoneal, orogastric or oral, simulating the natural route of
-    the diet. Rodents subjected to Se supplementation combined with other micronutrients (vitamins or
-    minerals) will be excluded.
+  text: Dissertations
   abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Theses
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Letters
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: Editorials
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: In vitro studies
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: In silico studies
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: Ex vivo studies
+  abstract_decidable: true
+  role: required
+- id: E10
+  kind: exclusion
+  text: Before-after studies without a control group
+  abstract_decidable: true
+  role: required
+- id: E11
+  kind: exclusion
+  text: Studies with animal models of other designations
+  abstract_decidable: true
+  role: required
+- id: E12
+  kind: exclusion
+  text: Studies with induced diseases or clinical conditions of any nature
+  abstract_decidable: true
+  role: required
+- id: E13
+  kind: exclusion
+  text: Non-experimental models (wild or pet animals)
+  abstract_decidable: true
+  role: required
+- id: E14
+  kind: exclusion
+  text: Pregnant animal models
+  abstract_decidable: true
+  role: required
+- id: E15
+  kind: exclusion
+  text: Weaned animal models
+  abstract_decidable: true
+  role: required
+- id: E16
+  kind: exclusion
+  text: Pubescent animal models
+  abstract_decidable: true
+  role: required
+- id: E17
+  kind: exclusion
+  text: Rodents subjected to Se supplementation combined with other micronutrients (vitamins or minerals)
+  abstract_decidable: true
+  role: required
+- id: E18
+  kind: exclusion
+  text: All markers unrelated to Se status and glycemic control
+  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
@@ -67,6 +144,21 @@ source_overlap:
   E1: 1.0
   E2: 1.0
   E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 1.0
+  E12: 1.0
+  E13: 1.0
+  E14: 1.0
+  E15: 1.0
+  E16: 1.0
+  E17: 1.0
+  E18: 1.0
 source_text: 'Animal model of interest. Study designs to be included.
 
   All experimental studies with a control group, randomized or non-randomized, will be included. Case

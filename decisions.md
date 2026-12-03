@@ -533,3 +533,25 @@ matrices and recall it is counted as kept (not excluded): in a real pipeline a r
 not judge goes to a human, and excluding it would be exactly the "parse failure becomes exclude" bug
 CLAUDE.md rule 3 forbids. It still adds to the human workload, which `kept_share` shows. The alternative,
 dropping failed records from the denominator, would hide included studies the screener missed.
+
+### D48 — Criteria carry a role (required, any-of group, note); gpt-5-mini parses them
+2026-12-02 · proposed · defensible (roles accepted by me after the dev spot-check, 2026-12-02)
+The spot-check of the 8 dev reviews' v2 YAML found criteria that are not a list of conditions that must
+all hold: Quevedo_2023's five inclusion criteria are alternatives; van_Hoorn_2020 widens its DCD criterion
+with "probable DCD by questionnaire was also included"; Sanchez-Acedo_2023 and van_Hoorn_2020 contain a
+process description and a definition. The criteria strategy's rule (every inclusion criterion met) would
+exclude most records of such reviews. Prompt v3 gives each criterion one `role`: `required`, `any_of_1..3`
+(inclusion alternatives, one per group suffices), or `note` (context shown to the screener without an id,
+never judged). An exclusion "alternative" is stored as required, which means the same thing. The rule in
+`decide_from_verdicts` becomes: exclude if a required inclusion is not_met, every member of an any-of group
+is not_met, or an exclusion is met; include if every required inclusion is met, each group has a met
+member, and every exclusion is not_met; otherwise uncertain.
+Model: gpt-5-nano at reasoning effort minimal ignored the roles on v3 (every Quevedo criterion `required`)
+and misflagged decidability (a "no restrictions on language" sentence became a required inclusion), so
+criteria parsing uses gpt-5-mini at reasoning effort low with an 8,192-token output cap (at 2,048,
+Bosch_2023's reply was cut off: reasoning tokens count against the cap): one call per review, about $0.002 each on dev
+(`llm_calls`, model gpt-5-mini). The per-record screener stays on gpt-5-nano (D44). Known imperfections
+left in the dev YAML, both recall-safe: Butink_2023 puts its design alternatives and its outcome
+alternatives in one any-of group (a looser rule than the review's), and adds exclusions that restate its
+inclusions. Simpler alternative: no roles and let the model decide (zero_shot), which the dev comparison
+still includes.

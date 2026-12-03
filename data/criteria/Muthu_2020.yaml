@@ -1,33 +1,39 @@
 review_key: Muthu_2020
 review_doi: 10.1097/brs.0000000000003645
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: The study should be an RCT with 1:1 parallel two-arm design.
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: The study must be related to spine surgery involving preoperative or intraoperative or postoperative
     variables.
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
   text: The study must have a dichotomous primary or secondary outcome.
   abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
   text: Studies not involving human subjects.
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
   text: Studies with continuous variable outcomes like pain scores, Oswestry Disability Index scores,
     time to union without predefined clinical success criteria.
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
   text: Studies that did not report a statistically significant primary or secondary outcome measure.
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 0.846

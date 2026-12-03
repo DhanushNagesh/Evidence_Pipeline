@@ -78,31 +78,64 @@ def check_ids(expected: Sequence[str]):
 
 
 def decide_from_verdicts(criteria: Sequence[Criterion], verdicts: dict[str, Verdict]) -> Decision:
-    """The criteria strategy's rule (D46), recall first.
+    """The criteria strategy's rule (D46, groups added in D48), recall first.
 
-    exclude: some inclusion criterion is not_met, or some exclusion criterion is met.
-    include: every inclusion criterion is met and every exclusion criterion is not_met.
+    Inclusion criteria with role "required" must each be met; an "any_of_N" group is met when at
+    least one member is met and fails only when every member is not_met. Any exclusion criterion
+    that is met excludes. Notes never reach this function.
+
+    exclude: a required inclusion is not_met, a whole any-of group is not_met, or an exclusion
+    is met.
+    include: every required inclusion is met, every group has a met member, every exclusion not_met.
     uncertain: otherwise (nothing fails, something is unclear). Uncertain counts as include (D10).
     """
-    fails = any(
-        (c.kind == "inclusion" and verdicts[c.id] == "not_met")
-        or (c.kind == "exclusion" and verdicts[c.id] == "met")
-        for c in criteria
+    if any(c.role == "note" for c in criteria):
+        raise ValueError("notes are context, not criteria to decide on")
+    required = [c for c in criteria if c.kind == "inclusion" and c.role == "required"]
+    groups: dict[str, list[Criterion]] = {}
+    for c in criteria:
+        if c.kind == "inclusion" and c.role.startswith("any_of"):
+            groups.setdefault(c.role, []).append(c)
+    exclusions = [c for c in criteria if c.kind == "exclusion"]
+
+    fails = (
+        any(verdicts[c.id] == "not_met" for c in required)
+        or any(all(verdicts[c.id] == "not_met" for c in g) for g in groups.values())
+        or any(verdicts[c.id] == "met" for c in exclusions)
     )
     if fails:
         return "exclude"
-    if all(verdicts[c.id] == ("met" if c.kind == "inclusion" else "not_met") for c in criteria):
-        return "include"
-    return "uncertain"
+    passes = (
+        all(verdicts[c.id] == "met" for c in required)
+        and all(any(verdicts[c.id] == "met" for c in g) for g in groups.values())
+        and all(verdicts[c.id] == "not_met" for c in exclusions)
+    )
+    return "include" if passes else "uncertain"
 
 
-def criteria_block(criteria: Sequence[Criterion]) -> str:
+def criteria_block(criteria: Sequence[Criterion], notes: Sequence[Criterion] = ()) -> str:
+    """The criteria as the screener sees them: required inclusion criteria, each any-of group
+    with its rule spelled out, exclusion criteria, then notes (no id, nothing to judge)."""
     lines = []
-    for kind, head in (("inclusion", "Inclusion criteria"), ("exclusion", "Exclusion criteria")):
-        items = [c for c in criteria if c.kind == kind]
-        if items:
-            lines.append(f"{head}:")
-            lines.extend(f"- {c.id}: {c.text}" for c in items)
+    required = [c for c in criteria if c.kind == "inclusion" and c.role == "required"]
+    groups: dict[str, list[Criterion]] = {}
+    for c in criteria:
+        if c.kind == "inclusion" and c.role.startswith("any_of"):
+            groups.setdefault(c.role, []).append(c)
+    exclusions = [c for c in criteria if c.kind == "exclusion"]
+    if required:
+        lines.append("Inclusion criteria (each must be met):")
+        lines.extend(f"- {c.id}: {c.text}" for c in required)
+    for members in groups.values():
+        ids = ", ".join(c.id for c in members)
+        lines.append(f"Inclusion criteria, alternatives (at least one of {ids} must be met):")
+        lines.extend(f"- {c.id}: {c.text}" for c in members)
+    if exclusions:
+        lines.append("Exclusion criteria (any one that applies excludes the record):")
+        lines.extend(f"- {c.id}: {c.text}" for c in exclusions)
+    if notes:
+        lines.append("Notes from the review authors (context for the criteria above; no verdict):")
+        lines.extend(f"- {c.text}" for c in notes)
     return "\n".join(lines)
 
 
@@ -158,7 +191,7 @@ def screen(
     decidable = criteria.decidable()
     variables = {
         "research_question": (review.research_question or "").strip(),
-        "criteria": criteria_block(decidable),
+        "criteria": criteria_block(decidable, criteria.notes()),
         "title": record.title.strip(),
         "abstract": abstract_text(record),
     }
@@ -198,7 +231,7 @@ def request(
     """The (name, version, variables, schema) `screen` would send, for the spend gate."""
     variables = {
         "research_question": (review.research_question or "").strip(),
-        "criteria": criteria_block(criteria.decidable()),
+        "criteria": criteria_block(criteria.decidable(), criteria.notes()),
         "title": record.title.strip(),
         "abstract": abstract_text(record),
     }

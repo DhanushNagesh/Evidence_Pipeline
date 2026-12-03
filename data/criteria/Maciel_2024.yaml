@@ -1,41 +1,42 @@
 review_key: Maciel_2024
 review_doi: 10.1080/07481187.2024.2419605
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Primary empirical data
+  text: reported primary empirical data
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: 'Language: written in English, Portuguese, Spanish or French'
+  text: written in English, Portuguese, Spanish or French
   abstract_decidable: false
+  role: required
 - id: I3
   kind: inclusion
-  text: Adult participants (mean age > 18 years)
+  text: had adult participants (mean age > 18 years)
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: Reported quantitative assessments of suicidal ideation or suicide attempt
+  text: reported quantitative assessments of suicidal ideation or suicide attempt, investigated either
+    by dichotomous questions or validated scales
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
-  text: Investigated by dichotomous questions or validated scales
-  abstract_decidable: true
-- id: I6
-  kind: inclusion
-  text: Used validated instruments to assess adult attachment styles, either self-report or interview
+  text: used validated instruments to assess adult attachment styles, either self-report or interview
     measures, categorical or dimensional
   abstract_decidable: true
+  role: required
 not_decidable_because:
   I2: language
 source_overlap:
   I1: 1.0
-  I2: 0.875
+  I2: 1.0
   I3: 1.0
   I4: 1.0
   I5: 1.0
-  I6: 1.0
 source_text: Studies were included if they (a) reported primary empirical data, (b) were written in English,
   Portuguese, Spanish or French, (c) had adult participants (mean age > 18 years), (d) reported quantitative
   assessments of suicidal ideation or suicide attempt, investigated either by dichotomous questions or

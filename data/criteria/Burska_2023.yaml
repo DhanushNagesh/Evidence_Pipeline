@@ -1,66 +1,109 @@
 review_key: Burska_2023
 review_doi: 10.1136/rmdopen-2022-002876
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: presented data on human patients with RMDs (with or without healthy controls)
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: design as cross-sectional
   abstract_decidable: true
+  role: any_of_1
 - id: I3
   kind: inclusion
-  text: randomised control trials, case–control studies, non-controlled trials, diagnostic accuracy studies,
-    cohort studies, intervention studies
+  text: randomised control trials
   abstract_decidable: true
+  role: any_of_1
 - id: I4
+  kind: inclusion
+  text: case–control studies
+  abstract_decidable: true
+  role: any_of_1
+- id: I5
+  kind: inclusion
+  text: non-controlled trials
+  abstract_decidable: true
+  role: any_of_1
+- id: I6
+  kind: inclusion
+  text: diagnostic accuracy studies
+  abstract_decidable: true
+  role: any_of_1
+- id: I7
+  kind: inclusion
+  text: cohort studies
+  abstract_decidable: true
+  role: any_of_1
+- id: I8
+  kind: inclusion
+  text: intervention studies
+  abstract_decidable: true
+  role: any_of_1
+- id: I9
   kind: inclusion
   text: studies that described results on biological material derived from peripheral blood (ie, serum,
     whole blood, cell subsets)
   abstract_decidable: true
-- id: I5
+  role: required
+- id: I10
   kind: inclusion
   text: written in English
   abstract_decidable: false
+  role: required
 - id: E1
   kind: exclusion
   text: non-human studies
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
   text: conference abstracts
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: E3
   kind: exclusion
   text: case studies
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
   text: non-original articles such as editorials, review, opinion pieces
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: E5
   kind: exclusion
   text: articles that did not specify the type of IFN that the assay measures
   abstract_decidable: true
+  role: required
 - id: E6
   kind: exclusion
   text: papers that did not describe their results as an assay, biomarker, test, score or similar in the
     abstract
   abstract_decidable: true
+  role: required
 - id: E7
   kind: exclusion
   text: studies purely on IFN-I pathway genetics
   abstract_decidable: true
+  role: required
 not_decidable_because:
-  I5: language
+  I10: language
+  E2: peer_review
+  E4: peer_review
 source_overlap:
   I1: 1.0
   I2: 1.0
   I3: 1.0
   I4: 1.0
   I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0

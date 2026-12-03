@@ -128,3 +128,8 @@ class Criterion(BaseModel):
         description="False for criteria a title/abstract cannot settle (language, peer review, "
         "full-text access, publication date, duplicates); the screener is not asked about them.",
     )
+    role: Literal["required", "any_of_1", "any_of_2", "any_of_3", "note"] = Field(
+        default="required",
+        description="required: must hold (inclusion) or excludes alone (exclusion). any_of_N: "
+        "inclusion alternatives, one of the group suffices. note: context, never judged.",
+    )

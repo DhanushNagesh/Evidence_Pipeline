@@ -1,84 +1,120 @@
 review_key: Rinne_2021
 review_doi: 10.1016/j.healthplace.2021.102737
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Measure or focus on the effects of the physical environment on physical activity and employ a
-    social ecological approach
+  text: Measure or focus on the effects of the physical environment on physical activity
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: Peer-reviewed journal papers
+  text: Employ a social ecological approach
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
-  text: investigated the association between physical environments and any kind of human physical activity
-  abstract_decidable: true
+  text: Peer-reviewed journal paper
+  abstract_decidable: false
+  role: required
 - id: I4
   kind: inclusion
-  text: written in English
+  text: Investigated the association between physical environments and any kind of human physical activity
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
-  text: Quantitative, qualitative, and mixed-method studies
+  text: Written in English
+  abstract_decidable: false
+  role: required
+- id: I6
+  kind: inclusion
+  text: Quantitative study
   abstract_decidable: true
+  role: any_of_1
+- id: I7
+  kind: inclusion
+  text: Qualitative study
+  abstract_decidable: true
+  role: any_of_1
+- id: I8
+  kind: inclusion
+  text: Mixed-method study
+  abstract_decidable: true
+  role: any_of_1
 - id: E1
   kind: exclusion
-  text: focused only on indoor space
+  text: Focused only on indoor space
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: did not measure the physical environment
+  text: Did not measure the physical environment
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: did not have human physical activity as an outcome variable
+  text: Did not have human physical activity as an outcome variable
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
-  text: did not follow the principles of the ecological framework in terms of aiming at a multiple level
+  text: Did not follow the principles of the ecological framework in terms of aiming at a multiple level
     approach
   abstract_decidable: true
+  role: required
 - id: E5
   kind: exclusion
   text: Study protocols
   abstract_decidable: true
+  role: required
 - id: E6
   kind: exclusion
-  text: books
+  text: Books
   abstract_decidable: true
+  role: required
 - id: E7
   kind: exclusion
-  text: book chapters
+  text: Book chapters
   abstract_decidable: true
+  role: required
 - id: E8
   kind: exclusion
-  text: commentaries
+  text: Commentaries
   abstract_decidable: true
+  role: required
 - id: E9
   kind: exclusion
-  text: dissertations
+  text: Dissertations
   abstract_decidable: true
+  role: required
 - id: E10
   kind: exclusion
-  text: editorials
+  text: Editorials
   abstract_decidable: true
+  role: required
 - id: E11
   kind: exclusion
-  text: theoretical papers
+  text: Theoretical papers
   abstract_decidable: true
+  role: required
 - id: E12
   kind: exclusion
-  text: review papers
+  text: Review papers
   abstract_decidable: true
-not_decidable_because: {}
+  role: required
+not_decidable_because:
+  I3: peer_review
+  I5: language
 source_overlap:
   I1: 1.0
   I2: 1.0
-  I3: 1.0
+  I3: 0.75
   I4: 1.0
   I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0

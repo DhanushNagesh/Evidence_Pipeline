@@ -1,53 +1,86 @@
 review_key: Leenaars_2019
 review_doi: 10.5334/jcr.183
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: studies measuring one or more of the molecules of interest during (1) naturally occurring sleep
-    stages that were validated with polysomnographic measurements and/or (2) during sleep deprivation
+  text: studies measuring one or more of the molecules of interest during naturally occurring sleep stages
+    that were validated with polysomnographic measurements
   abstract_decidable: true
+  role: any_of_1
 - id: I2
   kind: inclusion
+  text: studies measuring one or more of the molecules of interest during sleep deprivation
+  abstract_decidable: true
+  role: any_of_1
+- id: E1
+  kind: exclusion
   text: studies on other techniques than microdialysis (e.g. biosensors and microdialysis precursors such
-    as push-pull perfusion) are excluded
+    as push-pull perfusion)
   abstract_decidable: true
-- id: I3
-  kind: inclusion
+  role: required
+- id: E2
+  kind: exclusion
   text: studies measuring other substances than Hist and the amino acids Asn, Asp, GABA, Glu, Gln, Gly,
-    Pro and Tau are excluded
+    Pro and Tau
   abstract_decidable: true
-- id: I4
-  kind: inclusion
-  text: retro-dialysis studies are excluded
+  role: required
+- id: E3
+  kind: exclusion
+  text: retro-dialysis studies
   abstract_decidable: true
-- id: I5
-  kind: inclusion
+  role: required
+- id: E4
+  kind: exclusion
   text: microdialysis studies that did not report baseline values without the specified molecules in the
-    perfusion fluid are excluded
+    perfusion fluid
   abstract_decidable: true
-- id: I6
-  kind: inclusion
-  text: extra-cerebral microdialysis studies are excluded
+  role: required
+- id: E5
+  kind: exclusion
+  text: extra-cerebral microdialysis studies
   abstract_decidable: true
-- id: I7
-  kind: inclusion
-  text: human and in vitro studies are excluded
+  role: required
+- id: E6
+  kind: exclusion
+  text: human and in vitro studies
   abstract_decidable: true
-- id: I8
-  kind: inclusion
-  text: papers not containing primary study data are excluded
+  role: required
+- id: E7
+  kind: exclusion
+  text: papers not containing primary study data
   abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: within publications, experiments using techniques other than microdialysis were ignored
+  abstract_decidable: true
+  role: note
+- id: E9
+  kind: exclusion
+  text: within publications, data on amino acids other than those searched for were ignored
+  abstract_decidable: true
+  role: note
+- id: E10
+  kind: exclusion
+  text: we searched for studies with the terms “*sleep*”, “*REM*”, “*rest*”, “*fatig*”, and “*somn*” in
+    the title within the studies included in our mapping review
+  abstract_decidable: true
+  role: note
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
-  I2: 0.947
-  I3: 0.952
-  I4: 0.8
-  I5: 0.944
-  I6: 0.833
-  I7: 0.857
-  I8: 0.875
+  I2: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
 source_text: "For our mapping review, we excluded (1) studies on other techniques than microdialysis (e.g.\
   \ biosensors and microdialysis precursors such as push-pull perfusion), (2) studies measuring other\
   \ substances than Hist and the amino acids Asn, Asp, GABA, Glu, Gln, Gly, Pro and Tau, (3) retro-dialysis\

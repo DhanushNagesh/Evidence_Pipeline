@@ -1,57 +1,134 @@
 review_key: Deckers_2022
 review_doi: 10.1016/j.jss.2022.111415
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Research publications subject to scientific peer review
+  text: Searches run on Google Scholar (covers ACM, Springer, IEEE and other sources)
   abstract_decidable: true
+  role: note
 - id: I2
   kind: inclusion
-  text: Studies written in English
-  abstract_decidable: true
+  text: Research publications subject to scientific peer review
+  abstract_decidable: false
+  role: required
 - id: I3
   kind: inclusion
-  text: Studies available online as full text
+  text: Journal papers
+  abstract_decidable: false
+  role: required
+- id: I4
+  kind: inclusion
+  text: PhD theses
   abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Papers in conference or workshop proceedings
+  abstract_decidable: false
+  role: required
+- id: I6
+  kind: inclusion
+  text: Books and technical reports issued by respected institutes or authors are taken into account
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: Studies written in English
+  abstract_decidable: false
+  role: required
+- id: I8
+  kind: inclusion
+  text: Studies available online as full text (exceptions can be made for well-known books on the subject)
+  abstract_decidable: false
+  role: required
+- id: I9
+  kind: inclusion
+  text: Include a study if parts of it offer specification techniques that do comply with the review's
+    notion of DM
+  abstract_decidable: true
+  role: note
+- id: I10
+  kind: inclusion
+  text: Transformation specifications from a source DS to a target DS are in scope
+  abstract_decidable: true
+  role: note
 - id: E1
+  kind: exclusion
+  text: White papers or articles in commercial magazines
+  abstract_decidable: true
+  role: required
+- id: E2
   kind: exclusion
   text: Studies that do not contribute any specification technique for DO specifications, which includes
     DMs, DSLs, domain-based specifications, and DO integration specifications
   abstract_decidable: true
-- id: E2
+  role: required
+- id: E3
+  kind: exclusion
+  text: Studies in which specifications (like requirements or DSL definitions) are only used as an example
+    while they do not explain how to make them
+  abstract_decidable: true
+  role: required
+- id: E4
   kind: exclusion
   text: Studies that focus on techniques for testing, reviewing, or checking specifications
   abstract_decidable: true
-- id: E3
+  role: required
+- id: E5
   kind: exclusion
   text: Studies that focus on techniques for human behavior or on how to organize the specification process
   abstract_decidable: true
-- id: E4
+  role: required
+- id: E6
   kind: exclusion
   text: Secondary and tertiary studies (e.g., systematic literature reviews, surveys, etc.)
   abstract_decidable: true
-- id: E5
+  role: required
+- id: E7
   kind: exclusion
-  text: Studies that describe an approach for creating a DS and that do not comply with our notion of
-    DM as explained in Section 2.1
+  text: Studies that describe an approach for creating a DS and that consider a domain as a set of systems
+    or applications (i.e., that do not comply with the review's notion of DM)
   abstract_decidable: true
-- id: E6
+  role: required
+- id: E8
   kind: exclusion
   text: Studies that mainly focus on implementing DSs in a target environment without using an explicit
     DS of that environment
   abstract_decidable: true
-not_decidable_because: {}
+  role: required
+- id: E9
+  kind: exclusion
+  text: Transformations from a source domain to program code, without an explicit DS of the targeted software
+    environment
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I2: peer_review
+  I3: peer_review
+  I5: peer_review
+  I7: language
+  I8: full_text_availability
 source_overlap:
-  I1: 1.0
+  I1: 0.833
   I2: 1.0
   I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 0.95
+  I10: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0
   E4: 1.0
   E5: 1.0
   E6: 1.0
+  E7: 0.971
+  E8: 1.0
+  E9: 1.0
 source_text: 'Inclusion criteria.
 
   We run our search queries on Google Scholar, because it covers all well-known scientific publication

@@ -1,39 +1,23 @@
 review_key: de_Matteis_2024b
 review_doi: 10.1136/ard-2024-225853
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: studies reporting diagnostic biomarkers for sJIA and/or AOSD
+  text: Studies reporting diagnostic biomarkers for systemic juvenile idiopathic arthritis (sJIA) and/or
+    adult-onset Still's disease (AOSD).
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: studies with data on accuracy
+  text: Studies reporting data on diagnostic accuracy (reporting receiver operating characteristic (ROC)
+    curve values, area under the ROC curve (AUC) and/or sensitivity and specificity).
   abstract_decidable: true
-- id: I3
-  kind: inclusion
-  text: reporting receiver operating characteristic (ROC) curve values
-  abstract_decidable: true
-- id: I4
-  kind: inclusion
-  text: reporting area under the ROC curve (AUC)
-  abstract_decidable: true
-- id: I5
-  kind: inclusion
-  text: reporting sensitivity and specificity
-  abstract_decidable: true
-- id: E1
-  kind: exclusion
-  text: no data on accuracy
-  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
-  I1: 1.0
+  I1: 0.5
   I2: 1.0
-  I3: 1.0
-  I4: 1.0
-  I5: 1.0
-  E1: 0.75
 source_text: Here we sought to include studies reporting diagnostic biomarkers for sJIA and/or AOSD. We
   included only studies with data on accuracy (ie, reporting receiver operating characteristic (ROC) curve
   values, area under the ROC curve (AUC) and/or sensitivity and specificity).

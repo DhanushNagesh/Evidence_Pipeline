@@ -1,60 +1,70 @@
 review_key: Cozim-Melges_2024
 review_doi: 10.1038/s44185-023-00034-2
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: English text
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: I2
   kind: inclusion
   text: published and peer-reviewed
-  abstract_decidable: true
+  abstract_decidable: false
+  role: required
 - id: I3
   kind: inclusion
   text: with discriminated agricultural practices
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
   text: with specific targeted species
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
   text: on a scale ranging from farm to landscape
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
   text: focused on the biodiversity of agroecosystems
   abstract_decidable: true
+  role: required
 - id: I7
   kind: inclusion
   text: sampled data from real life scenarios
   abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
   text: no methods to calculate statistical significance
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: laboratory studies
+  text: laboratory studies or Greenhouse Studies
   abstract_decidable: true
+  role: required
 - id: E3
-  kind: exclusion
-  text: Greenhouse Studies
-  abstract_decidable: true
-- id: E4
   kind: exclusion
   text: no explicit methodology and a varying control object (e.g. crops) or targeted species of the study
   abstract_decidable: true
-- id: E5
+  role: required
+- id: E4
   kind: exclusion
   text: no control group established or relatable to our reference
   abstract_decidable: true
-- id: E6
+  role: required
+- id: E5
   kind: exclusion
   text: no discrimination between practices impacts on surrogate species
   abstract_decidable: true
-not_decidable_because: {}
+  role: required
+not_decidable_because:
+  I1: language
+  I2: peer_review
 source_overlap:
   I1: 1.0
   I2: 1.0
@@ -68,7 +78,6 @@ source_overlap:
   E3: 1.0
   E4: 1.0
   E5: 1.0
-  E6: 1.0
 source_text: 'Criteria of inclusion: (I1) English text and; (I2) published and peer-reviewed and; (I3)
   with discriminated agricultural practices and; (I4) with specific targeted species and; (I5) on a scale
   ranging from farm to landscape and; (I6) focused on the biodiversity of agroecosystems and; (I7) sampled

@@ -1,14 +1,20 @@
 review_key: Bech_2019
 review_doi: 10.1136/annrheumdis-2019-215458
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Only studies providing evidence of higher level than the first recommendations and additional
-    knowledge about rheumatology nursing
+  text: providing evidence of higher level than the first recommendations
   abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: providing additional knowledge about rheumatology nursing
+  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
+  I2: 1.0
 source_text: Only studies providing evidence of higher level than the first recommendations and additional
   knowledge about rheumatology nursing, were considered.

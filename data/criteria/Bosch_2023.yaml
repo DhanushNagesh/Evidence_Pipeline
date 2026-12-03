@@ -1,85 +1,137 @@
 review_key: Bosch_2023
 review_doi: 10.1136/rmdopen-2023-003379
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Imaging techniques for LVV in (1) diagnostics, (2) monitoring, (3) outcome prediction and (4)
-    technical aspects that should be considered when using them
+  text: Studies of imaging techniques for large vessel vasculitis (LVV) in diagnostics
   abstract_decidable: true
+  role: any_of_1
 - id: I2
   kind: inclusion
-  text: Apart from the studies on imaging techniques included in the previous SLR (ultrasound, MRI, FDG-PET
-    and CT), studies on optical coherence tomography (OCT) and fluoresceine angiography (FA) were also
-    included in this review
+  text: Studies of imaging techniques for LVV in monitoring
   abstract_decidable: true
+  role: any_of_1
 - id: I3
   kind: inclusion
-  text: studies reporting the diagnostic value of these imaging techniques had recently been published
+  text: Studies of imaging techniques for LVV for outcome prediction
   abstract_decidable: true
+  role: any_of_1
 - id: I4
   kind: inclusion
-  text: The population of interest was adults (≥18 years) with suspected primary LVV (for diagnostic accuracy
-    studies) or with established primary LVV (for monitoring, prediction and technical aspects studies),
-    particularly GCA, TAK and isolated aortitis
+  text: Studies of imaging techniques for LVV addressing technical aspects to be considered when using
+    them
   abstract_decidable: true
+  role: any_of_1
 - id: I5
   kind: inclusion
-  text: For diagnostic studies, the intervention was the imaging findings (=index test) and the comparator
-    was either the clinical diagnosis or temporal artery biopsy (TAB) results (=reference standard)
+  text: 'Studies of the following imaging techniques: ultrasound, MRI, FDG-PET, CT, optical coherence
+    tomography (OCT) and fluorescein angiography (FA)'
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
-  text: The outcome was test performance, including sensitivity, specificity, positive likelihood ratio
-    (LR+) and negative LR (LR−)
+  text: Adults (≥18 years) with suspected primary LVV for diagnostic accuracy studies
   abstract_decidable: true
+  role: required
 - id: I7
   kind: inclusion
-  text: For monitoring studies, intervention and comparator were ‘performing imaging’ and ‘not performing
-    imaging’, respectively, and the outcome was disease activity
+  text: Adults (≥18 years) with established primary LVV for monitoring, prediction and technical aspects
+    studies
   abstract_decidable: true
+  role: required
 - id: I8
   kind: inclusion
-  text: For prediction studies, intervention and comparator were ‘positive imaging’ and ‘negative imaging’,
-    respectively, with a variety of outcomes such as disease complications, cumulative glucocorticoid
-    dose and disease activity
+  text: Particularly giant cell arteritis (GCA), Takayasu arteritis (TAK) and isolated aortitis (population
+    examples)
   abstract_decidable: true
+  role: note
 - id: I9
   kind: inclusion
-  text: Lastly, studies on technical aspects compared different imaging settings regarding ‘optimal results’
-    (not prespecified)
+  text: For diagnostic studies, imaging findings as the index test and clinical diagnosis or temporal
+    artery biopsy (TAB) as the reference standard
   abstract_decidable: true
+  role: note
 - id: I10
   kind: inclusion
-  text: These included prospective cohort studies involving >20 patients, with <50% lost to follow-up
+  text: For diagnostic studies, outcome reported as test performance (including sensitivity, specificity,
+    positive and negative likelihood ratios)
   abstract_decidable: true
+  role: note
+- id: I11
+  kind: inclusion
+  text: For monitoring studies, comparison of performing imaging versus not performing imaging with outcome
+    disease activity
+  abstract_decidable: true
+  role: note
+- id: I12
+  kind: inclusion
+  text: For prediction studies, comparison of positive imaging versus negative imaging with outcomes such
+    as disease complications, cumulative glucocorticoid dose and disease activity
+  abstract_decidable: true
+  role: note
+- id: I13
+  kind: inclusion
+  text: Studies on technical aspects comparing different imaging settings regarding optimal results
+  abstract_decidable: true
+  role: note
+- id: I14
+  kind: inclusion
+  text: Full research articles (excluding commentaries and letters)
+  abstract_decidable: true
+  role: required
+- id: I15
+  kind: inclusion
+  text: Prospective cohort studies involving more than 20 patients with less than 50% lost to follow-up
+  abstract_decidable: true
+  role: required
+- id: I16
+  kind: inclusion
+  text: Cross-sectional studies for diagnostic accuracy and for technical aspects only
+  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: Only full research articles (excluding commentaries and letters) were eligible
+  text: Commentaries
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: Cross-sectional studies were only included for studies of diagnostic accuracy and technical aspects
+  text: Letters
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: Case–control and retrospective studies were excluded
+  text: Case–control studies
   abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Retrospective studies
+  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
-  I1: 1.0
+  I1: 0.727
   I2: 1.0
   I3: 1.0
-  I4: 1.0
-  I5: 1.0
+  I4: 0.933
+  I5: 0.895
   I6: 1.0
   I7: 1.0
-  I8: 1.0
+  I8: 0.538
   I9: 1.0
-  I10: 1.0
+  I10: 0.875
+  I11: 0.867
+  I12: 0.909
+  I13: 0.909
+  I14: 1.0
+  I15: 0.75
+  I16: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0
+  E4: 1.0
 source_text: 'They comprised the use of different imaging techniques for LVV in (1) diagnostics, (2) monitoring,
   (3) outcome prediction and (4) technical aspects that should be considered when using them (online supplemental
   tables S1a–d). Apart from the studies on imaging techniques included in the previous SLR (ultrasound,

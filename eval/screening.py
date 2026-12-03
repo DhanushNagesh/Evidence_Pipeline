@@ -390,6 +390,9 @@ def run_dev(confirm_spend: bool, freeze: bool, strategies: list[str]) -> dict:
             prompt_name=name,
             prompt_version=version,
             criteria_prompt_version=cr.PROMPT_VERSION,
+            criteria_model=cr.CRITERIA_MODEL["model"],
+            criteria_reasoning_effort=cr.CRITERIA_MODEL["reasoning_effort"],
+            criteria_max_output_tokens=cr.CRITERIA_MODEL["max_output_tokens"],
             few_shot_seed=SEED if chosen == "few_shot" else None,
         ).model_dump()
         write_cascade(cascade)
@@ -418,7 +421,12 @@ def run_test(final: bool, confirm_spend: bool) -> dict:
     settings = {"model": sc.model, "reasoning_effort": sc.reasoning_effort}
     n_records = sum(len(p) for p in pools.values())
     print(f"{len(reviews)} test reviews, {n_records} records")
-    with open_provider("criteria_parse:test", **settings) as provider:
+    crit_settings = {
+        "model": sc.criteria_model,
+        "reasoning_effort": sc.criteria_reasoning_effort,
+        "max_output_tokens": sc.criteria_max_output_tokens,
+    }
+    with open_provider("criteria_parse:test", **crit_settings) as provider:
         # One estimate for the whole run: the criteria parses plus one call per test record,
         # at dev's measured mean tokens per call for the frozen strategy.
         est_records = provider.prices.estimate(
@@ -428,7 +436,11 @@ def run_test(final: bool, confirm_spend: bool) -> dict:
             dev_usage["mean_billed_output_tokens"],
             provider.tier,
         )
-        est_crit = provider.prices.estimate(sc.model, len(reviews), 1300, 600, provider.tier)
+        # Criteria parses: dev's measured gpt-5-mini mean was about 1.2K input and 850 billed
+        # output tokens per review; 1600 and 1500 err high.
+        est_crit = provider.prices.estimate(
+            sc.criteria_model, len(reviews), 1600, 1500, provider.tier
+        )
         print(
             f"{sc.model}: {n_records} screening calls at dev's measured mean "
             f"{dev_usage['mean_input_tokens']} input and {dev_usage['mean_billed_output_tokens']} "

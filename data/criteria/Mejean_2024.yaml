@@ -1,36 +1,43 @@
 review_key: Mejean_2024
 review_doi: 10.1088/1748-9326/ad376e
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: E1
   kind: exclusion
   text: literature review, meta-analysis of existing papers, or purely theoretical paper
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
   text: absence of a mention of distribution issues
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
   text: absence of sentence linking climate change to the frequency or intensity of the studied physical
     manifestation of climate change
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
   text: paper centered on adaptation
   abstract_decidable: true
+  role: required
 - id: E5
   kind: exclusion
   text: paper centered on mitigation
   abstract_decidable: true
+  role: required
 - id: E6
   kind: exclusion
   text: inequality treated as a driver of another variable of interest, not as an outcome
   abstract_decidable: true
+  role: required
 - id: E7
   kind: exclusion
   text: focus on energy poverty only
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   E1: 1.0

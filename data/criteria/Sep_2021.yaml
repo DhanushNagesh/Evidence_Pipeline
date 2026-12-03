@@ -1,50 +1,60 @@
 review_key: Sep_2021
 review_doi: 10.1371/journal.pone.0249102
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: original article in the English language
   abstract_decidable: false
+  role: required
 - id: I2
   kind: inclusion
   text: OIC task
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
   text: rodents
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
   text: control animals (no treatment, saline injection, or sham operation)
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
-  text: report the sample size and (the data to calculate) the DR-with the corresponding standard error-
+  text: report the sample size and the data to calculate the DR with the corresponding standard error
     to be included in the meta-analysis
   abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: genetic modification was not an exclusion criterium
+  abstract_decidable: true
+  role: note
 - id: E1
   kind: exclusion
   text: no primary literature in English
   abstract_decidable: false
+  role: required
 - id: E2
   kind: exclusion
   text: other measures of context-dependent memory, like modified versions of the OIC task (e.g. combinations
     of context and location measures, context-dependent memory based on odors, classical fear conditioning
     or operant conditioning paradigms)
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
   text: non-rodent species
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
   text: no control group tested
   abstract_decidable: true
-- id: E5
-  kind: exclusion
-  text: genetic modification was not an exclusion criterium
-  abstract_decidable: true
+  role: required
 not_decidable_because:
   I1: language
   E1: language
@@ -54,11 +64,11 @@ source_overlap:
   I3: 1.0
   I4: 1.0
   I5: 1.0
+  I6: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0
   E4: 1.0
-  E5: 1.0
 source_text: 'Inclusion criteria for the systematic review were: (1) original article in the English language,
   (2) OIC task, (3) rodents, (4) control animals (no treatment, saline injection, or sham operation).
   Studies had to comply with the inclusion criteria above and report the sample size and (the data to

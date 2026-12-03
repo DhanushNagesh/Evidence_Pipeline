@@ -1,37 +1,41 @@
 review_key: Verdugo-Castro_2022
 review_doi: 10.1016/j.heliyon.2022.e10300
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: 'Population: Gender gap in the STEM sector'
+  text: Study addresses the gender gap in the STEM sector
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: 'Intervention: Studies conducted, and proposals related to the gender gap in the STEM education
-    sector'
+  text: Study is a study conducted, or a proposal, related to the gender gap in the STEM education sector
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
-  text: 'Outcomes: Results of studies conducted in relation to the gender gap in the STEM education sector'
+  text: No comparison
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: 'Context: Students integrated in the European educational field, especially in the STEM sector,
-    with a special focus on EQF levels 5, 6, 7, and 8 (European Qualifications Framework for Lifelong
-    Learning)'
+  text: Study reports results of studies conducted in relation to the gender gap in the STEM education
+    sector
   abstract_decidable: true
-- id: E1
-  kind: exclusion
-  text: 'Comparison: No comparison'
+  role: required
+- id: I5
+  kind: inclusion
+  text: Students integrated in the European educational field, especially in the STEM sector, with a special
+    focus on EQF levels 5, 6, 7, and 8 (European Qualifications Framework for Lifelong Learning)
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
-  I1: 1.0
-  I2: 1.0
+  I1: 0.778
+  I2: 0.722
   I3: 1.0
-  I4: 1.0
-  E1: 1.0
+  I4: 0.882
+  I5: 1.0
 source_text: '•
 
   Population: Gender gap in the STEM sector.

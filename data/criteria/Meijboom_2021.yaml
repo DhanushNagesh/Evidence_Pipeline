@@ -1,44 +1,67 @@
 review_key: Meijboom_2021
 review_doi: 10.1007/s40259-021-00508-4
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: Only original research articles were included.
-  abstract_decidable: false
+  abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: study involved transitioning from a TNFα inhibitor originator to a biosimilar (including etanercept,
+  text: Study involved transitioning from a TNFα inhibitor originator to a biosimilar (including etanercept,
     infliximab, and adalimumab)
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
-  text: the number of patients who retransitioned was reported or could be calculated
+  text: The number of patients who retransitioned was reported or could be calculated
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: the article was an original research article published in a peer-reviewed journal
-  abstract_decidable: true
+  text: The article was an original research article published in a peer-reviewed journal
+  abstract_decidable: false
+  role: required
 - id: I5
   kind: inclusion
-  text: the article included baseline characteristics of the patients who transitioned
+  text: The article included baseline characteristics of the patients who transitioned
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
-  text: the article was written in English
-  abstract_decidable: true
+  text: The article was written in English
+  abstract_decidable: false
+  role: required
 - id: I7
   kind: inclusion
-  text: the full-text version of the article could be obtained
+  text: The full-text version of the article could be obtained
   abstract_decidable: false
+  role: required
 - id: E1
   kind: exclusion
-  text: Congress abstracts, reviews, editorials, and other opinion articles were excluded.
-  abstract_decidable: false
+  text: Congress abstracts
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Reviews
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Editorials
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Other opinion articles
+  abstract_decidable: true
+  role: required
 not_decidable_because:
-  I1: publication_date
+  I4: peer_review
+  I6: language
   I7: full_text_availability
-  E1: publication_date
 source_overlap:
   I1: 1.0
   I2: 1.0
@@ -48,6 +71,9 @@ source_overlap:
   I6: 1.0
   I7: 1.0
   E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
 source_text: "Only original research articles were included. Congress abstracts, reviews, editorials,\
   \ and other opinion articles were excluded. \n\nArticles were included if they met the following criteria:\
   \ (1) study involved transitioning from a TNFα inhibitor (including etanercept, infliximab, and adalimumab)\

@@ -1,52 +1,73 @@
 review_key: Giesen_2021
 review_doi: 10.29011/26889501.101265
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Original research articles written in English or Dutch
-  abstract_decidable: false
+  text: Original research articles
+  abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: published in peer journals in or after 2010
+  text: Written in English or Dutch
   abstract_decidable: false
+  role: required
 - id: I3
   kind: inclusion
-  text: data could be compared with a control or baseline measure, such as randomised controlled trials,
-    controlled before-and-after studies or interrupted time series methods
-  abstract_decidable: true
+  text: Published in peer journals
+  abstract_decidable: false
+  role: required
 - id: I4
   kind: inclusion
-  text: interventions of a Western origin
-  abstract_decidable: true
+  text: Published in or after 2010
+  abstract_decidable: false
+  role: required
 - id: I5
   kind: inclusion
-  text: focused on pain care performed by a nurse
+  text: Data could be compared with a control or baseline measure (such as randomised controlled trials,
+    controlled before-and-after studies or interrupted time series methods)
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
-  text: include adult patients >18 years
+  text: Include interventions of a Western origin
   abstract_decidable: true
+  role: required
 - id: I7
   kind: inclusion
-  text: studies conducted in a hospital or community care setting or contain an intervention transferable
-    to these settings
+  text: Focused on pain care performed by a nurse
   abstract_decidable: true
+  role: required
 - id: I8
   kind: inclusion
-  text: intervention executed in an Organisation for Economic Co-operation and Development country
+  text: Include adult patients >18 years
   abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: Conducted in a hospital or community care setting
+  abstract_decidable: true
+  role: any_of_1
+- id: I10
+  kind: inclusion
+  text: Contain an intervention transferable to hospital or community care settings and executed in an
+    Organisation for Economic Co-operation and Development country
+  abstract_decidable: true
+  role: any_of_1
 - id: E1
   kind: exclusion
-  text: studies involving women in labour or breastfeeding
+  text: Studies involving women in labour or breastfeeding
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: studies involving Chinese, alternative or non-Western interventions
+  text: Chinese, alternative or non-Western interventions
   abstract_decidable: true
+  role: required
 not_decidable_because:
-  I1: language
-  I2: publication_date
+  I2: language
+  I3: peer_review
+  I4: publication_date
 source_overlap:
   I1: 1.0
   I2: 1.0
@@ -56,6 +77,8 @@ source_overlap:
   I6: 1.0
   I7: 1.0
   I8: 1.0
+  I9: 1.0
+  I10: 1.0
   E1: 1.0
   E2: 1.0
 source_text: Original research articles written in English or Dutch, published in peer journals in or

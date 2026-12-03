@@ -29,6 +29,10 @@ models:
     provider: openai
     standard: {input: 0.05, output: 0.40}
     batch: {input: 0.025, output: 0.20}
+  gpt-5-mini:
+    provider: openai
+    standard: {input: 0.25, output: 2.00}
+    batch: {input: 0.125, output: 1.00}
   gpt-6-luna:
     provider: openai
     standard: {input: 0.10, output: 0.50}

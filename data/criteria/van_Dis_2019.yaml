@@ -1,51 +1,118 @@
 review_key: van_Dis_2019
 review_doi: 10.1001/jamapsychiatry.2019.3986
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Randomized clinical trials were included that examined effects of CBT (i.e., any therapy with
-    cognitive restructuring and/or a behavioral therapy, such as exposure, as core component), including
-    third generation CBTs (i.e., acceptance and commitment therapy and metacognitive therapy), at least
-    1 month after treatment completion, in an individual, group, or internet treatment format.
+  text: Randomized clinical trials
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: Comparison groups included care as usual (i.e., anything patients would normally receive as long
-    as it was not a structured type of psychotherapy, such as primary care at medical centers or case
-    management with educational groups), relaxation, psychoeducation, pill placebo, supportive therapy,
-    or waiting list.
+  text: CBT defined as any therapy with cognitive restructuring and/or a behavioral therapy, such as exposure,
+    as core component, including third generation CBTs (ie, acceptance and commitment therapy and metacognitive
+    therapy)
   abstract_decidable: true
+  role: note
 - id: I3
   kind: inclusion
-  text: Studies were included if they tested adult patients (or samples consisting mostly of adults but
-    also some adolescents aged ≥16 years) who received a diagnosis of GAD, PD, SAD, specific phobia, PTSD,
-    or OCD based on results of a structured diagnostic interview.
+  text: Examined effects of CBT at least 1 month after treatment completion
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: English language articles only
-  abstract_decidable: false
+  text: Treatment delivered in an individual, group, or internet treatment format
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Care as usual (anything patients would normally receive as long as it was not a structured type
+    of psychotherapy, such as primary care at medical centers or case management with educational groups)
+  abstract_decidable: true
+  role: any_of_1
+- id: I6
+  kind: inclusion
+  text: Relaxation
+  abstract_decidable: true
+  role: any_of_1
+- id: I7
+  kind: inclusion
+  text: Psychoeducation
+  abstract_decidable: true
+  role: any_of_1
+- id: I8
+  kind: inclusion
+  text: Pill placebo
+  abstract_decidable: true
+  role: any_of_1
+- id: I9
+  kind: inclusion
+  text: Supportive therapy
+  abstract_decidable: true
+  role: any_of_1
+- id: I10
+  kind: inclusion
+  text: Waiting list
+  abstract_decidable: true
+  role: any_of_1
+- id: I11
+  kind: inclusion
+  text: Tested adult patients or samples consisting mostly of adults but also some adolescents aged ≥16
+    years who received a diagnosis of GAD, PD, SAD, specific phobia, PTSD, or OCD based on results of
+    a structured diagnostic interview
+  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: Studies were excluded if they did not use CBT (e.g., applied relaxation, eye movement desensitization
-    and reprocessing, or interpersonal therapy) or did not report symptoms separately for each disorder.
+  text: Did not use CBT (eg, applied relaxation, eye movement desensitization and reprocessing, or interpersonal
+    therapy)
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: 'To reduce clinical heterogeneity, studies were also excluded if they had done any of the following:
-    (1) used self-guided therapy without any guidance, (2) used CBT combined with medication or pill placebo,
-    or (3) tested inpatients.'
+  text: Did not report symptoms separately for each disorder
   abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Used self-guided therapy without any guidance
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Used CBT combined with medication or pill placebo
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Tested inpatients
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: English language articles only
+  abstract_decidable: false
+  role: required
 not_decidable_because:
-  I4: language
+  E6: language
 source_overlap:
-  I1: 0.929
-  I2: 0.957
+  I1: 1.0
+  I2: 0.968
   I3: 1.0
-  I4: 1.0
-  E1: 0.933
+  I4: 0.9
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  E1: 1.0
   E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
 source_text: 'Randomized clinical trials were included that examined effects of CBT(ie, any therapy with
   cognitive restructuring and/or a behavioral therapy, such as exposure, as core component), including
   third generation CBTs (ie, acceptance and commitment therapy and metacognitive therapy), at least 1

@@ -1,34 +1,45 @@
 review_key: van_de_Schoot_2025
 review_doi: 10.1080/20008066.2025.2546214
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: PTSS is measured at a minimum of three time points
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: PTSS is assessed following a traumatic event
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
   text: PTSS is evaluated using a validated scale
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
   text: LGMM is applied to PTSS data
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
-  text: population-based/cohort studies, in addition to clinical studies, are included
+  text: population-based/cohort studies
   abstract_decidable: true
+  role: any_of_1
+- id: I6
+  kind: inclusion
+  text: clinical studies
+  abstract_decidable: true
+  role: any_of_1
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
   I2: 1.0
   I3: 1.0
   I4: 1.0
-  I5: 0.909
+  I5: 1.0
+  I6: 1.0
 source_text: 'The eligibility criteria for this study mirror those from the 2016 systematic review: PTSS
   is measured at a minimum of three time points; PTSS is assessed following a traumatic event; PTSS is
   evaluated using a validated scale; LGMM is applied to PTSS data. In addition to population-based/cohort

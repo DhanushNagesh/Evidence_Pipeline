@@ -1,37 +1,202 @@
 review_key: Bindoli_2024a
 review_doi: 10.1136/ard-2024-225854
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
   text: patients with sJIA and AOSD
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: 'Interventions considered were: (1) GCs (prednisone, methylprednisolone and dexamethasone); (2)
-    NSAIDs; (3) csDMARDs: MTX, CsA, leflunomide (LEF), azathioprine (AZA), sulfasalazine (SSZ) and hydroxychloroquine
-    (HCQ); (4) bDMARDs: anakinra (ANK), canakinumab (CAM), rilonacept (RIL), tocilizumab (TCZ), sarilumab,
-    siltuximab, etanercept (ETA), adalimumab (ADA), infliximab (IFX), secukinumab, ixekizumab, certolizumab
-    pegol and golimumab; (5) targeted synthetic (ts) DMARDs: Janus-Kinases inhibitors (JAKi): ruxolitinib
-    (RUX), tofacitinib (TOF), baricitinib (BAR), filgotinib and upadacitinib; (6) intravenous immunoglobulins
-    (IVIGs); (7) colchicine; (8) thalidomide; (9) IL-18 binding protein (BP): tadekinig-alpha; (10) emapalumab;
-    and (11) etoposide (VP-16). All doses, formulations, regimens (eg, on-demand or continuous), duration
-    and any combination were evaluated.'
+  text: glucocorticoids (prednisone, methylprednisolone, dexamethasone)
   abstract_decidable: true
+  role: any_of_1
 - id: I3
   kind: inclusion
-  text: Comparators were defined as any other active drug or placebo
+  text: NSAIDs
   abstract_decidable: true
+  role: any_of_1
 - id: I4
   kind: inclusion
-  text: The outcomes of interest were all relevant efficacy information
+  text: methotrexate (MTX)
   abstract_decidable: true
+  role: any_of_1
+- id: I5
+  kind: inclusion
+  text: cyclosporine A (CsA)
+  abstract_decidable: true
+  role: any_of_1
+- id: I6
+  kind: inclusion
+  text: leflunomide (LEF)
+  abstract_decidable: true
+  role: any_of_1
+- id: I7
+  kind: inclusion
+  text: azathioprine (AZA)
+  abstract_decidable: true
+  role: any_of_1
+- id: I8
+  kind: inclusion
+  text: sulfasalazine (SSZ)
+  abstract_decidable: true
+  role: any_of_1
+- id: I9
+  kind: inclusion
+  text: hydroxychloroquine (HCQ)
+  abstract_decidable: true
+  role: any_of_1
+- id: I10
+  kind: inclusion
+  text: anakinra (ANK)
+  abstract_decidable: true
+  role: any_of_1
+- id: I11
+  kind: inclusion
+  text: canakinumab (CAM)
+  abstract_decidable: true
+  role: any_of_1
+- id: I12
+  kind: inclusion
+  text: rilonacept (RIL)
+  abstract_decidable: true
+  role: any_of_1
+- id: I13
+  kind: inclusion
+  text: tocilizumab (TCZ)
+  abstract_decidable: true
+  role: any_of_1
+- id: I14
+  kind: inclusion
+  text: sarilumab
+  abstract_decidable: true
+  role: any_of_1
+- id: I15
+  kind: inclusion
+  text: siltuximab
+  abstract_decidable: true
+  role: any_of_1
+- id: I16
+  kind: inclusion
+  text: etanercept (ETA)
+  abstract_decidable: true
+  role: any_of_1
+- id: I17
+  kind: inclusion
+  text: adalimumab (ADA)
+  abstract_decidable: true
+  role: any_of_1
+- id: I18
+  kind: inclusion
+  text: infliximab (IFX)
+  abstract_decidable: true
+  role: any_of_1
+- id: I19
+  kind: inclusion
+  text: secukinumab
+  abstract_decidable: true
+  role: any_of_1
+- id: I20
+  kind: inclusion
+  text: ixekizumab
+  abstract_decidable: true
+  role: any_of_1
+- id: I21
+  kind: inclusion
+  text: certolizumab pegol
+  abstract_decidable: true
+  role: any_of_1
+- id: I22
+  kind: inclusion
+  text: golimumab
+  abstract_decidable: true
+  role: any_of_1
+- id: I23
+  kind: inclusion
+  text: Janus-Kinases inhibitors (ruxolitinib, tofacitinib, baricitinib, filgotinib, upadacitinib)
+  abstract_decidable: true
+  role: any_of_1
+- id: I24
+  kind: inclusion
+  text: intravenous immunoglobulins (IVIGs)
+  abstract_decidable: true
+  role: any_of_1
+- id: I25
+  kind: inclusion
+  text: colchicine
+  abstract_decidable: true
+  role: any_of_1
+- id: I26
+  kind: inclusion
+  text: thalidomide
+  abstract_decidable: true
+  role: any_of_1
+- id: I27
+  kind: inclusion
+  text: IL-18 binding protein (tadekinig-alpha)
+  abstract_decidable: true
+  role: any_of_1
+- id: I28
+  kind: inclusion
+  text: emapalumab
+  abstract_decidable: true
+  role: any_of_1
+- id: I29
+  kind: inclusion
+  text: etoposide (VP-16)
+  abstract_decidable: true
+  role: any_of_1
+- id: I30
+  kind: inclusion
+  text: any other active drug or placebo as comparator
+  abstract_decidable: true
+  role: required
+- id: I31
+  kind: inclusion
+  text: all relevant efficacy information as outcomes of interest
+  abstract_decidable: true
+  role: required
+- id: I32
+  kind: inclusion
+  text: All doses, formulations, regimens (eg, on-demand or continuous), duration and any combination
+    were evaluated
+  abstract_decidable: true
+  role: note
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
-  I2: 1.0
+  I2: 0.75
   I3: 1.0
-  I4: 1.0
+  I4: 0.5
+  I5: 0.333
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  I12: 1.0
+  I13: 1.0
+  I14: 1.0
+  I15: 1.0
+  I16: 1.0
+  I17: 1.0
+  I18: 1.0
+  I19: 1.0
+  I20: 1.0
+  I21: 1.0
+  I22: 1.0
+  I23: 1.0
+  I24: 1.0
+  I25: 1.0
+  I26: 1.0
+  I27: 1.0
+  I28: 1.0
+  I29: 1.0
+  I30: 0.875
+  I31: 1.0
+  I32: 1.0
 source_text: 'For treatment in Still''s disease, the included population were patients with sJIA and AOSD.
   Interventions considered were: (1) GCs (prednisone, methylprednisolone and dexamethasone); (2) NSAIDs;
   (3) csDMARDs: MTX, CsA, leflunomide (LEF), azathioprine (AZA), sulfasalazine (SSZ) and hydroxychloroquine

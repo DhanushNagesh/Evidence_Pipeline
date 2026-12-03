@@ -1,35 +1,53 @@
 review_key: Filges_2022
 review_doi: 10.1002/cl2.1210
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: The intervention was service learning which can be described as a curriculum-based community service
-    that integrates classroom instruction with community service activities.
+  text: The intervention was service learning
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: Primary focus on measures of academic success and NEET status.
+  text: Service learning can be described as a curriculum-based community service that integrates classroom
+    instruction (such as classroom discussions, presentations, or directed writing) with community service
+    activities
   abstract_decidable: true
+  role: note
 - id: I3
   kind: inclusion
-  text: Secondary focus on measures of personal and social skills, and risk behaviour (such as drug and
-    alcohol use, violent behaviour, sexual risk taking).
+  text: Children in primary and secondary education (grades kindergarten to 12) in general education
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: All study designs that used a well-defined control group were eligible for inclusion.
+  text: Measures of academic success and NEET status
   abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Measures of personal and social skills, and risk behaviour (such as drug and alcohol use, violent
+    behaviour, sexual risk taking)
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: All study designs that used a well-defined control group
+  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: Studies that utilised qualitative approaches were not included.
+  text: Studies that utilised qualitative approaches
   abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
   I2: 1.0
   I3: 1.0
   I4: 1.0
+  I5: 1.0
+  I6: 1.0
   E1: 1.0
 source_text: The intervention was service learning which can be described as a curriculum-based community
   service that integrates classroom instruction (such as classroom discussions, presentations, or directed

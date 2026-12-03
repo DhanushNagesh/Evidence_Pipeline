@@ -27,7 +27,12 @@ from evidence.schemas import Criterion, Review
 
 CRITERIA_DIR = PROJECT_ROOT / "data" / "criteria"
 PROMPT_NAME = "criteria_parse"
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
+# Criteria parsing runs once per review, so it can afford a stronger model than the per-record
+# screener (D48).
+# The output cap is higher than the screener's: reasoning tokens count against it, and Bosch_2023's
+# reply was cut off at 2,048 (1,216 visible + 832 reasoning tokens).
+CRITERIA_MODEL = {"model": "gpt-5-mini", "reasoning_effort": "low", "max_output_tokens": 8192}
 
 Reason = Literal[
     "decidable",
@@ -39,16 +44,22 @@ Reason = Literal[
 ]
 
 
+Role = Literal["required", "any_of_1", "any_of_2", "any_of_3", "note"]
+
+
 class ParsedCriterion(BaseModel):
     """v2 of the prompt dropped v1's separate `abstract_decidable` boolean: the model set it to true
-    while naming a not-decidable reason (3 of the first 72 train replies). It is now derived from
-    the reason, so the two cannot disagree."""
+    while naming a not-decidable reason (4 of 91 train replies). It is now derived from the reason,
+    so the two cannot disagree. v3 added `role`, after the dev spot-check found alternative
+    inclusion criteria and definitions parsed as if each had to hold (D48). Roles are one field,
+    not a role plus a group number, for the same reason."""
 
     model_config = ConfigDict(extra="forbid")
 
     kind: Literal["inclusion", "exclusion"]
     text: str
     not_decidable_because: Reason
+    role: Role
 
     @property
     def abstract_decidable(self) -> bool:
@@ -67,8 +78,8 @@ def check_parse(parse: CriteriaParse) -> None:
     for i, c in enumerate(parse.criteria):
         if not c.text.strip():
             raise ValueError(f"criterion {i} has empty text")
-    if not any(c.abstract_decidable for c in parse.criteria):
-        raise ValueError("no criterion is decidable from an abstract")
+    if not any(c.abstract_decidable and c.role != "note" for c in parse.criteria):
+        raise ValueError("no criterion is both a condition and decidable from an abstract")
 
 
 class ReviewCriteria(BaseModel):
@@ -85,7 +96,12 @@ class ReviewCriteria(BaseModel):
     source_text: str
 
     def decidable(self) -> list[Criterion]:
-        return [c for c in self.criteria if c.abstract_decidable]
+        """Criteria the screener gives a verdict on: decidable from an abstract and not a note."""
+        return [c for c in self.criteria if c.abstract_decidable and c.role != "note"]
+
+    def notes(self) -> list[Criterion]:
+        """Notes shown to the screener as context (decidable ones only; the rest are full text)."""
+        return [c for c in self.criteria if c.abstract_decidable and c.role == "note"]
 
 
 _WORD = re.compile(r"\w+", re.UNICODE)
@@ -112,6 +128,10 @@ def assign_ids(parse: CriteriaParse) -> list[tuple[Criterion, Reason]]:
                     kind=c.kind,
                     text=c.text.strip(),
                     abstract_decidable=c.abstract_decidable,
+                    # An exclusion "alternative" acts like a required exclusion: any one excludes.
+                    role="required"
+                    if c.kind == "exclusion" and c.role.startswith("any_of")
+                    else c.role,
                 ),
                 c.not_decidable_because,
             )
@@ -173,14 +193,21 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--split", choices=["train", "dev"], required=True)
     parser.add_argument("--confirm-spend", action="store_true")
+    parser.add_argument("--model", default=CRITERIA_MODEL["model"])
+    parser.add_argument("--reasoning-effort", default=CRITERIA_MODEL["reasoning_effort"])
     args = parser.parse_args(argv)
 
     reviews = load_reviews(args.split)
-    with open_provider(f"criteria_parse:{args.split}") as provider:
+    settings = {
+        **CRITERIA_MODEL,
+        "model": args.model,
+        "reasoning_effort": args.reasoning_effort or None,
+    }
+    with open_provider(f"criteria_parse:{args.split}", **settings) as provider:
         requests = [
             (PROMPT_NAME, PROMPT_VERSION, prompt_variables(r), CriteriaParse) for r in reviews
         ]
-        spend_gate(provider, requests, output_tokens=600, confirm_spend=args.confirm_spend)
+        spend_gate(provider, requests, output_tokens=1500, confirm_spend=args.confirm_spend)
         failures = []
         for review in reviews:
             try:

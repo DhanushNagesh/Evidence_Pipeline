@@ -1,63 +1,94 @@
 review_key: Ramiro_2015
 review_doi: 10.1136/annrheumdis-2015-208466
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Adults (≥18 years old) with a clinical diagnosis of PsA
+  text: Patients were defined as adults (≥18 years old) with a clinical diagnosis of psoriatic arthritis
+    (PsA).
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
   text: 'Intervention: any disease modifying antirheumatic drug (DMARD), either biological (bDMARD) or
-    synthetic (sDMARD), including conventional (csDMARD) and targeted (tsDMARD) sDMARDs; systemic glucocorticoids;
-    non-steroidal anti-inflammatory drugs (NSAIDs) or any combination of them'
+    synthetic (sDMARD); systemic glucocorticoids; non-steroidal anti-inflammatory drugs (NSAIDs); or any
+    combination of them.'
   abstract_decidable: true
+  role: required
 - id: I3
   kind: inclusion
   text: 'The following bDMARDs were included: anakinra, infliximab, etanercept, adalimumab, rituximab,
-    abatacept, tocilizumab, golimumab, certolizumab pegol, ustekinumab (UST), secukinumab (SEC), brodalumab,
-    ixekizumab, in all formulations, and duration, as well as biosimilars if data were available'
+    abatacept, tocilizumab, golimumab, certolizumab pegol, ustekinumab, secukinumab, brodalumab, ixekizumab,
+    in all formulations and durations, and biosimilars if data were available.'
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: 'Similarly, all sDMARDs were considered, including csDMARDs previously analysed in PsA: methotrexate
-    (MTX), leflunomide, hydroxychloroquine, sulfasalazine, gold/auranofin, azathioprine, chlorambucil,
-    chloroquine, ciclosporine, cyclophosphamide, mycophenolate, minocycline or penicillamine, but also
-    the tsDMARDs apremilast (APR) and tofacitinib'
+  text: All sDMARDs were considered, including conventional csDMARDs (methotrexate, leflunomide, hydroxychloroquine,
+    sulfasalazine, gold/auranofin, azathioprine, chlorambucil, chloroquine, ciclosporine, cyclophosphamide,
+    mycophenolate, minocycline, penicillamine) and targeted tsDMARDs (apremilast, tofacitinib).
   abstract_decidable: true
+  role: required
 - id: I5
   kind: inclusion
-  text: 'Comparator: any bDMARD, sDMARD, glucocorticoid, NSAID, combination of any of these or placebo
-    (PBO)'
+  text: 'Comparator: any bDMARD, sDMARD, glucocorticoid, NSAID, combination of any of these, or placebo.'
   abstract_decidable: true
+  role: required
 - id: I6
   kind: inclusion
-  text: 'Outcomes: efficacy and safety; focus on ACR20 as primary efficacy outcome; safety primary outcome:
-    withdrawals due to adverse events (AEs); secondary efficacy outcomes include ACR50, ACR70, PASI50–70–90,
-    PsARC, EULAR good/moderate response, 28-joint count DAS components, minimum disease activity, improvement
-    in functional disability, enthesitis, dactylitis, nail involvement, absenteeism, work productivity,
-    cost-efficacy, structural damage; secondary safety outcomes include SAEs, serious infections, tuberculosis,
-    candidiasis, malignancies, skin exacerbation and demyelinating disease'
+  text: 'Outcomes: efficacy and safety were considered; primary efficacy focused on ACR20 and primary
+    safety on withdrawals due to adverse events (AEs).'
   abstract_decidable: true
+  role: note
 - id: I7
   kind: inclusion
-  text: 'Study design: randomized controlled trials (RCTs)'
+  text: Secondary efficacy outcomes considered included ACR50, ACR70, PASI50–70–90, PsARC, EULAR response,
+    28-joint count DAS components (including SJC, tender joint count, patient's global assessment, ESR
+    or CRP), minimum disease activity state, functional disability, enthesitis, dactylitis, nail involvement,
+    absenteeism, work productivity, cost-efficacy and structural damage.
   abstract_decidable: true
+  role: note
 - id: I8
   kind: inclusion
-  text: 'Time restriction: only RCTs published after 2010, including phase III or IV (including long-term
-    extensions) as well as strategy trials'
+  text: Secondary safety outcomes considered included serious adverse events (SAEs), serious infections,
+    tuberculosis, candidiasis, malignancies, skin exacerbation and demyelinating disease.
   abstract_decidable: true
-not_decidable_because: {}
+  role: note
+- id: I9
+  kind: inclusion
+  text: Only randomized controlled trials (RCTs) were included.
+  abstract_decidable: true
+  role: required
+- id: I10
+  kind: inclusion
+  text: Included RCTs were phase III or phase IV trials, including long-term extensions.
+  abstract_decidable: true
+  role: required
+- id: I11
+  kind: inclusion
+  text: Strategy trials were included.
+  abstract_decidable: true
+  role: required
+- id: I12
+  kind: inclusion
+  text: Only RCTs published after 2010 were included.
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  I12: publication_date
 source_overlap:
-  I1: 1.0
+  I1: 0.875
   I2: 1.0
-  I3: 1.0
+  I3: 0.967
   I4: 1.0
   I5: 1.0
-  I6: 0.944
-  I7: 0.333
-  I8: 0.905
+  I6: 0.952
+  I7: 0.917
+  I8: 1.0
+  I9: 0.714
+  I10: 1.0
+  I11: 1.0
+  I12: 1.0
 source_text: 'Patients were defined as adults (≥18 years old) with a clinical diagnosis of PsA. The intervention
   was defined as any disease modifying antirheumatic drug (DMARD), either biological (bDMARD) or synthetic
   (sDMARD), the latter in turn including conventional (csDMARD) and targeted (tsDMARD) sDMARDs;10 systemic

@@ -1,26 +1,60 @@
 review_key: de_Matteis_2024a
 review_doi: 10.1136/ard-2024-225853
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Patients with sJIA had to meet the ILAR criteria or at least one of the earlier historical classification
-    criteria (ACR 1972 criteria or Durban's first revision of ILAR criteria), or the PRINTO criteria.
+  text: Patients with sJIA had to meet the International League of Associations for Rheumatology (ILAR)
+    criteria
   abstract_decidable: true
+  role: any_of_1
 - id: I2
   kind: inclusion
-  text: Patients with AOSD had to meet Yamaguchi, Fautrel, or Medsger and Christy classification criteria.
+  text: Patients with sJIA had to meet the American College of Rheumatology (ACR) 1972 criteria
   abstract_decidable: true
+  role: any_of_1
 - id: I3
   kind: inclusion
-  text: We also retained studies that used criteria for at least one of the above-mentioned classifications,
-    but the final diagnosis was from the physician.
+  text: Patients with sJIA had to meet Durban's first revision of ILAR criteria
   abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: Patients with sJIA had to meet the Paediatric Rheumatology INternational Trials Organisation (PRINTO)
+    criteria
+  abstract_decidable: true
+  role: any_of_1
+- id: I5
+  kind: inclusion
+  text: Patients with AOSD had to meet Yamaguchi classification criteria
+  abstract_decidable: true
+  role: any_of_2
+- id: I6
+  kind: inclusion
+  text: Patients with AOSD had to meet Fautrel classification criteria
+  abstract_decidable: true
+  role: any_of_2
+- id: I7
+  kind: inclusion
+  text: Patients with AOSD had to meet Medsger and Christy classification criteria
+  abstract_decidable: true
+  role: any_of_2
+- id: I8
+  kind: inclusion
+  text: Studies that used criteria for at least one of the above-mentioned classifications, but the final
+    diagnosis was from the physician
+  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
-  I2: 0.929
+  I2: 1.0
   I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 0.909
+  I8: 1.0
 source_text: To be included, patients with sJIA had to meet the International League of Associations for
   Rheumatology (ILAR) criteria15 or at least one of the earlier historical classification criteria (American
   College of Rheumatology (ACR) 1972 criteria16 or Durban's first revision of ILAR criteria17), or the

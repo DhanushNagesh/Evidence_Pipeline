@@ -1,45 +1,106 @@
 review_key: Kerschbaumer_2024a
 review_doi: 10.1136/ard-2024-225534
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Randomised controlled trials (RCTs) investigating non-steroidal anti-inflammatory drugs (NSAIDs),
-    cs, biological (b) or targeted synthetic (ts) DMARDs in adult patients classified as having PsA
+  text: randomised controlled trials (RCTs)
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: Phase 2 studies were eligible for inclusion if no phase 3 studies were available, as efficacy
-    but also safety profiles of new molecules might be informative
+  text: investigating non-steroidal anti-inflammatory drugs (NSAIDs)
   abstract_decidable: true
+  role: any_of_1
 - id: I3
   kind: inclusion
-  text: Adult patients classified as having PsA (population of interest)
+  text: investigating conventional synthetic (cs) DMARDs
   abstract_decidable: true
+  role: any_of_1
 - id: I4
   kind: inclusion
-  text: Patients could be either DMARD-naïve, or with intolerance and/or insufficient response (IR) to
-    csDMARDs, patients who were bDMARD-IR and/or tsDMARD-IR or mixed populations with previous IR to cs-DMARDs
-    or/and bDMARDs
+  text: investigating biological (b) DMARDs
   abstract_decidable: true
+  role: any_of_1
 - id: I5
   kind: inclusion
-  text: In some studies patients with IR to NSAIDs were also eligible
+  text: investigating targeted synthetic (ts) DMARDs
   abstract_decidable: true
+  role: any_of_1
 - id: I6
   kind: inclusion
-  text: Efficacy outcomes included composite measures of state (such as DAPSA or MDA) and of improvement
-    (such as ACR criteria), individual core-set measures of signs and symptoms, patient-reported outcomes
-    (including fatigue, physical function)
+  text: adult patients classified as having psoriatic arthritis (PsA)
   abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: phase 2 studies (eligible only if no phase 3 studies were available)
+  abstract_decidable: true
+  role: note
+- id: I8
+  kind: inclusion
+  text: patients who were DMARD-naïve
+  abstract_decidable: true
+  role: any_of_2
+- id: I9
+  kind: inclusion
+  text: patients with intolerance and/or insufficient response (IR) to csDMARDs
+  abstract_decidable: true
+  role: any_of_2
+- id: I10
+  kind: inclusion
+  text: patients who were bDMARD-IR and/or tsDMARD-IR
+  abstract_decidable: true
+  role: any_of_2
+- id: I11
+  kind: inclusion
+  text: mixed populations with previous IR to cs-DMARDs or/and bDMARDs
+  abstract_decidable: true
+  role: any_of_2
+- id: I12
+  kind: inclusion
+  text: patients with IR to NSAIDs
+  abstract_decidable: true
+  role: any_of_2
+- id: I13
+  kind: inclusion
+  text: efficacy outcomes including composite measures of state (such as DAPSA or minimal disease activity
+    (MDA))
+  abstract_decidable: true
+  role: required
+- id: I14
+  kind: inclusion
+  text: efficacy outcomes including composite measures of improvement (such as ACR criteria)
+  abstract_decidable: true
+  role: required
+- id: I15
+  kind: inclusion
+  text: efficacy outcomes including individual core-set measures of signs and symptoms
+  abstract_decidable: true
+  role: required
+- id: I16
+  kind: inclusion
+  text: efficacy outcomes including patient-reported outcomes (including fatigue, physical function)
+  abstract_decidable: true
+  role: required
 not_decidable_because: {}
 source_overlap:
   I1: 1.0
   I2: 1.0
-  I3: 0.889
+  I3: 0.8
   I4: 1.0
   I5: 1.0
   I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  I12: 1.0
+  I13: 1.0
+  I14: 1.0
+  I15: 1.0
+  I16: 1.0
 source_text: For efficacy, only randomised controlled trials (RCTs) investigating non-steroidal anti-inflammatory
   drugs (NSAIDs), cs, biological (b) or targeted synthetic (ts) DMARDs in adult patients classified as
   having PsA were eligible for inclusion. Phase 2 studies were eligible for inclusion, if no phase 3 studies

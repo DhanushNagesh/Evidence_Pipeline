@@ -1,48 +1,91 @@
 review_key: Bakker-Jacobs_2022
 review_doi: 10.29011/2688-9501.101268
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: Original research written in English or Dutch and published in peer journals in or after 2010
-  abstract_decidable: false
+  text: Original research
+  abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: published after 2010 to ensure inclusion of recent and up-to-date scientific nursing outcomes
+  text: Written in English or Dutch
   abstract_decidable: false
+  role: required
 - id: I3
   kind: inclusion
-  text: data could be compared with a control or baseline measure, such as randomised controlled trials,
-    controlled before-and-after studies or interrupted time series methods
-  abstract_decidable: true
+  text: Published in peer journals
+  abstract_decidable: false
+  role: required
 - id: I4
   kind: inclusion
-  text: the interventions in the studies had to be of Western origin
-  abstract_decidable: true
+  text: Published in or after 2010
+  abstract_decidable: false
+  role: required
 - id: I5
   kind: inclusion
-  text: had to be focused on wound care performed by a nurse on adult patients (>18 years)
+  text: Randomised controlled trials
   abstract_decidable: true
+  role: any_of_1
 - id: I6
   kind: inclusion
-  text: studies had to be conducted in a hospital or community care setting of an Organisation for Economic
-    Co-operation and Development country
+  text: Controlled before-and-after studies
   abstract_decidable: true
+  role: any_of_1
+- id: I7
+  kind: inclusion
+  text: Interrupted time series methods
+  abstract_decidable: true
+  role: any_of_1
+- id: I8
+  kind: inclusion
+  text: Interventions of Western origin
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: Interventions focused on wound care performed by a nurse on adult patients (>18 years)
+  abstract_decidable: true
+  role: required
+- id: I10
+  kind: inclusion
+  text: Conducted in a hospital care setting
+  abstract_decidable: true
+  role: required
+- id: I11
+  kind: inclusion
+  text: Conducted in a community care setting
+  abstract_decidable: true
+  role: required
+- id: I12
+  kind: inclusion
+  text: Conducted in an Organisation for Economic Co-operation and Development (OECD) country
+  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: studies involving interventions aimed at wounds due to labour or breastfeeding
+  text: Interventions aimed at wounds due to labour or breastfeeding
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: papers involving burns or special pressure-relieving mattresses
+  text: Papers involving burns
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: studies concerning Chinese, alternative or non-Western medicine
+  text: Papers involving special pressure-relieving mattresses
   abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Studies concerning Chinese, alternative or non-Western medicine
+  abstract_decidable: true
+  role: required
 not_decidable_because:
-  I1: language
   I2: language
+  I3: peer_review
+  I4: publication_date
 source_overlap:
   I1: 1.0
   I2: 1.0
@@ -50,9 +93,16 @@ source_overlap:
   I4: 1.0
   I5: 1.0
   I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  I12: 0.917
   E1: 1.0
   E2: 1.0
   E3: 1.0
+  E4: 1.0
 source_text: Original research written in English or Dutch and published in peer journals in or after
   2010 was considered eligible. We chose only to select studies published after 2010 to ensure inclusion
   of recent and up-to-date scientific nursing outcomes. According to the guidance of the Cochrane Effective

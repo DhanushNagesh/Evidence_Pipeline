@@ -1,6 +1,6 @@
 review_key: Aouad_2024
 review_doi: 10.1136/ard-2024-225567
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
@@ -8,44 +8,50 @@ criteria:
     observational studies, qualitative studies, mixed-methods studies and reports of meetings, opinion
     papers and reviews
   abstract_decidable: true
+  role: required
 - id: I2
   kind: inclusion
-  text: No country restriction (we did not exclude published articles from any country)
+  text: Recommendations and guidelines on PRPs
   abstract_decidable: true
-- id: I3
-  kind: inclusion
-  text: Recommendations and guidelines on PRPs were also analysed and were used as supportive information
-  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: Articles not focused on rheumatology research or not bringing any information on PRPs (ie, not
-    answering one or more research questions)
+  text: Articles not focused on rheumatology research
   abstract_decidable: true
+  role: required
 - id: E2
+  kind: exclusion
+  text: Articles not bringing any information on PRPs (ie, not answering one or more research questions)
+  abstract_decidable: true
+  role: required
+- id: E3
   kind: exclusion
   text: Articles not in English
   abstract_decidable: false
-- id: E3
+  role: required
+- id: E4
   kind: exclusion
   text: Articles only mentioning PRPs or their involvement, without providing any details (eg, on their
     roles, contributions or barriers/facilitators)
   abstract_decidable: true
-- id: E4
+  role: required
+- id: E5
   kind: exclusion
-  text: Articles with duplicate information (ie, multiple publications reporting on a single study) were
-    excluded if they did not provide additional information relevant to our research questions
+  text: Articles with duplicate information (ie, multiple publications reporting on a single study) that
+    do not provide additional information relevant to the research questions
   abstract_decidable: false
+  role: required
 not_decidable_because:
-  E2: language
-  E4: duplicate
+  E3: language
+  E5: duplicate
 source_overlap:
   I1: 1.0
-  I2: 0.833
-  I3: 1.0
+  I2: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0
   E4: 1.0
+  E5: 0.913
 source_text: We included all types of articles reporting PRP involvement in all types of research, including
   trials and observational studies, qualitative studies, mixed-methods studies and reports of meetings,
   opinion papers and reviews. We did not exclude published articles from any country, aiming to enhance

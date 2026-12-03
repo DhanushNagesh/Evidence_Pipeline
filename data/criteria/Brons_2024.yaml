@@ -1,65 +1,173 @@
 review_key: Brons_2024
 review_doi: 10.2196/47774
-produced_by: gpt-5-nano via criteria_parse/v2
+produced_by: gpt-5-mini via criteria_parse/v3
 criteria:
 - id: I1
   kind: inclusion
-  text: 'Articles: peer-reviewed articles, conference proceedings, or book chapters on qualitative, quantitative,
-    and mixed method studies or protocols'
-  abstract_decidable: true
+  text: peer-reviewed articles, conference proceedings, or book chapters on qualitative, quantitative,
+    and mixed method studies or protocols
+  abstract_decidable: false
+  role: required
 - id: I2
   kind: inclusion
-  text: 'Language: English'
-  abstract_decidable: true
+  text: English
+  abstract_decidable: false
+  role: required
 - id: I3
   kind: inclusion
-  text: 'Application: digital intervention, either stand-alone or hybrid with a health care provider,
-    with at least one personalized persuasive strategy'
+  text: digital intervention, either stand-alone or hybrid with a health care provider, with at least
+    one personalized persuasive strategy
   abstract_decidable: true
+  role: required
 - id: I4
   kind: inclusion
-  text: 'Machine learning (ML) technique: supervised ML, unsupervised ML, or reinforcement learning'
+  text: supervised machine learning
   abstract_decidable: true
+  role: any_of_1
 - id: I5
   kind: inclusion
-  text: 'Health behavior promoted by the intervention: physical activity (including walking, running,
-    cycling, performing exercises, and performing sports activities) either alone or as part of several
-    health behaviors'
+  text: unsupervised machine learning
   abstract_decidable: true
+  role: any_of_1
+- id: I6
+  kind: inclusion
+  text: reinforcement learning
+  abstract_decidable: true
+  role: any_of_1
+- id: I7
+  kind: inclusion
+  text: physical activity (including walking, running, cycling, performing exercises, and performing sports
+    activities) either alone or as part of several health behaviors
+  abstract_decidable: true
+  role: required
 - id: E1
   kind: exclusion
-  text: 'Articles: conference abstracts, reviews, letters, editorials, comments, non–peer-reviewed articles
-    or book chapters, white papers, or articles with no full text available'
+  text: conference abstracts
   abstract_decidable: true
+  role: required
 - id: E2
   kind: exclusion
-  text: 'Language: all other languages'
+  text: reviews
   abstract_decidable: true
+  role: required
 - id: E3
   kind: exclusion
-  text: 'Application: nonadaptive intervention or persuasive strategy not specified'
+  text: letters
   abstract_decidable: true
+  role: required
 - id: E4
   kind: exclusion
-  text: 'ML technique: rule-based if-then systems, predefined formulas, manual personalization, ML method
-    not specified, computer vision, natural language processing, or robotics'
+  text: editorials
   abstract_decidable: true
+  role: required
 - id: E5
   kind: exclusion
-  text: 'Health behavior promoted by the intervention: health behaviors other than physical activity'
+  text: comments
   abstract_decidable: true
-not_decidable_because: {}
+  role: required
+- id: E6
+  kind: exclusion
+  text: non–peer-reviewed articles or book chapters
+  abstract_decidable: false
+  role: required
+- id: E7
+  kind: exclusion
+  text: white papers
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: articles with no full text available
+  abstract_decidable: false
+  role: required
+- id: E9
+  kind: exclusion
+  text: all other languages
+  abstract_decidable: false
+  role: required
+- id: E10
+  kind: exclusion
+  text: nonadaptive intervention
+  abstract_decidable: true
+  role: required
+- id: E11
+  kind: exclusion
+  text: persuasive strategy not specified
+  abstract_decidable: true
+  role: required
+- id: E12
+  kind: exclusion
+  text: rule-based if-then systems
+  abstract_decidable: true
+  role: required
+- id: E13
+  kind: exclusion
+  text: predefined formulas
+  abstract_decidable: true
+  role: required
+- id: E14
+  kind: exclusion
+  text: manual personalization
+  abstract_decidable: true
+  role: required
+- id: E15
+  kind: exclusion
+  text: ML method not specified
+  abstract_decidable: true
+  role: required
+- id: E16
+  kind: exclusion
+  text: computer vision
+  abstract_decidable: true
+  role: required
+- id: E17
+  kind: exclusion
+  text: natural language processing
+  abstract_decidable: true
+  role: required
+- id: E18
+  kind: exclusion
+  text: robotics
+  abstract_decidable: true
+  role: required
+- id: E19
+  kind: exclusion
+  text: health behaviors other than physical activity
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I1: peer_review
+  I2: language
+  E6: peer_review
+  E8: full_text_availability
+  E9: language
 source_overlap:
   I1: 1.0
   I2: 1.0
   I3: 1.0
   I4: 1.0
   I5: 1.0
+  I6: 1.0
+  I7: 1.0
   E1: 1.0
   E2: 1.0
   E3: 1.0
   E4: 1.0
   E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 1.0
+  E12: 1.0
+  E13: 1.0
+  E14: 1.0
+  E15: 1.0
+  E16: 1.0
+  E17: 1.0
+  E18: 1.0
+  E19: 1.0
 source_text: 'Studies were included if they met the following criteria: (1) Articles: peer-reviewed articles,
   conference proceedings, or book chapters on qualitative, quantitative, and mixed method studies or protocols;
   (2) Language: English; (3) Application: digital intervention, either stand-alone or hybrid with a health
