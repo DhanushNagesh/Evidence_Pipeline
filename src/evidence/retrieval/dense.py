@@ -43,6 +43,20 @@ MEDCPT_ARTICLE_MODEL = "ncbi/MedCPT-Article-Encoder"
 MEDCPT_ID = "ncbi/MedCPT"
 
 
+def hf_revision(repo_id: str) -> str:
+    """Commit hash of the locally cached snapshot of a Hugging Face model.
+
+    Read from the cache path (.../snapshots/<sha>/config.json); transformers 5 dropped
+    `config._commit_hash`. Returns "unknown" if the model is not in the standard cache.
+    """
+    from huggingface_hub import try_to_load_from_cache
+
+    path = try_to_load_from_cache(repo_id, "config.json")
+    if not isinstance(path, str) or "/snapshots/" not in path:
+        return "unknown"
+    return path.split("/snapshots/")[1].split("/")[0]
+
+
 def pick_device() -> str:
     import torch
 
@@ -100,7 +114,7 @@ class Bge:
         return self._encode([BGE_QUERY_PREFIX + q for q in queries])
 
     def revision(self) -> dict[str, str]:
-        return {BGE_MODEL: str(self.model[0].auto_model.config._commit_hash)}
+        return {BGE_MODEL: hf_revision(BGE_MODEL)}
 
 
 class MedCPT:
@@ -167,9 +181,9 @@ class MedCPT:
         return self._cls(self.q_tok, self.q_model, list(queries), n)
 
     def revision(self) -> dict[str, str]:
-        rev = {MEDCPT_QUERY_MODEL: str(self.q_model.config._commit_hash)}
+        rev = {MEDCPT_QUERY_MODEL: hf_revision(MEDCPT_QUERY_MODEL)}
         if self._a_model is not None:
-            rev[MEDCPT_ARTICLE_MODEL] = str(self._a_model.config._commit_hash)
+            rev[MEDCPT_ARTICLE_MODEL] = hf_revision(MEDCPT_ARTICLE_MODEL)
         return rev
 
 

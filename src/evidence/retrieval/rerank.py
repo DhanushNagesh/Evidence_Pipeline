@@ -18,7 +18,7 @@ import numpy as np
 import psycopg
 
 from evidence.retrieval.compute_log import log_compute
-from evidence.retrieval.dense import pick_device
+from evidence.retrieval.dense import hf_revision, pick_device
 from evidence.retrieval.queries import sha256
 
 log = logging.getLogger(__name__)
@@ -56,7 +56,7 @@ class Reranker:
         )
 
     def revision(self) -> dict[str, str]:
-        return {self.model_id: str(self.model.model.config._commit_hash)}
+        return {self.model_id: hf_revision(self.model_id)}
 
 
 class RerankCache:

@@ -113,14 +113,10 @@ class Models:
         return self._rerank[key]
 
     def revisions(self) -> dict[str, str]:
-        out: dict[str, str] = {}
-        for m in (self._bge, self._medcpt):
-            if m is not None:
-                out |= m.revision()
-        for cache in self._rerank.values():
-            if cache._reranker is not None:
-                out |= cache._reranker.revision()
-        return out
+        """Cached snapshot hash of every retrieval model, loaded in this run or not: stored
+        embeddings and rerank scores came from these snapshots."""
+        models = (dense.BGE_MODEL, dense.MEDCPT_QUERY_MODEL, dense.MEDCPT_ARTICLE_MODEL)
+        return {m: dense.hf_revision(m) for m in (*models, rerank.RERANK_MODEL)}
 
 
 # A component run: (component, query variant, MedCPT query length or None).
