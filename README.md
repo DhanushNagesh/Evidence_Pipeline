@@ -122,9 +122,26 @@ Selection rule: highest macro WSS@95 over train reviews, ties broken by macro nD
 Test reviews (one `--final` run with the frozen configuration):
 
 <!-- results:retrieval_test -->
-| Configuration | recall@50 | recall@100 | recall@500 | WSS@95 | nDCG@100 |
-|---|---|---|---|---|---|
-| Frozen configuration | TBD | TBD | TBD | TBD | TBD |
+Frozen configuration from `configs/frozen/retrieval.yaml` at commit `292a79e`, run once with `--final`. Nothing below was used to choose anything.
+
+| Configuration | Settings | recall@50 | recall@100 | recall@500 | WSS@95 | nDCG@100 |
+|---|---|---|---|---|---|---|
+| BM25 | `bm25|title+criteria` | 0.261 | 0.381 | 0.787 | 0.271 | 0.238 |
+| Dense: bge-small | `bge|research_question+criteria` | 0.413 | 0.579 | 0.883 | 0.486 | 0.399 |
+| Dense: MedCPT | `medcpt@q512|title+criteria` | 0.292 | 0.457 | 0.839 | 0.372 | 0.263 |
+| Hybrid (RRF) **(frozen)** | `hybrid[bge+medcpt]` | 0.401 | 0.605 | 0.887 | 0.464 | 0.372 |
+| Hybrid + rerank | `hybrid[bge+medcpt]+rerank|title` | 0.326 | 0.498 | 0.887 | 0.436 | 0.303 |
+
+Macro averages over 23 test reviews (33,000 pool records). Recall is within the open-access pool: only 40.0% of these reviews' expert-included studies are in it (recall ceiling, D17), so recall of the published review is at most that fraction of the number shown.
+
+By domain, Hybrid (RRF) (macro over reviews):
+
+| Domain | Reviews | recall@100 | recall@500 | WSS@95 | nDCG@100 | Recall ceiling |
+|---|---|---|---|---|---|---|
+| Health Sciences | 9 | 0.564 | 0.834 | 0.531 | 0.372 | 0.412 |
+| Life Sciences | 1 | 0.436 | 1.000 | 0.166 | 0.322 | 0.750 |
+| Physical Sciences | 7 | 0.576 | 0.890 | 0.428 | 0.356 | 0.380 |
+| Social Sciences | 6 | 0.729 | 0.943 | 0.458 | 0.398 | 0.365 |
 <!-- /results:retrieval_test -->
 
 ### L2: Screening cascade (test reviews)
