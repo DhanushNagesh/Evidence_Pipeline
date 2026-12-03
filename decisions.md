@@ -52,7 +52,7 @@ cosine (no HNSW index). Pools are small, and approximate search would add a seco
 to the measurement. HNSW is for corpus-wide search (L0 embedding dedup, L4 agent).
 
 ### D8 — Gemini model choice for screening
-2026-11-30 · proposed · defensible
+2026-11-30 · superseded by D44 · defensible
 Workhorse: `gemini-2.5-flash-lite` ($0.10 in / $0.40 out per 1M; no shutdown announced). One comparison
 run on test with `gemini-3.5-flash-lite`. Avoid `gemini-3.1-flash-lite` (shutdown 2027-05-07) and
 `gemini-2.5-flash` (shut down 2026-12-01). Use Batch mode for bulk eval runs (half price) once the prompt is frozen.
@@ -468,3 +468,18 @@ not deterministic; the cache (D42) is what makes reruns stable. Non-reasoning mo
 bills both at the output rate, which the pricing page does not state explicitly. The SDK's own retries are
 off so that one retry policy, with the same rules as Gemini's, applies. Simpler alternative: Chat
 Completions with `response_format`, which works too but is the older endpoint.
+
+### D44 — Screening workhorse: gpt-5-nano at reasoning effort "minimal" (supersedes D8)
+2026-12-02 · accepted (I chose OpenAI if it costs less, 2026-12-02) · defensible
+D8's `gemini-2.5-flash-lite` refuses new API keys (HTTP 404, "no longer available to new users", while
+`models.list` still shows it). Smoke calls on 2026-12-02 (one structured call each, same prompt and schema):
+gemini-3.1-flash-lite and gemini-3.5-flash-lite worked (3.5 rejects `thinking_budget=0` and needs
+`thinking_level`); gpt-5-nano (effort `minimal`), gpt-6-luna (effort `none`; it rejects `minimal`) and
+gpt-4o-mini (temperature 0) all returned schema-valid JSON. Per 1M tokens (configs/prices.yaml), gpt-5-nano
+is the cheapest at $0.05 in / $0.40 out, against $0.10 / $0.50 for gpt-6-luna and $0.25 / $1.50 for the
+cheapest working Gemini; its smoke call used 0 reasoning tokens. The risk is reasoning tokens on real
+screening prompts, which bill as output; the trace records them per call, and if they make gpt-5-nano
+cost more per call than gpt-6-luna on the criteria-parsing run, the choice is revisited before any dev
+screening run. Cost: gpt-5-nano accepts no temperature, so replies are not deterministic and only the cache
+makes reruns stable. The comparison model for the test run (D8 named gemini-3.5-flash-lite) is chosen in
+the final step, after a priced estimate. Proposed by Claude from the smoke results; I asked for OpenAI.
