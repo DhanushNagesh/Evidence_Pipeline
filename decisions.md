@@ -503,3 +503,33 @@ the hybrid rank percentile alone; the stage-A score's macro WSS@95 as a ranking 
 (both in the results), so the model mainly buys a threshold that transfers across pool sizes.
 Macro recall 0.95 still leaves individual reviews well below it (worst review and the count below target
 are in the results); the target is a macro average by design (the brief's rule), not a per-review floor.
+
+### D46 — Screener strategies, the criteria-by-criteria rule, the dev sample, and the selection rule
+2026-12-02 · proposed · defensible
+Fixed before any dev screening call. Three strategies, one call per record each, all returning per-criterion
+verdicts for the review's abstract-decidable criteria only (D4; criteria flagged not decidable, such as
+language or peer review, are left for full text). zero_shot: the model decides include/exclude/uncertain.
+few_shot: the same prompt with four fixed examples (two expert includes, two title/abstract excludes), each
+from a different train review outside dev, drawn with seed 20261202; the examples show the research
+question, record, and expert decision only, because other reviews' criteria verdicts were never labeled.
+criteria: the reply has no decision field; code decides. Rule: exclude if any inclusion criterion is
+`not_met` or any exclusion criterion is `met`; include if every inclusion criterion is `met` and every
+exclusion criterion is `not_met`; otherwise uncertain (counted as include, D10). A single clear failure
+excludes, which is how human screeners work, and the prompt tells the model to use `not_met` only when the
+text clearly supports it. Simpler alternative: let the model decide (that is zero_shot).
+Dev sample: per dev review, every included record plus seeded random excluded records up to 400 total.
+Recall is unaffected by the sampling; precision on the sample overstates precision on the full pool, so a
+population-weighted precision (each sampled exclude weighted by pool excludes / sampled excludes) is
+reported beside it. Selection: highest macro recall over the 8 dev reviews; strategies within 0.01 of the
+best are treated as tied, and the tie goes to the higher macro precision against `label_abstract_included`
+(all 8 dev reviews have it, D20). A strictly lexicographic rule would pick a strategy for a 0.001 recall
+edge that is noise on 272 includes.
+
+### D47 — A failed LLM call has no label; for recall it counts as sent to a human
+2026-12-02 · proposed · defensible
+A record whose call fails (empty reply, invalid JSON, schema or id-check failure, API error after retries)
+gets no decision. Results report the failure count, rate, and kind per strategy and system. In confusion
+matrices and recall it is counted as kept (not excluded): in a real pipeline a record the screener could
+not judge goes to a human, and excluding it would be exactly the "parse failure becomes exclude" bug
+CLAUDE.md rule 3 forbids. It still adds to the human workload, which `kept_share` shows. The alternative,
+dropping failed records from the denominator, would hide included studies the screener missed.
