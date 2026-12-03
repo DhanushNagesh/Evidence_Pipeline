@@ -6,7 +6,7 @@
  "n_records": 33000,
  "frozen_config": {
   "path": "configs/frozen/retrieval.yaml",
-  "commit": "292a79e73b931d4577c87a88a1d527edc63fa897",
+  "commit": "7e0e133cc297697e42adae03fa99c844bd261428",
   "config": {
    "chosen_on": "train split, 91 reviews (results/retrieval_train.json)",
    "selection_rule": "highest macro WSS@95 over train reviews, ties broken by macro nDCG@100 (D24); query variant chosen per component, then the RRF combination, then the reranker's variant",

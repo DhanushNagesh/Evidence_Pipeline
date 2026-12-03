@@ -122,7 +122,7 @@ Selection rule: highest macro WSS@95 over train reviews, ties broken by macro nD
 Test reviews (one `--final` run with the frozen configuration):
 
 <!-- results:retrieval_test -->
-Frozen configuration from `configs/frozen/retrieval.yaml` at commit `292a79e`, run once with `--final`. Nothing below was used to choose anything.
+Frozen configuration from `configs/frozen/retrieval.yaml` at commit `7e0e133`, run once with `--final`. Nothing below was used to choose anything.
 
 | Configuration | Settings | recall@50 | recall@100 | recall@500 | WSS@95 | nDCG@100 |
 |---|---|---|---|---|---|---|
