@@ -5,6 +5,7 @@ description = "Can an AI system reproduce a published systematic review? Benchma
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "google-genai>=3.6.1,<4",
     "httpx>=0.29.0",
     "numpy>=2.5.5",
     "pandas>=3.1.2",

@@ -1,0 +1,13 @@
+# USD per 1M text tokens. Thinking tokens bill as output tokens.
+# Source: Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing, which now redirects to
+# aistudio.google.com/docs/pricing), read 2026-11-30 and recorded in docs/verification.md section 4.
+source: https://ai.google.dev/gemini-api/docs/pricing
+checked: 2026-11-30
+thinking_billed_as: output
+models:
+  gemini-2.5-flash-lite:
+    standard: {input: 0.10, output: 0.40}
+    batch: {input: 0.05, output: 0.20}
+  gemini-3.5-flash-lite:
+    standard: {input: 0.30, output: 2.50}
+    batch: {input: 0.15, output: 1.25}

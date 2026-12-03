@@ -426,3 +426,29 @@ evidence. Alternatives: per-stratum Clopper-Pearson bounds combined with a Bonfe
 correction (valid, but very conservative across nine strata); post-stratifying on exact
 flag counts from `dedup_pairs` (tighter, but changes the point estimates). The recall interval
 would narrow most from more labels in the two large embedding bands.
+
+<!-- Screening cascade decisions are numbered from D41. -->
+
+### D41 — Gemini structured output via `generate_content` + `response_json_schema`
+2026-12-02 · proposed · defensible
+Of the two paths in `google-genai` (3.7.0 installed; 3.6.1 verified in docs/verification.md §4), the
+screener uses `client.models.generate_content` with `response_mime_type="application/json"` and
+`response_json_schema=Model.model_json_schema()`, not the Interactions API's `response_format`.
+`generate_content` returns `usage_metadata` with prompt, candidate and thought token counts on every
+response, which the trace needs (D11), and it is the path the Batch API takes, so a bulk eval run can
+switch to Batch pricing without a second code path. Every request sets temperature 0, an explicit
+thinking config (`thinking_budget=0` for gemini-2.5-flash-lite), and an output cap of 2,048 tokens.
+A reply cut off at the cap fails to parse and is counted, not repaired. Transport errors (429, 5xx,
+timeouts) are retried with jittered backoff; a reply that arrives and fails to parse is never retried.
+The live smoke test (`tests/test_llm.py::test_live_gemini_smoke`) checks that the schema is accepted.
+
+### D42 — The LLM cache key covers the schema and generation settings, and failed replies are cached
+2026-12-02 · proposed · defensible
+The key is sha256 over (model, prompt name, prompt version, rendered input, output JSON schema,
+temperature/thinking/token cap). The brief's key (model, prompt, version, input) would serve a stale
+reply after a schema change made under the same prompt version; adding the schema costs nothing. Every
+reply that came back from the API is cached, including ones that fail to parse, so a rerun replays the
+same failure at no cost instead of asking again until it succeeds, which would quietly hide the
+failure rate. Cache hits are traced with cost 0; the cache row keeps the original call's tokens,
+latency and cost, so a cascade that reuses another run's replies can report what its calls cost.
+Simpler alternative: cache only successes, which re-bills every failure on each rerun.
