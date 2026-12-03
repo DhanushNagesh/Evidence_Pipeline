@@ -470,7 +470,7 @@ off so that one retry policy, with the same rules as Gemini's, applies. Simpler 
 Completions with `response_format`, which works too but is the older endpoint.
 
 ### D44 — Screening workhorse: gpt-5-nano at reasoning effort "minimal" (supersedes D8)
-2026-12-02 · accepted (I chose OpenAI if it costs less, 2026-12-02) · defensible
+2026-12-02 · proposed (I chose OpenAI if it costs less; the model is Claude's pick) · defensible
 D8's `gemini-2.5-flash-lite` refuses new API keys (HTTP 404, "no longer available to new users", while
 `models.list` still shows it). Smoke calls on 2026-12-02 (one structured call each, same prompt and schema):
 gemini-3.1-flash-lite and gemini-3.5-flash-lite worked (3.5 rejects `thinking_budget=0` and needs
