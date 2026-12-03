@@ -1,13 +1,43 @@
-# USD per 1M text tokens. Thinking tokens bill as output tokens.
-# Source: Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing, which now redirects to
-# aistudio.google.com/docs/pricing), read 2026-11-30 and recorded in docs/verification.md section 4.
-source: https://ai.google.dev/gemini-api/docs/pricing
-checked: 2026-11-30
+# USD per 1M text tokens, Standard and Batch. Thinking/reasoning tokens bill at the output rate.
+# Each provider block records where its prices were read and when.
 thinking_billed_as: output
+providers:
+  gemini:
+    # ai.google.dev/gemini-api/docs/pricing (now aistudio.google.com/docs/pricing), read
+    # 2026-11-30 and recorded in docs/verification.md section 4.
+    source: https://ai.google.dev/gemini-api/docs/pricing
+    checked: 2026-11-30
+  openai:
+    # Short-context (<= 272K) rows of the API pricing page; platform.openai.com/docs/pricing
+    # redirects there. The page does not state how reasoning tokens bill; output rate assumed.
+    source: https://developers.openai.com/api/docs/pricing
+    checked: 2026-12-02
 models:
   gemini-2.5-flash-lite:
+    provider: gemini
     standard: {input: 0.10, output: 0.40}
     batch: {input: 0.05, output: 0.20}
+  gemini-3.1-flash-lite:
+    provider: gemini
+    standard: {input: 0.25, output: 1.50}
+    batch: {input: 0.125, output: 0.75}
   gemini-3.5-flash-lite:
+    provider: gemini
     standard: {input: 0.30, output: 2.50}
     batch: {input: 0.15, output: 1.25}
+  gpt-5-nano:
+    provider: openai
+    standard: {input: 0.05, output: 0.40}
+    batch: {input: 0.025, output: 0.20}
+  gpt-6-luna:
+    provider: openai
+    standard: {input: 0.10, output: 0.50}
+    batch: {input: 0.05, output: 0.25}
+  gpt-4o-mini:
+    provider: openai
+    standard: {input: 0.15, output: 0.60}
+    batch: {input: 0.075, output: 0.30}
+  gpt-5.4-nano:
+    provider: openai
+    standard: {input: 0.20, output: 1.25}
+    batch: {input: 0.10, output: 0.625}

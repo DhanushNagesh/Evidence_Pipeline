@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     database_url: str | None = None
     gemini_api_key: SecretStr | None = None
+    openai_api_key: SecretStr | None = None
     ncbi_api_key: SecretStr | None = None
     ncbi_email: str | None = None
     phase_budget_usd: float = Field(default=25.0, gt=0)

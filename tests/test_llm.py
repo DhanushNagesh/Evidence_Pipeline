@@ -296,7 +296,7 @@ def test_postgres_cache_and_trace_round_trip(fresh_database):
 
 
 @pytest.mark.live
-def test_live_gemini_smoke(database_url):
+def test_live_gemini_smoke():
     """One real call (about $0.0001). Run with `uv run pytest -m live -k smoke`."""
     p = GeminiProvider(
         MODEL,
@@ -311,3 +311,167 @@ def test_live_gemini_smoke(database_url):
     assert trace.input_tokens > 0 and trace.output_tokens > 0
     assert trace.thinking_tokens == 0
     print(trace.model_dump())
+
+
+def _oai_response(text, status="completed", reason=None, reasoning=40):
+    from openai.types.responses import Response
+
+    return Response.model_validate(
+        {
+            "id": "resp_1",
+            "object": "response",
+            "created_at": 0,
+            "model": "gpt-5-nano-2025-08-07",
+            "status": status,
+            "incomplete_details": {"reason": reason} if reason else None,
+            "parallel_tool_calls": False,
+            "tool_choice": "auto",
+            "tools": [],
+            "output": [
+                {
+                    "type": "message",
+                    "id": "msg_1",
+                    "role": "assistant",
+                    "status": "completed",
+                    "content": [{"type": "output_text", "text": text, "annotations": []}],
+                }
+            ],
+            "usage": {
+                "input_tokens": 812,
+                "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0},
+                "output_tokens": 31 + reasoning,
+                "output_tokens_details": {"reasoning_tokens": reasoning},
+                "total_tokens": 812 + 31 + reasoning,
+            },
+        }
+    )
+
+
+class FakeResponses:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.requests = []
+
+    def create(self, **req):
+        self.requests.append(req)
+        r = self.responses.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+class FakeOpenAI:
+    def __init__(self, responses):
+        self.responses = FakeResponses(responses)
+
+
+def oai(responses, model="gpt-5-nano", **kw):
+    from evidence.llm.openai_provider import OpenAIProvider
+
+    kw.setdefault("reasoning_effort", "minimal")
+    return OpenAIProvider(
+        model,
+        client=FakeOpenAI(responses),
+        cache=MemoryCache(),
+        tracer=MemoryTracer(),
+        prices=PRICES,
+        budget=None,
+        run_label="test",
+        **kw,
+    )
+
+
+def _status_error(code):
+    import httpx
+    import openai
+
+    req = httpx.Request("POST", "https://api.openai.com/v1/responses")
+    cls = openai.RateLimitError if code == 429 else openai.BadRequestError
+    return cls(f"error {code}", response=httpx.Response(code, request=req), body=None)
+
+
+def test_openai_request_and_usage(monkeypatch):
+    monkeypatch.setattr("evidence.llm.openai_provider._sleep", lambda attempt: None)
+    p = oai([_status_error(429), _oai_response('{"label": "include", "words": 3}')])
+    obj, trace = gen(p)
+    assert obj.label == "include"
+    req = p.client.responses.requests[-1]
+    assert len(p.client.responses.requests) == 2
+    fmt = req["text"]["format"]
+    assert fmt["type"] == "json_schema" and fmt["strict"] is True
+    assert fmt["schema"] == Label.model_json_schema()
+    assert req["reasoning"] == {"effort": "minimal"} and "temperature" not in req
+    assert req["store"] is False
+    # output_tokens (71) includes 40 reasoning tokens; they are stored apart and billed as output.
+    assert (trace.input_tokens, trace.output_tokens, trace.thinking_tokens) == (812, 31, 40)
+    assert trace.cost_usd == pytest.approx((812 * 0.05 + 71 * 0.40) / 1e6)
+
+
+def test_openai_non_reasoning_model_gets_temperature_zero():
+    p = oai(
+        [_oai_response('{"label": "include", "words": 3}', reasoning=0)],
+        model="gpt-4o-mini",
+        reasoning_effort=None,
+    )
+    gen(p)
+    req = p.client.responses.requests[-1]
+    assert req["temperature"] == 0.0 and "reasoning" not in req
+
+
+def test_openai_bad_request_is_not_retried():
+    p = oai([_status_error(400)])
+    with pytest.raises(LLMCallError, match="400"):
+        gen(p)
+    assert len(p.client.responses.requests) == 1
+
+
+def test_openai_truncated_reply_raises():
+    p = oai([_oai_response('{"label": "inc', status="incomplete", reason="max_output_tokens")])
+    with pytest.raises(StructuredOutputError) as info:
+        gen(p)
+    assert info.value.trace.error_kind == "parse"
+    assert p.cache.entries[info.value.trace.cache_key].finish_reason == (
+        "incomplete:max_output_tokens"
+    )
+
+
+def test_strict_schema_rejects_defaulted_fields():
+    from evidence.llm.openai_provider import strict_schema
+
+    class Loose(BaseModel):
+        model_config = ConfigDict(extra="forbid")
+        label: str
+        note: str = ""
+
+    class Open(BaseModel):
+        label: str
+
+    strict_schema(Label.model_json_schema())
+    with pytest.raises(ValueError):
+        strict_schema(Loose.model_json_schema())
+    with pytest.raises(ValueError):
+        strict_schema(Open.model_json_schema())
+
+
+@pytest.mark.live
+@pytest.mark.parametrize(
+    ("model", "effort"),
+    [("gpt-5-nano", "minimal"), ("gpt-6-luna", "minimal"), ("gpt-4o-mini", None)],
+)
+def test_live_openai_smoke(model, effort):
+    """One real call per model (well under $0.001 each). `uv run pytest -m live -k openai -s`."""
+    from evidence.llm.openai_provider import OpenAIProvider
+
+    p = OpenAIProvider(
+        model,
+        reasoning_effort=effort,
+        cache=MemoryCache(),
+        tracer=MemoryTracer(),
+        prices=PRICES,
+        budget=BudgetGuard(remaining=0.01),
+        run_label="live_smoke",
+    )
+    obj, trace = gen(p, title="Robotic versus laparoscopic inguinal hernia repair")
+    print(model, obj.model_dump(), trace.model_dump())
+    assert obj.label == "include" and obj.words == 6
+    assert trace.input_tokens > 0 and trace.output_tokens > 0

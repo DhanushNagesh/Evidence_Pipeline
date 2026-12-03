@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 from evidence.config import PROJECT_ROOT, get_settings
 
@@ -32,9 +32,17 @@ class Rate(BaseModel):
     output: float
 
 
+class PriceSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source: str
+    checked: date
+
+
 class ModelPrices(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    provider: str
     standard: Rate
     batch: Rate
 
@@ -44,10 +52,16 @@ class PriceTable(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    source: str
-    checked: date
     thinking_billed_as: Literal["output"]
+    providers: dict[str, PriceSource]
     models: dict[str, ModelPrices]
+
+    @model_validator(mode="after")
+    def _known_providers(self):
+        for name, m in self.models.items():
+            if m.provider not in self.providers:
+                raise ValueError(f"{name}: provider {m.provider!r} has no source entry")
+        return self
 
     def check_model(self, model: str) -> None:
         if model not in self.models:

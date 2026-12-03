@@ -452,3 +452,19 @@ same failure at no cost instead of asking again until it succeeds, which would q
 failure rate. Cache hits are traced with cost 0; the cache row keeps the original call's tokens,
 latency and cost, so a cascade that reuses another run's replies can report what its calls cost.
 Simpler alternative: cache only successes, which re-bills every failure on each rerun.
+
+### D43 — OpenAI structured output via the Responses API with a strict JSON-schema format
+2026-12-02 · proposed · defensible
+Added after the live smoke test found `gemini-2.5-flash-lite` closed to new API keys (HTTP 404, "no longer
+available to new users"), which left Gemini's cheapest working options at $0.25–0.30 in and $1.50–2.50
+out per 1M tokens. I asked to use OpenAI if it costs less. `OpenAIProvider` calls `client.responses.create`
+with `text.format = {"type": "json_schema", "strict": true, "schema": Model.model_json_schema()}`
+and `store=False`. Strict mode decodes against the schema, but only accepts schemas where every
+property is required and `additionalProperties` is false; `strict_schema` checks that before any request,
+so a defaulted field fails once in code instead of as a 400 on every call. Reasoning models (gpt-5 family)
+reject `temperature`, so they get an explicit `reasoning.effort` and no temperature, and their replies are
+not deterministic; the cache (D42) is what makes reruns stable. Non-reasoning models get temperature 0.
+`usage.output_tokens` includes reasoning tokens; the trace stores visible output and reasoning apart and
+bills both at the output rate, which the pricing page does not state explicitly. The SDK's own retries are
+off so that one retry policy, with the same rules as Gemini's, applies. Simpler alternative: Chat
+Completions with `response_format`, which works too but is the older endpoint.
