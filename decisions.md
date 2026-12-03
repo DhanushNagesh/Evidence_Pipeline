@@ -250,6 +250,18 @@ order). Its raw logits are used: a sigmoid can round large logits to equal float
 are shifted above every hybrid score, an order-preserving shift. Records below 200 can never move up, so
 recall@500 and WSS@95 change only through the top 200.
 
+### D28 — Frozen retrieval: RRF of bge-small and MedCPT, no reranker, no BM25
+2026-12-02 · proposed · defensible
+Applying D24 mechanically to `results/retrieval_train.json` gave `configs/frozen/retrieval.yaml`: bge-small with
+research_question+criteria, MedCPT with title+criteria at query length 512, fused by RRF (k = 60); `final: hybrid`.
+Two outcomes went against the plan's assumptions, and both are kept rather than overridden. First, reranking the
+top 200 with bge-reranker-base lowered macro WSS@95 and nDCG@100 for every query variant (`sweep` in the JSON).
+A likely reason, not tested: the reranker was trained on web question-answer pairs, while a review's inclusion
+decision turns on study design and population, which an abstract-relevance score misses. Second, adding BM25 to
+the fusion lowered WSS@95 against the two dense models alone. The test run still reports all five methods with
+their train-chosen settings, so both observations can be checked on test without having chosen anything there.
+Changing `final` after seeing test numbers would need a new entry here and is not planned.
+
 <!-- WP3 decisions are numbered from D30 so they cannot collide with WP1's, written in parallel. -->
 
 ### D30 — Robotic-surgery corpus: publication year 2025, MeSH or "da Vinci" in title/abstract

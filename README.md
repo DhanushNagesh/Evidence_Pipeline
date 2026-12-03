@@ -87,13 +87,36 @@ Records and Included count the benchmark pool: works the SYNERGY+ export keeps (
 Train reviews (used to choose the configuration):
 
 <!-- results:retrieval_train -->
-| Configuration | recall@50 | recall@100 | recall@500 | WSS@95 | nDCG@100 |
-|---|---|---|---|---|---|
-| BM25 | TBD | TBD | TBD | TBD | TBD |
-| Dense: bge-small | TBD | TBD | TBD | TBD | TBD |
-| Dense: MedCPT | TBD | TBD | TBD | TBD | TBD |
-| Hybrid (RRF) | TBD | TBD | TBD | TBD | TBD |
-| Hybrid + rerank | TBD | TBD | TBD | TBD | TBD |
+| Configuration | Settings | recall@50 | recall@100 | recall@500 | WSS@95 | nDCG@100 |
+|---|---|---|---|---|---|---|
+| BM25 | `bm25|title+criteria` | 0.298 | 0.450 | 0.813 | 0.323 | 0.273 |
+| Dense: bge-small | `bge|research_question+criteria` | 0.432 | 0.569 | 0.872 | 0.506 | 0.411 |
+| Dense: MedCPT | `medcpt@q512|title+criteria` | 0.374 | 0.531 | 0.861 | 0.474 | 0.333 |
+| Hybrid (RRF) **(frozen)** | `hybrid[bge+medcpt]` | 0.428 | 0.580 | 0.885 | 0.533 | 0.394 |
+| Hybrid + rerank | `hybrid[bge+medcpt]+rerank|title` | 0.346 | 0.536 | 0.885 | 0.501 | 0.348 |
+
+Macro averages over 91 train reviews (135,951 pool records). Recall is within the open-access pool: only 41.4% of these reviews' expert-included studies are in it (recall ceiling, D17), so recall of the published review is at most that fraction of the number shown.
+
+By domain, Hybrid (RRF) (macro over reviews):
+
+| Domain | Reviews | recall@100 | recall@500 | WSS@95 | nDCG@100 | Recall ceiling |
+|---|---|---|---|---|---|---|
+| Health Sciences | 43 | 0.474 | 0.816 | 0.540 | 0.326 | 0.476 |
+| Life Sciences | 9 | 0.568 | 0.967 | 0.495 | 0.433 | 0.408 |
+| Physical Sciences | 15 | 0.786 | 0.968 | 0.619 | 0.546 | 0.254 |
+| Social Sciences | 24 | 0.646 | 0.926 | 0.480 | 0.404 | 0.350 |
+
+Query variants on train (macro WSS@95):
+
+| Component | `research_question` | `title` | `research_question+criteria` | `title+criteria` |
+|---|---|---|---|---|
+| BM25 | 0.228 | 0.258 | 0.312 | 0.323 |
+| bge-small | 0.460 | 0.479 | 0.506 | 0.503 |
+| MedCPT, query 64 tokens | 0.413 | 0.434 | 0.417 | 0.471 |
+| MedCPT, query 512 tokens | 0.415 | 0.434 | 0.458 | 0.474 |
+| Reranker over `hybrid[bge+medcpt]` | 0.495 | 0.501 | 0.462 | 0.473 |
+
+Selection rule: highest macro WSS@95 over train reviews, ties broken by macro nDCG@100 (D24); query variant chosen per component, then the RRF combination, then the reranker's variant.
 <!-- /results:retrieval_train -->
 
 Test reviews (one `--final` run with the frozen configuration):
