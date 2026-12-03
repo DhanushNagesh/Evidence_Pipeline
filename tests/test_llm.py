@@ -381,13 +381,21 @@ def oai(responses, model="gpt-5-nano", **kw):
     )
 
 
-def _status_error(code):
+def _status_error(code, body=None):
     import httpx
     import openai
 
     req = httpx.Request("POST", "https://api.openai.com/v1/responses")
     cls = openai.RateLimitError if code == 429 else openai.BadRequestError
-    return cls(f"error {code}", response=httpx.Response(code, request=req), body=None)
+    return cls(f"error {code}", response=httpx.Response(code, request=req), body=body)
+
+
+def test_openai_out_of_quota_is_not_retried():
+    body = {"type": "insufficient_quota", "code": "credit_balance_exhausted", "message": "x"}
+    p = oai([_status_error(429, body)])
+    with pytest.raises(LLMCallError, match="quota"):
+        gen(p)
+    assert len(p.client.responses.requests) == 1
 
 
 def test_openai_request_and_usage(monkeypatch):

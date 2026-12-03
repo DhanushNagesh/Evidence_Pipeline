@@ -106,6 +106,8 @@ class OpenAIProvider(LLMProvider):
                 resp = self.client.responses.create(**req)
             except openai.APIStatusError as exc:
                 if exc.status_code in RETRY_STATUS and attempt < self.max_attempts:
+                    if _out_of_quota(exc):
+                        raise LLMCallError(f"OpenAI quota exhausted: {exc.message}") from exc
                     _sleep(attempt)
                     continue
                 raise LLMCallError(f"OpenAI API error {exc.status_code}: {exc.message}") from exc
@@ -116,6 +118,16 @@ class OpenAIProvider(LLMProvider):
                 raise LLMCallError(f"OpenAI transport error: {type(exc).__name__}") from exc
             return _raw(resp, (time.perf_counter() - started) * 1000)
         raise AssertionError("unreachable")
+
+
+def _out_of_quota(exc: openai.APIStatusError) -> bool:
+    """429 for no credit or a reached spend limit: waiting does not help, so it is not retried."""
+    body = exc.body if isinstance(exc.body, dict) else {}
+    err = body.get("error", body) if isinstance(body, dict) else {}
+    return isinstance(err, dict) and (
+        err.get("type") == "insufficient_quota"
+        or err.get("code") in {"insufficient_quota", "credit_balance_exhausted"}
+    )
 
 
 def _sleep(attempt: int) -> None:
