@@ -559,6 +559,48 @@ def run_test(final: bool, confirm_spend: bool) -> dict:
     }
 
 
+def _f(x) -> str:
+    return "n/a" if x is None else f"{x:.3f}"
+
+
+def test_table(d: dict) -> str:
+    """README block for results/screening_test.json (macro over test reviews)."""
+    fc = d["frozen_config"]
+    sc = fc["config"]["screener"]
+    labels = {"stage_a_only": "Stage A only", "llm_only": "LLM only", "cascade": "Cascade"}
+    lines = [
+        f"Frozen configuration from `{fc['path']}` at commit `{fc['commit'][:7]}`, run once with "
+        f"`--final`. Screener: `{sc['model']}`, `{sc['prompt_name']}/v{sc['prompt_version']}` "
+        f"({sc['strategy']}); stage A threshold {fc['config']['stage_a']['threshold']:.4f}. "
+        "Macro over reviews; recall is within the pool.",
+        "",
+        "| Method | Recall | Worst review | Precision | Precision (TA label) | Specificity "
+        "| Workload saved | LLM calls | $ per 1K abstracts | Latency p50 / p95 (ms) |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for key, label in labels.items():
+        sysd = d["systems"][key]
+        m = sysd["macro"]
+        u = sysd.get("usage")
+        calls = u["llm_calls"] if u else 0
+        usd = f"{u['usd_per_1k_abstracts']:.4f}" if u else "0"
+        lat = f"{u['latency_ms_p50']:.0f} / {u['latency_ms_p95']:.0f}" if u else "n/a"
+        lines.append(
+            f"| {label} | {_f(m['recall'])} | {_f(m['worst_recall']['recall'])} "
+            f"| {_f(m['precision'])} | {_f(m.get('precision_vs_abstract_label'))} "
+            f"| {_f(m['specificity'])} | {_f(1 - m['kept_share'])} | {calls} | {usd} | {lat} |"
+        )
+    f = d["llm_failures"]
+    lines += [
+        "",
+        f"Recall ceiling for these reviews: {d['recall_ceiling']['all']:.3f} (D17). Workload saved "
+        "= share of records not passed to a human. LLM failures (no label; counted as passed to a "
+        f"human, D47): {f['total']} of {d['n_records']} ({f['rate']:.2%}), {f['by_kind']}. "
+        "Precision (TA label) is against title/abstract labels, where a review has them (D9).",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Screening eval")
     parser.add_argument("--split", choices=["dev", "test"], required=True)

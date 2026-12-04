@@ -18,6 +18,7 @@ from pathlib import Path
 from eval.profile_synergy import split_table
 from eval.retrieval import test_table as retrieval_test_table
 from eval.retrieval import train_table as retrieval_train_table
+from eval.screening import test_table as screening_test_table
 from evidence.config import PROJECT_ROOT
 
 README = PROJECT_ROOT / "README.md"
@@ -27,6 +28,7 @@ RENDERERS: dict[str, Callable[[dict], str]] = {
     "synergy_profile": split_table,
     "retrieval_train": retrieval_train_table,
     "retrieval_test": retrieval_test_table,
+    "screening_test": screening_test_table,
 }
 
 BLOCK = re.compile(
