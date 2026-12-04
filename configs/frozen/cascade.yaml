@@ -54,7 +54,7 @@ screener:
   reasoning_effort: minimal
   strategy: criteria
   prompt_name: screen_criteria
-  prompt_version: 2
+  prompt_version: 4
   criteria_prompt_version: 3
   criteria_model: gpt-5-mini
   criteria_reasoning_effort: low

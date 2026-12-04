@@ -604,3 +604,10 @@ about $0.40 on the dev sample, each behind the cost gate; a stronger screening m
 because the test run would cost about five times as much. All candidates, including the earlier ones,
 are reported in the dev results, so the tries are visible. Simpler alternative: keep D46's rule and the
 criteria@2 screener, accepting an LLM step that passes almost everything.
+Outcome (2026-12-03, `results/screening_dev.json`): three new `gpt-5-nano` candidates were tried.
+`criteria@3` (verdicts made more decisive) fell to macro recall 0.673; `zero_shot@3` (recall-first wording)
+reached 0.698; `criteria@4` (v2 plus "a record on a clearly different topic fails that inclusion criterion")
+reached 0.914 with `kept_share` 0.804, against `criteria@2`'s 0.932 and 0.901. Both criteria candidates meet
+the floor and the rule froze `criteria@4`. Caveat: `criteria@4` had 83 failed calls of 2,944 (81 OpenAI
+safety-filter rejections, "Invalid prompt" or "Request blocked", against 0 for `criteria@2`); failures count
+as passed to a human (D47), which lifts its recall a little and raises its `kept_share`.
