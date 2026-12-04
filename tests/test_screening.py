@@ -39,7 +39,7 @@ DECIDABLE = [c for c in CRIT.criteria if c.abstract_decidable]
 
 
 def verdicts(**v):
-    return [{"criterion_id": k, "verdict": x} for k, x in v.items()]
+    return dict(v)
 
 
 @pytest.mark.parametrize(
@@ -81,24 +81,24 @@ def test_zero_shot_keeps_the_model_decision():
     [
         {"I1": "met", "I2": "met"},  # missing E1
         {"I1": "met", "I2": "met", "E1": "not_met", "E2": "not_met"},  # undecidable one returned
-        {"I1": "met", "I2": "met", "E1": "not_met", "X9": "met"},  # invented
+        {"I1": "met", "I2": "met", "E1": "not_met", "exclusion": "met"},  # invented
     ],
 )
-def test_wrong_criterion_ids_raise(ids):
+def test_wrong_criterion_ids_fail_the_schema(ids):
     reply = {"decision": "include", "criteria": verdicts(**ids), "reason": "r"}
     with pytest.raises(StructuredOutputError) as info:
         sl.screen(Scripted([json.dumps(reply)]), "zero_shot", REVIEW, CRIT, RECORD)
-    assert info.value.trace.error_kind == "check"
+    assert info.value.trace.error_kind == "validation"
 
 
-def test_repeated_criterion_id_raises():
-    reply = {
-        "decision": "include",
-        "criteria": verdicts(I1="met", I2="met", E1="not_met") + verdicts(I1="met"),
-        "reason": "r",
-    }
-    with pytest.raises(StructuredOutputError):
-        sl.screen(Scripted([json.dumps(reply)]), "zero_shot", REVIEW, CRIT, RECORD)
+def test_schema_has_exactly_the_review_ids_and_check_ids_backs_it():
+    schema = sl.reply_schema(["I1", "I2", "E1"], with_decision=True).model_json_schema()
+    inner = schema["$defs"]["CriterionVerdicts"]
+    assert inner["required"] == ["I1", "I2", "E1"] and inner["additionalProperties"] is False
+    other = sl.reply_schema(["I1"], with_decision=False)
+    reply = other.model_validate({"criteria": {"I1": "met"}, "reason": "r"})
+    with pytest.raises(ValueError):
+        sl.check_ids(["I1", "I2"])(reply)
 
 
 def test_few_shot_refuses_an_example_from_the_target_review():
@@ -116,8 +116,8 @@ def test_few_shot_refuses_an_example_from_the_target_review():
 def test_screening_schemas_are_openai_strict():
     from evidence.llm.openai_provider import strict_schema
 
-    strict_schema(sl.ScreeningDecision.model_json_schema())
-    strict_schema(sl.CriteriaVerdicts.model_json_schema())
+    strict_schema(sl.reply_schema(["I1", "E1"], with_decision=True).model_json_schema())
+    strict_schema(sl.reply_schema(["I1", "E1"], with_decision=False).model_json_schema())
 
 
 def test_outcome_rows_counts_failures_as_sent_to_a_human():

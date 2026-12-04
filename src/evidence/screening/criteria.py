@@ -96,7 +96,7 @@ class ReviewCriteria(BaseModel):
     source_text: str
     hand_edits: list[str] = Field(
         default_factory=list,
-        description="Changes a person made to the parsed items after the spot-check, one line each.",
+        description="Changes a person made to the parsed items after the spot-check.",
     )
 
     def decidable(self) -> list[Criterion]:

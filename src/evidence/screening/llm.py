@@ -6,15 +6,16 @@
 - criteria: the model returns a verdict per criterion only; the decision is computed in code by
   `decide_from_verdicts`.
 
-Every reply must list exactly the review's abstract-decidable criterion ids, once each; a missing,
-extra, or repeated id raises StructuredOutputError (D4). Criteria an abstract cannot decide are
-not shown to the model (they are checked at full text).
+Every reply carries one verdict per abstract-decidable criterion id, under a schema built for the
+review with exactly those keys (D49); a mismatch raises StructuredOutputError (D4). Criteria an
+abstract cannot decide are not shown to the model (they are checked at full text).
 """
 
 from collections.abc import Sequence
+from functools import lru_cache
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, create_model
 
 from evidence.llm.base import LLMProvider
 from evidence.schemas import Criterion, Record, Review
@@ -23,9 +24,9 @@ from evidence.screening.criteria import ReviewCriteria
 Strategy = Literal["zero_shot", "few_shot", "criteria"]
 STRATEGIES: tuple[Strategy, ...] = ("zero_shot", "few_shot", "criteria")
 PROMPTS: dict[Strategy, tuple[str, int]] = {
-    "zero_shot": ("screen_zero_shot", 1),
-    "few_shot": ("screen_few_shot", 1),
-    "criteria": ("screen_criteria", 1),
+    "zero_shot": ("screen_zero_shot", 2),
+    "few_shot": ("screen_few_shot", 2),
+    "criteria": ("screen_criteria", 2),
 }
 Decision = Literal["include", "exclude", "uncertain"]
 Verdict = Literal["met", "not_met", "unclear"]
@@ -35,44 +36,44 @@ Verdict = Literal["met", "not_met", "unclear"]
 MAX_ABSTRACT_CHARS = 4000
 
 
-class CriterionCheck(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+def reply_schema(ids: Sequence[str], with_decision: bool) -> type[BaseModel]:
+    """The reply schema for one review: `criteria` is an object with exactly one required key per
+    criterion id (D4, amended in D49).
 
-    criterion_id: str
-    verdict: Verdict
-
-
-class ScreeningDecision(BaseModel):
-    """D4. For an exclusion criterion, "met" means the exclusion applies to the record."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    decision: Decision
-    criteria: list[CriterionCheck]
-    reason: str
+    D4's `list[CriterionCheck]` let the model write any id string: on the first dev run 224 of 458
+    zero-shot replies added ids such as "exclusion" or "Exclusion1", mostly for reviews whose
+    exclusion criteria are all full-text-only. With fixed keys, strict decoding cannot add, drop,
+    or repeat an id. These are not D4's arbitrary-key maps: every key is named in the schema.
+    For an exclusion criterion, "met" means the exclusion applies to the record.
+    """
+    return _reply_schema(tuple(ids), with_decision)
 
 
-class CriteriaVerdicts(BaseModel):
-    """The criteria strategy's reply: no decision field, so the model cannot override the rule."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    criteria: list[CriterionCheck]
-    reason: str
+@lru_cache(maxsize=512)
+def _reply_schema(ids: tuple[str, ...], with_decision: bool) -> type[BaseModel]:
+    if not ids:
+        raise ValueError("a review needs at least one criterion to judge")
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"repeated criterion ids: {ids}")
+    strict = ConfigDict(extra="forbid")
+    verdicts = create_model(
+        "CriterionVerdicts", __config__=strict, **{i: (Verdict, ...) for i in ids}
+    )
+    fields: dict = {"criteria": (verdicts, ...), "reason": (str, ...)}
+    if with_decision:
+        fields = {"decision": (Decision, ...), **fields}
+    name = "ScreeningDecision" if with_decision else "CriteriaVerdicts"
+    return create_model(name, __config__=strict, **fields)
 
 
 def check_ids(expected: Sequence[str]):
-    want = list(expected)
+    """The schema already fixes the keys; this states the rule in code as well (D4)."""
+    want = sorted(expected)
 
-    def check(reply: ScreeningDecision | CriteriaVerdicts) -> None:
-        got = [c.criterion_id for c in reply.criteria]
-        if sorted(got) != sorted(want):
-            missing = sorted(set(want) - set(got))
-            extra = sorted(set(got) - set(want))
-            dup = sorted({g for g in got if got.count(g) > 1})
-            raise ValueError(
-                f"criterion ids differ: missing {missing}, extra {extra}, repeated {dup}"
-            )
+    def check(reply: BaseModel) -> None:
+        got = sorted(reply.criteria.model_dump())
+        if got != want:
+            raise ValueError(f"criterion ids differ: expected {want}, got {got}")
 
     return check
 
@@ -202,15 +203,14 @@ def screen(
             raise ValueError(f"a few-shot example comes from the target review {review.key}")
         variables["examples"] = examples_block(examples)
     name, version = PROMPTS[strategy]
-    check = check_ids([c.id for c in decidable])
+    ids = [c.id for c in decidable]
+    schema = reply_schema(ids, with_decision=strategy != "criteria")
+    reply, trace = provider.generate(name, version, variables, schema, check=check_ids(ids))
+    verdicts = reply.criteria.model_dump()
     if strategy == "criteria":
-        reply, trace = provider.generate(name, version, variables, CriteriaVerdicts, check=check)
-        verdicts = {c.criterion_id: c.verdict for c in reply.criteria}
         decision = decide_from_verdicts(decidable, verdicts)
         model_decision = None
     else:
-        reply, trace = provider.generate(name, version, variables, ScreeningDecision, check=check)
-        verdicts = {c.criterion_id: c.verdict for c in reply.criteria}
         decision = model_decision = reply.decision
     return (
         ScreeningResult(
@@ -238,5 +238,5 @@ def request(
     if strategy == "few_shot":
         variables["examples"] = examples_block(examples)
     name, version = PROMPTS[strategy]
-    schema = CriteriaVerdicts if strategy == "criteria" else ScreeningDecision
-    return name, version, variables, schema
+    ids = [c.id for c in criteria.decidable()]
+    return name, version, variables, reply_schema(ids, with_decision=strategy != "criteria")

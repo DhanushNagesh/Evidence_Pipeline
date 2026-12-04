@@ -559,3 +559,18 @@ Hand edit (2026-12-03, after the final dev spot-check): Monschau_2025's I10 "chr
 and I11 "acute physical conditions" were parsed as two required criteria; the review makes both eligible,
 so they were changed to one any-of group (`any_of_2`). The edit is recorded in the file's `hand_edits`.
 It is the only hand edit; test reviews' criteria are parsed in the --final run and not edited.
+
+### D49 — Per-review reply schema with one key per criterion id (amends D4)
+2026-12-03 · proposed · defensible
+The first dev run used D4's `criteria: list[CriterionCheck]`. After 458 zero-shot calls, 224 had failed the
+id check (`llm_calls`, run_label `screen:dev`, prompt `screen_zero_shot/v1`): the model added ids such as
+"exclusion" or "Exclusion1", mostly for reviews whose exclusion criteria are all full-text-only and so are
+not shown. The run was stopped there ($0.048 spent). The reply schema is now built per review:
+`criteria` is an object whose properties are exactly that review's abstract-decidable criterion ids, all
+required, `additionalProperties: false`. Strict decoding then cannot add, drop or repeat an id, and the
+code check (D4) still runs on every reply. This is not the arbitrary-key `dict[str, X]` D4 rejected: every
+key is named in the schema, which Gemini and OpenAI both support. The screening prompts went to v2 for the
+wording change. Cost: the schema differs per review, so it is part of each request (and the cache key);
+OpenAI caches a compiled schema per distinct schema, so the first call of each review may be slower.
+Simpler alternative: an enum on `criterion_id` inside the list, which stops invented ids but not missing
+or repeated ones.
