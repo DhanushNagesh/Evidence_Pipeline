@@ -134,10 +134,12 @@ def run_many(
     """Apply fn to each item on a thread pool. Returns (item, result, error) in input order.
 
     Errors are returned, not raised, so one failed call cannot hide the others; the caller counts
-    them. BudgetExceededError is re-raised at once: every later call would fail the same way.
+    them. BudgetExceededError and QuotaExhaustedError are re-raised at once: every later call
+    would fail the same way, and counting them as failed records would corrupt the results.
     StalledRunError is raised when nothing finishes for `stall_seconds`; stuck threads cannot be
     killed, so the caller should exit the process (`os._exit`) and rerun from the cache.
     """
+    from evidence.llm.base import QuotaExhaustedError
     from evidence.llm.budget import BudgetExceededError
 
     items = list(items)
@@ -161,7 +163,7 @@ def run_many(
                 i = futures[fut]
                 try:
                     out[i] = (items[i], fut.result(), None)
-                except BudgetExceededError:
+                except (BudgetExceededError, QuotaExhaustedError):
                     raise
                 except Exception as exc:  # counted by the caller
                     out[i] = (items[i], None, exc)

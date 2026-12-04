@@ -291,3 +291,16 @@ def test_run_many_returns_errors_in_order_and_raises_on_a_stall():
     with pytest.raises(StalledRunError):
         run_many(lambda x: release.wait(5), [1], workers=1, stall_seconds=0.2)
     release.set()
+
+
+def test_run_many_stops_on_quota_exhaustion():
+    from evidence.llm.base import QuotaExhaustedError
+    from evidence.screening.runner import run_many
+
+    def fn(x):
+        if x == 3:
+            raise QuotaExhaustedError("OpenAI quota exhausted")
+        return x
+
+    with pytest.raises(QuotaExhaustedError):
+        run_many(fn, range(10), workers=1)

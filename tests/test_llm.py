@@ -393,7 +393,9 @@ def _status_error(code, body=None):
 def test_openai_out_of_quota_is_not_retried():
     body = {"type": "insufficient_quota", "code": "credit_balance_exhausted", "message": "x"}
     p = oai([_status_error(429, body)])
-    with pytest.raises(LLMCallError, match="quota"):
+    from evidence.llm.base import QuotaExhaustedError
+
+    with pytest.raises(QuotaExhaustedError, match="quota"):
         gen(p)
     assert len(p.client.responses.requests) == 1
 

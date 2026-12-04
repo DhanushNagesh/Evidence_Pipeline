@@ -43,6 +43,11 @@ class LLMCallError(RuntimeError):
         self.trace = trace
 
 
+class QuotaExhaustedError(LLMCallError):
+    """The provider refused for lack of credit or a reached spend limit. Every later call would
+    fail the same way, so a run must stop here rather than count the rest as failed records."""
+
+
 class Usage(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

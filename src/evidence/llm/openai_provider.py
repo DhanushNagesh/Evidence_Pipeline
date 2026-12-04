@@ -18,7 +18,13 @@ import openai
 from openai import OpenAI
 
 from evidence.config import get_settings
-from evidence.llm.base import LLMCallError, LLMProvider, RawResponse, Usage
+from evidence.llm.base import (
+    LLMCallError,
+    LLMProvider,
+    QuotaExhaustedError,
+    RawResponse,
+    Usage,
+)
 
 RETRY_STATUS = {408, 409, 429, 500, 502, 503, 504}
 
@@ -107,7 +113,7 @@ class OpenAIProvider(LLMProvider):
             except openai.APIStatusError as exc:
                 if exc.status_code in RETRY_STATUS and attempt < self.max_attempts:
                     if _out_of_quota(exc):
-                        raise LLMCallError(f"OpenAI quota exhausted: {exc.message}") from exc
+                        raise QuotaExhaustedError(f"OpenAI quota exhausted: {exc.message}") from exc
                     _sleep(attempt)
                     continue
                 raise LLMCallError(f"OpenAI API error {exc.status_code}: {exc.message}") from exc
