@@ -47,8 +47,9 @@ stage_a:
   rerank_depth: 200
 screener:
   chosen_on: dev split, 8 reviews (results/screening_dev.json)
-  selection_rule: highest macro recall; strategies within 0.01 of the best are tied and the tie goes to
-    the higher macro precision against the title/abstract label
+  selection_rule: 'D51: among candidates with macro recall >= 0.9 on dev, the lowest macro share of records
+    passed to a human (kept_share); if none reaches the floor, the highest macro recall, reported as an
+    LLM step that adds little'
   model: gpt-5-nano
   reasoning_effort: minimal
   strategy: criteria

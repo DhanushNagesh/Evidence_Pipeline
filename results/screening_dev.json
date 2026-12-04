@@ -78,11 +78,15 @@
       "expert_decision": "exclude"
     }
   ],
-  "selection_rule": "highest macro recall; strategies within 0.01 of the best are tied and the tie goes to the higher macro precision against the title/abstract label",
-  "chosen_strategy": "criteria",
-  "tied_on_recall": [
-    "criteria"
-  ],
+  "selection_rule": "D51: among candidates with macro recall >= 0.9 on dev, the lowest macro share of records passed to a human (kept_share); if none reaches the floor, the highest macro recall, reported as an LLM step that adds little",
+  "chosen_candidate": "criteria@2",
+  "selection": {
+    "chosen": "criteria@2",
+    "meeting_floor": [
+      "criteria@2"
+    ],
+    "floor_met": true
+  },
   "recall_ceiling": {
     "source": "results/synergy_profile.json",
     "all": 0.4283,
@@ -93,7 +97,7 @@
     }
   },
   "strategies": {
-    "zero_shot": {
+    "zero_shot@2": {
       "prompt": "screen_zero_shot/v2",
       "macro": {
         "recall": 0.7449,
@@ -364,9 +368,9 @@
         "latency_ms_p95": 2081.9
       },
       "failures_by_kind": {},
-      "wall_seconds": 2.6
+      "wall_seconds": 5.0
     },
-    "few_shot": {
+    "few_shot@2": {
       "prompt": "screen_few_shot/v2",
       "macro": {
         "recall": 0.6107,
@@ -639,32 +643,32 @@
       "failures_by_kind": {
         "parse": 1
       },
-      "wall_seconds": 5.2
+      "wall_seconds": 5.5
     },
-    "criteria": {
+    "criteria@2": {
       "prompt": "screen_criteria/v2",
       "macro": {
         "recall": 0.9316,
         "precision": 0.094,
-        "specificity": 0.1011,
-        "kept_share": 0.901,
-        "uncertain_rate": 0.8889,
-        "failure_rate": 0.0032,
+        "specificity": 0.1014,
+        "kept_share": 0.9007,
+        "uncertain_rate": 0.8918,
+        "failure_rate": 0.0,
         "worst_recall": {
           "key": "Sanchez-Acedo_2023",
           "recall": 0.85
         },
         "precision_population_weighted": 0.0238,
         "precision_vs_abstract_label": 0.1829,
-        "specificity_vs_abstract_label": 0.1022,
+        "specificity_vs_abstract_label": 0.1026,
         "precision_vs_abstract_label_population_weighted": 0.0872,
         "pooled_confusion": {
           "tp": 258,
-          "fp": 2391,
+          "fp": 2390,
           "fn": 14,
-          "tn": 281
+          "tn": 282
         },
-        "failed_total": 10
+        "failed_total": 0
       },
       "per_review": {
         "Ali_2024": {
@@ -730,27 +734,27 @@
           "included": 51,
           "confusion": {
             "tp": 50,
-            "fp": 328,
+            "fp": 327,
             "fn": 1,
-            "tn": 21
+            "tn": 22
           },
           "recall": 0.9804,
-          "precision": 0.1323,
-          "specificity": 0.0602,
-          "kept_share": 0.945,
-          "failed": 1,
+          "precision": 0.1326,
+          "specificity": 0.063,
+          "kept_share": 0.9425,
+          "failed": 0,
           "uncertain": 377,
           "uncertain_rate": 0.9425,
           "precision_population_weighted": 0.0072,
           "vs_abstract_label": {
             "confusion": {
               "tp": 53,
-              "fp": 325,
+              "fp": 324,
               "fn": 1,
-              "tn": 21
+              "tn": 22
             },
-            "precision": 0.1402,
-            "specificity": 0.0607,
+            "precision": 0.1406,
+            "specificity": 0.0636,
             "precision_population_weighted": 0.0163
           }
         },
@@ -794,9 +798,9 @@
           "precision": 0.0586,
           "specificity": 0.16,
           "kept_share": 0.8406,
-          "failed": 1,
-          "uncertain": 287,
-          "uncertain_rate": 0.8319,
+          "failed": 0,
+          "uncertain": 288,
+          "uncertain_rate": 0.8348,
           "vs_abstract_label": {
             "confusion": {
               "tp": 96,
@@ -821,9 +825,9 @@
           "precision": 0.2143,
           "specificity": 0.016,
           "kept_share": 0.98,
-          "failed": 2,
-          "uncertain": 390,
-          "uncertain_rate": 0.975,
+          "failed": 0,
+          "uncertain": 392,
+          "uncertain_rate": 0.98,
           "precision_population_weighted": 0.0259,
           "vs_abstract_label": {
             "confusion": {
@@ -850,9 +854,9 @@
           "precision": 0.045,
           "specificity": 0.2831,
           "kept_share": 0.7225,
-          "failed": 3,
-          "uncertain": 286,
-          "uncertain_rate": 0.715,
+          "failed": 0,
+          "uncertain": 289,
+          "uncertain_rate": 0.7225,
           "precision_population_weighted": 0.0157,
           "vs_abstract_label": {
             "confusion": {
@@ -879,9 +883,9 @@
           "precision": 0.0484,
           "specificity": 0.066,
           "kept_share": 0.93,
-          "failed": 3,
-          "uncertain": 368,
-          "uncertain_rate": 0.92,
+          "failed": 0,
+          "uncertain": 371,
+          "uncertain_rate": 0.9275,
           "precision_population_weighted": 0.0201,
           "vs_abstract_label": {
             "confusion": {
@@ -898,23 +902,573 @@
       },
       "usage": {
         "llm_calls": 2944,
-        "calls_with_reply": 2934,
-        "input_tokens": 3113515,
-        "output_tokens": 550156,
+        "calls_with_reply": 2944,
+        "input_tokens": 3125190,
+        "output_tokens": 552199,
         "thinking_tokens": 0,
-        "mean_input_tokens": 1061.2,
-        "mean_billed_output_tokens": 187.5,
-        "cost_usd": 0.375738,
+        "mean_input_tokens": 1061.5,
+        "mean_billed_output_tokens": 187.6,
+        "cost_usd": 0.377139,
         "pricing_tiers": {
-          "standard": 2934
+          "standard": 2944
         },
-        "latency_ms_p50": 1492.6,
-        "latency_ms_p95": 2255.1
+        "latency_ms_p50": 1494.6,
+        "latency_ms_p95": 2270.6
+      },
+      "failures_by_kind": {},
+      "wall_seconds": 4.4
+    },
+    "criteria@3": {
+      "prompt": "screen_criteria/v3",
+      "macro": {
+        "recall": 0.6732,
+        "precision": 0.134,
+        "specificity": 0.5463,
+        "kept_share": 0.4763,
+        "uncertain_rate": 0.2425,
+        "failure_rate": 0.0016,
+        "worst_recall": {
+          "key": "Xu_2022",
+          "recall": 0.3333
+        },
+        "precision_population_weighted": 0.0382,
+        "precision_vs_abstract_label": 0.2416,
+        "specificity_vs_abstract_label": 0.5577,
+        "precision_vs_abstract_label_population_weighted": 0.1311,
+        "pooled_confusion": {
+          "tp": 205,
+          "fp": 1133,
+          "fn": 67,
+          "tn": 1539
+        },
+        "failed_total": 4
+      },
+      "per_review": {
+        "Ali_2024": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 28,
+            "fp": 198,
+            "fn": 2,
+            "tn": 172
+          },
+          "recall": 0.9333,
+          "precision": 0.1239,
+          "specificity": 0.4649,
+          "kept_share": 0.565,
+          "failed": 1,
+          "uncertain": 31,
+          "uncertain_rate": 0.0775,
+          "precision_population_weighted": 0.0974,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 46,
+              "fp": 180,
+              "fn": 4,
+              "tn": 170
+            },
+            "precision": 0.2035,
+            "specificity": 0.4857,
+            "precision_population_weighted": 0.1794
+          }
+        },
+        "Butink_2023": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 14,
+            "fp": 70,
+            "fn": 16,
+            "tn": 300
+          },
+          "recall": 0.4667,
+          "precision": 0.1667,
+          "specificity": 0.8108,
+          "kept_share": 0.21,
+          "failed": 1,
+          "uncertain": 36,
+          "uncertain_rate": 0.09,
+          "precision_population_weighted": 0.0236,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 17,
+              "fp": 67,
+              "fn": 16,
+              "tn": 300
+            },
+            "precision": 0.2024,
+            "specificity": 0.8174,
+            "precision_population_weighted": 0.0655
+          }
+        },
+        "Monschau_2025": {
+          "n": 400,
+          "included": 51,
+          "confusion": {
+            "tp": 39,
+            "fp": 199,
+            "fn": 12,
+            "tn": 150
+          },
+          "recall": 0.7647,
+          "precision": 0.1639,
+          "specificity": 0.4298,
+          "kept_share": 0.595,
+          "failed": 0,
+          "uncertain": 238,
+          "uncertain_rate": 0.595,
+          "precision_population_weighted": 0.0092,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 40,
+              "fp": 198,
+              "fn": 14,
+              "tn": 148
+            },
+            "precision": 0.1681,
+            "specificity": 0.4277,
+            "precision_population_weighted": 0.0142
+          }
+        },
+        "Quevedo_2023": {
+          "n": 199,
+          "included": 18,
+          "confusion": {
+            "tp": 18,
+            "fp": 142,
+            "fn": 0,
+            "tn": 39
+          },
+          "recall": 1.0,
+          "precision": 0.1125,
+          "specificity": 0.2155,
+          "kept_share": 0.804,
+          "failed": 1,
+          "uncertain": 22,
+          "uncertain_rate": 0.1106,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 34,
+              "fp": 126,
+              "fn": 0,
+              "tn": 39
+            },
+            "precision": 0.2125,
+            "specificity": 0.2364
+          }
+        },
+        "Sanchez-Acedo_2023": {
+          "n": 345,
+          "included": 20,
+          "confusion": {
+            "tp": 8,
+            "fp": 145,
+            "fn": 12,
+            "tn": 180
+          },
+          "recall": 0.4,
+          "precision": 0.0523,
+          "specificity": 0.5538,
+          "kept_share": 0.4435,
+          "failed": 0,
+          "uncertain": 55,
+          "uncertain_rate": 0.1594,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 48,
+              "fp": 105,
+              "fn": 65,
+              "tn": 127
+            },
+            "precision": 0.3137,
+            "specificity": 0.5474
+          }
+        },
+        "van_Ballegooijen_2024": {
+          "n": 400,
+          "included": 87,
+          "confusion": {
+            "tp": 83,
+            "fp": 194,
+            "fn": 4,
+            "tn": 119
+          },
+          "recall": 0.954,
+          "precision": 0.2996,
+          "specificity": 0.3802,
+          "kept_share": 0.6925,
+          "failed": 1,
+          "uncertain": 253,
+          "uncertain_rate": 0.6325,
+          "precision_population_weighted": 0.0401,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 109,
+              "fp": 168,
+              "fn": 8,
+              "tn": 115
+            },
+            "precision": 0.3935,
+            "specificity": 0.4064,
+            "precision_population_weighted": 0.1687
+          }
+        },
+        "van_Hoorn_2020": {
+          "n": 400,
+          "included": 15,
+          "confusion": {
+            "tp": 8,
+            "fp": 81,
+            "fn": 7,
+            "tn": 304
+          },
+          "recall": 0.5333,
+          "precision": 0.0899,
+          "specificity": 0.7896,
+          "kept_share": 0.2225,
+          "failed": 0,
+          "uncertain": 88,
+          "uncertain_rate": 0.22,
+          "precision_population_weighted": 0.0323,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 19,
+              "fp": 70,
+              "fn": 50,
+              "tn": 261
+            },
+            "precision": 0.2135,
+            "specificity": 0.7885,
+            "precision_population_weighted": 0.1637
+          }
+        },
+        "Xu_2022": {
+          "n": 400,
+          "included": 21,
+          "confusion": {
+            "tp": 7,
+            "fp": 104,
+            "fn": 14,
+            "tn": 275
+          },
+          "recall": 0.3333,
+          "precision": 0.0631,
+          "specificity": 0.7256,
+          "kept_share": 0.2775,
+          "failed": 0,
+          "uncertain": 22,
+          "uncertain_rate": 0.055,
+          "precision_population_weighted": 0.0264,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 25,
+              "fp": 86,
+              "fn": 28,
+              "tn": 261
+            },
+            "precision": 0.2252,
+            "specificity": 0.7522,
+            "precision_population_weighted": 0.1949
+          }
+        }
+      },
+      "usage": {
+        "llm_calls": 2944,
+        "calls_with_reply": 2941,
+        "input_tokens": 3298321,
+        "output_tokens": 730425,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1121.5,
+        "mean_billed_output_tokens": 248.4,
+        "cost_usd": 0.457086,
+        "pricing_tiers": {
+          "standard": 2941
+        },
+        "latency_ms_p50": 1729.6,
+        "latency_ms_p95": 2941.5
       },
       "failures_by_kind": {
-        "api": 10
+        "parse": 1,
+        "api": 3
       },
-      "wall_seconds": 147.3
+      "wall_seconds": 17.1
+    },
+    "zero_shot@3": {
+      "prompt": "screen_zero_shot/v3",
+      "macro": {
+        "recall": 0.6984,
+        "precision": 0.2254,
+        "specificity": 0.7158,
+        "kept_share": 0.3252,
+        "uncertain_rate": 0.1638,
+        "failure_rate": 0.0017,
+        "worst_recall": {
+          "key": "Monschau_2025",
+          "recall": 0.3922
+        },
+        "precision_population_weighted": 0.0638,
+        "precision_vs_abstract_label": 0.3372,
+        "specificity_vs_abstract_label": 0.7304,
+        "precision_vs_abstract_label_population_weighted": 0.152,
+        "pooled_confusion": {
+          "tp": 196,
+          "fp": 770,
+          "fn": 76,
+          "tn": 1902
+        },
+        "failed_total": 5
+      },
+      "per_review": {
+        "Ali_2024": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 26,
+            "fp": 127,
+            "fn": 4,
+            "tn": 243
+          },
+          "recall": 0.8667,
+          "precision": 0.1699,
+          "specificity": 0.6568,
+          "kept_share": 0.3825,
+          "failed": 0,
+          "uncertain": 73,
+          "uncertain_rate": 0.1825,
+          "precision_population_weighted": 0.1351,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 41,
+              "fp": 112,
+              "fn": 9,
+              "tn": 238
+            },
+            "precision": 0.268,
+            "specificity": 0.68,
+            "precision_population_weighted": 0.2372
+          }
+        },
+        "Butink_2023": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 13,
+            "fp": 22,
+            "fn": 17,
+            "tn": 348
+          },
+          "recall": 0.4333,
+          "precision": 0.3714,
+          "specificity": 0.9405,
+          "kept_share": 0.0875,
+          "failed": 0,
+          "uncertain": 16,
+          "uncertain_rate": 0.04,
+          "precision_population_weighted": 0.0667,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 15,
+              "fp": 20,
+              "fn": 18,
+              "tn": 347
+            },
+            "precision": 0.4286,
+            "specificity": 0.9455,
+            "precision_population_weighted": 0.1515
+          }
+        },
+        "Monschau_2025": {
+          "n": 400,
+          "included": 51,
+          "confusion": {
+            "tp": 20,
+            "fp": 92,
+            "fn": 31,
+            "tn": 257
+          },
+          "recall": 0.3922,
+          "precision": 0.1786,
+          "specificity": 0.7364,
+          "kept_share": 0.28,
+          "failed": 2,
+          "uncertain": 45,
+          "uncertain_rate": 0.1125,
+          "precision_population_weighted": 0.0102,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 20,
+              "fp": 92,
+              "fn": 34,
+              "tn": 254
+            },
+            "precision": 0.1786,
+            "specificity": 0.7341,
+            "precision_population_weighted": 0.0102
+          }
+        },
+        "Quevedo_2023": {
+          "n": 199,
+          "included": 18,
+          "confusion": {
+            "tp": 18,
+            "fp": 41,
+            "fn": 0,
+            "tn": 140
+          },
+          "recall": 1.0,
+          "precision": 0.3051,
+          "specificity": 0.7735,
+          "kept_share": 0.2965,
+          "failed": 0,
+          "uncertain": 21,
+          "uncertain_rate": 0.1055,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 30,
+              "fp": 29,
+              "fn": 4,
+              "tn": 136
+            },
+            "precision": 0.5085,
+            "specificity": 0.8242
+          }
+        },
+        "Sanchez-Acedo_2023": {
+          "n": 345,
+          "included": 20,
+          "confusion": {
+            "tp": 8,
+            "fp": 87,
+            "fn": 12,
+            "tn": 238
+          },
+          "recall": 0.4,
+          "precision": 0.0842,
+          "specificity": 0.7323,
+          "kept_share": 0.2754,
+          "failed": 2,
+          "uncertain": 75,
+          "uncertain_rate": 0.2174,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 33,
+              "fp": 62,
+              "fn": 80,
+              "tn": 170
+            },
+            "precision": 0.3474,
+            "specificity": 0.7328
+          }
+        },
+        "van_Ballegooijen_2024": {
+          "n": 400,
+          "included": 87,
+          "confusion": {
+            "tp": 82,
+            "fp": 102,
+            "fn": 5,
+            "tn": 211
+          },
+          "recall": 0.9425,
+          "precision": 0.4457,
+          "specificity": 0.6741,
+          "kept_share": 0.46,
+          "failed": 1,
+          "uncertain": 101,
+          "uncertain_rate": 0.2525,
+          "precision_population_weighted": 0.0727,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 97,
+              "fp": 87,
+              "fn": 20,
+              "tn": 196
+            },
+            "precision": 0.5272,
+            "specificity": 0.6926,
+            "precision_population_weighted": 0.2091
+          }
+        },
+        "van_Hoorn_2020": {
+          "n": 400,
+          "included": 15,
+          "confusion": {
+            "tp": 9,
+            "fp": 42,
+            "fn": 6,
+            "tn": 343
+          },
+          "recall": 0.6,
+          "precision": 0.1765,
+          "specificity": 0.8909,
+          "kept_share": 0.1275,
+          "failed": 0,
+          "uncertain": 32,
+          "uncertain_rate": 0.08,
+          "precision_population_weighted": 0.0675,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 13,
+              "fp": 38,
+              "fn": 56,
+              "tn": 293
+            },
+            "precision": 0.2549,
+            "specificity": 0.8852,
+            "precision_population_weighted": 0.1563
+          }
+        },
+        "Xu_2022": {
+          "n": 400,
+          "included": 21,
+          "confusion": {
+            "tp": 20,
+            "fp": 257,
+            "fn": 1,
+            "tn": 122
+          },
+          "recall": 0.9524,
+          "precision": 0.0722,
+          "specificity": 0.3219,
+          "kept_share": 0.6925,
+          "failed": 0,
+          "uncertain": 128,
+          "uncertain_rate": 0.32,
+          "precision_population_weighted": 0.0305,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 51,
+              "fp": 226,
+              "fn": 2,
+              "tn": 121
+            },
+            "precision": 0.1841,
+            "specificity": 0.3487,
+            "precision_population_weighted": 0.1474
+          }
+        }
+      },
+      "usage": {
+        "llm_calls": 2944,
+        "calls_with_reply": 2940,
+        "input_tokens": 3537655,
+        "output_tokens": 589449,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1203.3,
+        "mean_billed_output_tokens": 200.5,
+        "cost_usd": 0.412662,
+        "pricing_tiers": {
+          "standard": 2940
+        },
+        "latency_ms_p50": 1558.8,
+        "latency_ms_p95": 2653.4
+      },
+      "failures_by_kind": {
+        "api": 4,
+        "parse": 1
+      },
+      "wall_seconds": 251.1
     }
   }
 }

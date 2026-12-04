@@ -327,7 +327,14 @@ def _items(jobs, outcomes, weights) -> dict[str, list[dict]]:
 
 # Every dev candidate tried, in order (D51). Replies of earlier candidates are cached, so rerunning
 # the list costs only the new ones.
-DEV_CANDIDATES = ["zero_shot@2", "few_shot@2", "criteria@2", "criteria@3", "zero_shot@3"]
+DEV_CANDIDATES = [
+    "zero_shot@2",
+    "few_shot@2",
+    "criteria@2",
+    "criteria@3",
+    "zero_shot@3",
+    "criteria@4",
+]
 
 
 def _sv(candidate: str):
