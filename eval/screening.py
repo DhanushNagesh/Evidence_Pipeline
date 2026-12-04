@@ -320,7 +320,7 @@ def _items(jobs, outcomes, weights) -> dict[str, list[dict]]:
 
 # Every dev candidate tried, in order (D51). Replies of earlier candidates are cached, so rerunning
 # the list costs only the new ones.
-DEV_CANDIDATES = ["zero_shot@2", "few_shot@2", "criteria@2"]
+DEV_CANDIDATES = ["zero_shot@2", "few_shot@2", "criteria@2", "criteria@3", "zero_shot@3"]
 
 
 def _sv(candidate: str):
@@ -364,7 +364,7 @@ def run_dev(confirm_spend: bool, freeze: bool, candidates: list[str]) -> dict:
 
     with open_provider("screen:dev") as provider:
         reqs = [
-            request(provider, *_sv(cand), r, c, lr.record, examples)
+            request(provider, _sv(cand)[0], r, c, lr.record, examples, _sv(cand)[1])
             for cand in candidates
             for r, c, lr in jobs
         ]
