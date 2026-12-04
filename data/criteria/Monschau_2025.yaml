@@ -53,12 +53,12 @@ criteria:
   kind: inclusion
   text: Studies examining chronic physical conditions
   abstract_decidable: true
-  role: required
+  role: any_of_2
 - id: I11
   kind: inclusion
   text: Studies examining acute physical conditions
   abstract_decidable: true
-  role: required
+  role: any_of_2
 - id: I12
   kind: inclusion
   text: Study analyzes PGHD in relation to any kind of treatment or medical recommendation
@@ -109,3 +109,6 @@ source_text: '1. Study Type Eligible are systematic reviews, literature reviews 
   only medication taking, but also other health behaviors such as attending follow-up appointments,implementing
   lifestyle changes (e.g., avoiding certain foods,engaging in specific exercise) and using medical devices,
   among others'
+hand_edits:
+- 'I10, I11: role required -> any_of_2 (the review makes chronic and acute conditions both
+  eligible, so they are alternatives). Edited by hand after the dev spot-check, 2026-12-03.'

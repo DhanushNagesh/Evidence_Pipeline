@@ -94,6 +94,10 @@ class ReviewCriteria(BaseModel):
     not_decidable_because: dict[str, Reason]
     source_overlap: dict[str, float]
     source_text: str
+    hand_edits: list[str] = Field(
+        default_factory=list,
+        description="Changes a person made to the parsed items after the spot-check, one line each.",
+    )
 
     def decidable(self) -> list[Criterion]:
         """Criteria the screener gives a verdict on: decidable from an abstract and not a note."""

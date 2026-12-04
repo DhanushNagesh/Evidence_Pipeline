@@ -555,3 +555,7 @@ left in the dev YAML, both recall-safe: Butink_2023 puts its design alternatives
 alternatives in one any-of group (a looser rule than the review's), and adds exclusions that restate its
 inclusions. Simpler alternative: no roles and let the model decide (zero_shot), which the dev comparison
 still includes.
+Hand edit (2026-12-03, after the final dev spot-check): Monschau_2025's I10 "chronic physical conditions"
+and I11 "acute physical conditions" were parsed as two required criteria; the review makes both eligible,
+so they were changed to one any-of group (`any_of_2`). The edit is recorded in the file's `hand_edits`.
+It is the only hand edit; test reviews' criteria are parsed in the --final run and not edited.
