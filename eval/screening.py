@@ -27,6 +27,7 @@ import argparse
 import faulthandler
 import json
 import logging
+import os
 import random
 import signal
 import time
@@ -59,7 +60,13 @@ from evidence.screening.llm import (
     request,
     screen,
 )
-from evidence.screening.runner import WORKHORSE, open_provider, run_many, spend_gate
+from evidence.screening.runner import (
+    WORKHORSE,
+    StalledRunError,
+    open_provider,
+    run_many,
+    spend_gate,
+)
 from evidence.splits import load_pool, load_reviews, load_splits, review_keys
 
 log = logging.getLogger("eval.screening")
@@ -656,6 +663,16 @@ def main(argv: list[str] | None = None) -> int:
     logging.getLogger("httpx").setLevel(logging.WARNING)
     # `kill -USR1 <pid>` prints every thread's stack, for diagnosing a stalled run.
     faulthandler.register(signal.SIGUSR1, all_threads=True)
+    try:
+        return _run(args, parser)
+    except StalledRunError as exc:
+        log.error("%s", exc)
+        # Stuck HTTP threads cannot be joined; exit hard so the rerun starts clean.
+        logging.shutdown()
+        os._exit(3)
+
+
+def _run(args, parser) -> int:
     if args.split == "dev":
         candidates = [c for c in args.candidates.split(",") if c]
         out = run_dev(args.confirm_spend, args.freeze, candidates)

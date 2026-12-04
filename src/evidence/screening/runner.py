@@ -7,7 +7,7 @@ without --confirm-spend or when the estimate exceeds what is left.
 
 import logging
 from collections.abc import Callable, Iterable, Iterator, Sequence
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from typing import Any
 
@@ -114,30 +114,61 @@ def spend_gate(
     return estimate
 
 
+class StalledRunError(RuntimeError):
+    """No call finished for STALL_SECONDS: some HTTP reads are stuck. Rerun; cached calls cost 0."""
+
+
+# Twice seen on dev: worker threads blocked in an OpenAI HTTPS read (waiting for response headers)
+# for over 20 minutes, although the client's timeout is 120 s. The cause is not known; a laptop
+# sleep during the run is one guess. This guard bounds the damage instead.
+STALL_SECONDS = 600
+
+
 def run_many(
-    fn: Callable[[Any], Any], items: Iterable[Any], *, workers: int = 8
+    fn: Callable[[Any], Any],
+    items: Iterable[Any],
+    *,
+    workers: int = 8,
+    stall_seconds: float = STALL_SECONDS,
 ) -> list[tuple[Any, Any, BaseException | None]]:
     """Apply fn to each item on a thread pool. Returns (item, result, error) in input order.
 
     Errors are returned, not raised, so one failed call cannot hide the others; the caller counts
     them. BudgetExceededError is re-raised at once: every later call would fail the same way.
+    StalledRunError is raised when nothing finishes for `stall_seconds`; stuck threads cannot be
+    killed, so the caller should exit the process (`os._exit`) and rerun from the cache.
     """
     from evidence.llm.budget import BudgetExceededError
 
     items = list(items)
     out: list[tuple[Any, Any, BaseException | None] | None] = [None] * len(items)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(fn, item): i for i, item in enumerate(items)}
-        for done, fut in enumerate(as_completed(futures), 1):
-            if done % 500 == 0:
-                log.info("run_many: %d of %d done", done, len(items))
-            i = futures[fut]
-            try:
-                out[i] = (items[i], fut.result(), None)
-            except BudgetExceededError:
-                for f in futures:
-                    f.cancel()
-                raise
-            except Exception as exc:  # counted by the caller
-                out[i] = (items[i], None, exc)
+    pool = ThreadPoolExecutor(max_workers=workers)
+    futures = {pool.submit(fn, item): i for i, item in enumerate(items)}
+    pending = set(futures)
+    done_count = 0
+    try:
+        while pending:
+            done, pending = wait(pending, timeout=stall_seconds, return_when=FIRST_COMPLETED)
+            if not done:
+                raise StalledRunError(
+                    f"no call finished in {stall_seconds:.0f} s; {len(pending)} of {len(items)} "
+                    "left. Rerun: finished calls are cached."
+                )
+            for fut in done:
+                done_count += 1
+                if done_count % 500 == 0:
+                    log.info("run_many: %d of %d done", done_count, len(items))
+                i = futures[fut]
+                try:
+                    out[i] = (items[i], fut.result(), None)
+                except BudgetExceededError:
+                    raise
+                except Exception as exc:  # counted by the caller
+                    out[i] = (items[i], None, exc)
+    except BaseException:
+        for f in pending:
+            f.cancel()
+        pool.shutdown(wait=False, cancel_futures=True)
+        raise
+    pool.shutdown(wait=True)
     return out  # type: ignore[return-value]

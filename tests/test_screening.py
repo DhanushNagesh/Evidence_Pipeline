@@ -271,3 +271,23 @@ def test_parse_candidate():
     assert sl.parse_candidate("zero_shot") == ("zero_shot", sl.PROMPTS["zero_shot"][1])
     with pytest.raises(ValueError):
         sl.parse_candidate("vibes@1")
+
+
+def test_run_many_returns_errors_in_order_and_raises_on_a_stall():
+    import threading
+
+    from evidence.screening.runner import StalledRunError, run_many
+
+    def fn(x):
+        if x == 2:
+            raise ValueError("bad")
+        return x * 10
+
+    out = run_many(fn, [1, 2, 3], workers=2)
+    assert [(i, r) for i, r, _ in out] == [(1, 10), (2, None), (3, 30)]
+    assert isinstance(out[1][2], ValueError)
+
+    release = threading.Event()
+    with pytest.raises(StalledRunError):
+        run_many(lambda x: release.wait(5), [1], workers=1, stall_seconds=0.2)
+    release.set()
