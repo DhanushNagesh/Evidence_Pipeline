@@ -574,3 +574,18 @@ wording change. Cost: the schema differs per review, so it is part of each reque
 OpenAI caches a compiled schema per distinct schema, so the first call of each review may be slower.
 Simpler alternative: an enum on `criterion_id` inside the list, which stops invented ids but not missing
 or repeated ones.
+
+### D50 — A sealed test run was started, then stopped before any metric existed
+2026-12-03 · accepted · defensible
+I said "Run the test now" after seeing the dev results, and `eval/screening.py --split test --final
+--confirm-spend` started with the frozen config committed at `1607a9e` (criteria strategy, `gpt-5-nano`).
+I then changed my answer to "Tune on dev first", and the run was stopped at 8,000 of 33,000 progress steps
+(8,463 screening calls logged), before any test metric was computed or printed and before
+`results/screening_test.json` existed. It made 8,463 `gpt-5-nano` screening calls ($1.0716, `llm_calls`
+run_label `screen:test:criteria`) and 23 `gpt-5-mini` criteria parses of the test reviews ($0.0532,
+`criteria_parse:test`). Nobody has looked at those replies or at any test number. Their cached replies
+stay in `llm_cache`; a later `--final` run reuses them only if it sends the identical request (same model,
+prompt version, schema and input). The 23 test criteria YAMLs it wrote are left untracked and untouched.
+Why I stopped: the frozen screener keeps about 90% of records on dev (`results/screening_dev.json`), so
+the LLM step would add little, and dev is the place to fix that. Changing the strategy now is a dev
+decision made before any test result was seen, recorded in D51.
