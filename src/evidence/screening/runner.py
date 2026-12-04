@@ -5,6 +5,7 @@ the estimated $ of the calls not yet cached and the Phase budget left, and refus
 without --confirm-spend or when the estimate exceeds what is left.
 """
 
+import logging
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
@@ -15,6 +16,8 @@ from evidence.llm.base import LLMProvider
 from evidence.llm.budget import BudgetGuard, Tier, load_prices, preflight, remaining_usd
 from evidence.llm.cache import PostgresCache
 from evidence.llm.trace import PostgresTracer
+
+log = logging.getLogger(__name__)
 
 # D44. reasoning_effort "minimal" is the lowest gpt-5-nano accepts.
 WORKHORSE = {"model": "gpt-5-nano", "reasoning_effort": "minimal"}
@@ -125,7 +128,9 @@ def run_many(
     out: list[tuple[Any, Any, BaseException | None] | None] = [None] * len(items)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(fn, item): i for i, item in enumerate(items)}
-        for fut in as_completed(futures):
+        for done, fut in enumerate(as_completed(futures), 1):
+            if done % 500 == 0:
+                log.info("run_many: %d of %d done", done, len(items))
             i = futures[fut]
             try:
                 out[i] = (items[i], fut.result(), None)

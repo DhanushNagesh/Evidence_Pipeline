@@ -23,9 +23,11 @@ human (D47). Recall is within the pool (D17), next to the recall ceiling.
 """
 
 import argparse
+import faulthandler
 import json
 import logging
 import random
+import signal
 import time
 from collections import Counter
 from datetime import date
@@ -571,6 +573,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--final applies to --split test only")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    # `kill -USR1 <pid>` prints every thread's stack, for diagnosing a stalled run.
+    faulthandler.register(signal.SIGUSR1, all_threads=True)
     if args.split == "dev":
         strategies = [s for s in args.strategies.split(",") if s]
         out = run_dev(args.confirm_spend, args.freeze, strategies)
