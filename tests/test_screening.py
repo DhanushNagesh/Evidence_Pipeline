@@ -241,3 +241,33 @@ def test_notes_are_shown_without_ids_and_never_judged():
         sl.decide_from_verdicts(crit.criteria, {})
     block = sl.criteria_block(GROUPED)
     assert "at least one of I2, I3 must be met" in block
+
+
+def _res(recall, kept):
+    return {"macro": {"recall": recall, "kept_share": kept}}
+
+
+def test_select_lowest_kept_share_above_the_floor():
+    results = {"a@1": _res(0.95, 0.80), "b@1": _res(0.91, 0.40), "c@1": _res(0.85, 0.20)}
+    sel = ev.select(results, floor=0.90)
+    assert (
+        sel["chosen"] == "b@1"
+        and sel["floor_met"]
+        and sorted(sel["meeting_floor"])
+        == [
+            "a@1",
+            "b@1",
+        ]
+    )
+
+
+def test_select_falls_back_to_highest_recall_and_says_so():
+    sel = ev.select({"a@1": _res(0.80, 0.30), "b@1": _res(0.85, 0.90)}, floor=0.90)
+    assert sel["chosen"] == "b@1" and not sel["floor_met"] and "adds little" in sel["note"]
+
+
+def test_parse_candidate():
+    assert sl.parse_candidate("criteria@3") == ("criteria", 3)
+    assert sl.parse_candidate("zero_shot") == ("zero_shot", sl.PROMPTS["zero_shot"][1])
+    with pytest.raises(ValueError):
+        sl.parse_candidate("vibes@1")

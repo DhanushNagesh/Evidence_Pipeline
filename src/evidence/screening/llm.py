@@ -28,6 +28,16 @@ PROMPTS: dict[Strategy, tuple[str, int]] = {
     "few_shot": ("screen_few_shot", 2),
     "criteria": ("screen_criteria", 2),
 }
+# A dev candidate is a strategy at a prompt version, written "criteria@3".
+
+
+def parse_candidate(text: str) -> tuple[Strategy, int]:
+    strategy, _, version = text.partition("@")
+    if strategy not in STRATEGIES:
+        raise ValueError(f"unknown strategy {strategy!r}")
+    return strategy, int(version) if version else PROMPTS[strategy][1]  # type: ignore[return-value]
+
+
 Decision = Literal["include", "exclude", "uncertain"]
 Verdict = Literal["met", "not_met", "unclear"]
 
@@ -186,6 +196,7 @@ def screen(
     criteria: ReviewCriteria,
     record: Record,
     examples: Sequence[FewShotExample] = (),
+    version: int | None = None,
 ):
     """One record through one strategy. Returns (ScreeningResult, CallTrace); raises
     StructuredOutputError or LLMCallError, never returns a default."""
@@ -202,7 +213,8 @@ def screen(
         if any(ex.review_key == review.key for ex in examples):
             raise ValueError(f"a few-shot example comes from the target review {review.key}")
         variables["examples"] = examples_block(examples)
-    name, version = PROMPTS[strategy]
+    name, default_version = PROMPTS[strategy]
+    version = version or default_version
     ids = [c.id for c in decidable]
     schema = reply_schema(ids, with_decision=strategy != "criteria")
     reply, trace = provider.generate(name, version, variables, schema, check=check_ids(ids))
@@ -227,6 +239,7 @@ def request(
     criteria: ReviewCriteria,
     record: Record,
     examples: Sequence[FewShotExample] = (),
+    version: int | None = None,
 ):
     """The (name, version, variables, schema) `screen` would send, for the spend gate."""
     variables = {
@@ -237,6 +250,7 @@ def request(
     }
     if strategy == "few_shot":
         variables["examples"] = examples_block(examples)
-    name, version = PROMPTS[strategy]
+    name, default_version = PROMPTS[strategy]
+    version = version or default_version
     ids = [c.id for c in criteria.decidable()]
     return name, version, variables, reply_schema(ids, with_decision=strategy != "criteria")

@@ -589,3 +589,18 @@ prompt version, schema and input). The 23 test criteria YAMLs it wrote are left 
 Why I stopped: the frozen screener keeps about 90% of records on dev (`results/screening_dev.json`), so
 the LLM step would add little, and dev is the place to fix that. Changing the strategy now is a dev
 decision made before any test result was seen, recorded in D51.
+
+### D51 — Screener selection: lowest share passed to a human among candidates with dev recall >= 0.90
+2026-12-03 · accepted (floor 0.90 set by me, relayed by the overseer session) · defensible
+Replaces D46's selection rule; D46's strategies, sample and criteria rule stand. D46's rule (highest macro
+recall, near-ties to precision) chose the criteria strategy at `screen_criteria/v2`, which kept 90.1% of dev
+records with an uncertain rate of 88.9% (`results/screening_dev.json` from that run), so it rewarded a
+screener that rarely commits. New rule, fixed before any further dev call: a candidate is a strategy at a
+prompt version (`criteria@3`). Among candidates whose macro recall over the 8 dev reviews is at least 0.90,
+choose the lowest macro `kept_share` (share of records passed on to a human: include, uncertain, or a failed
+call, D47); ties go to higher recall. If no candidate reaches 0.90, choose the highest recall and report
+that the LLM step adds little beyond stage A. At most three new `gpt-5-nano` candidates are tried, each at
+about $0.40 on the dev sample, each behind the cost gate; a stronger screening model needs my OK first,
+because the test run would cost about five times as much. All candidates, including the earlier ones,
+are reported in the dev results, so the tries are visible. Simpler alternative: keep D46's rule and the
+criteria@2 screener, accepting an LLM step that passes almost everything.

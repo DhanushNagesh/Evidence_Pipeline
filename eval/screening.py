@@ -1,15 +1,16 @@
 """Screening eval: LLM prompt strategies on dev, then the frozen cascade on test.
 
     uv run python -m eval.screening --split dev                          # estimate only
-    uv run python -m eval.screening --split dev --confirm-spend          # run 3 strategies
+    uv run python -m eval.screening --split dev --confirm-spend          # run every candidate
     uv run python -m eval.screening --split dev --confirm-spend --freeze # + write screener block
     uv run python -m eval.screening --split test --final                 # estimate only
     uv run python -m eval.screening --split test --final --confirm-spend # the one test run
 
 Dev (D46): per dev review, every included record plus seeded random excluded records up to 400,
-each screened by zero_shot, few_shot and criteria. Strategy rule: highest macro recall; strategies
-within 0.01 of the best are tied, and the tie goes to the higher macro precision against the
-title/abstract label (D9). Few-shot examples come from train reviews that are not dev reviews.
+each screened by every candidate (a strategy at a prompt version, DEV_CANDIDATES). Selection (D51,
+replacing D46's rule): among candidates with macro recall >= 0.90, the lowest share of records
+passed to a human; if none reaches 0.90, the highest recall, reported as an LLM step that adds
+little. Few-shot examples come from train reviews that are not dev reviews.
 
 Test (--final): refuses unless configs/frozen/cascade.yaml is committed and unmodified. Parses the
 test reviews' criteria with the frozen criteria prompt, scores every test record with stage A,
@@ -53,13 +54,13 @@ from evidence.screening.cascade_config import (
 from evidence.screening.features import feature_matrix, review_scores
 from evidence.screening.llm import (
     PROMPTS,
-    STRATEGIES,
     FewShotExample,
+    parse_candidate,
     request,
     screen,
 )
 from evidence.screening.runner import WORKHORSE, open_provider, run_many, spend_gate
-from evidence.splits import load_pool, load_reviews, load_splits
+from evidence.splits import load_pool, load_reviews, load_splits, review_keys
 
 log = logging.getLogger("eval.screening")
 RESULTS = PROJECT_ROOT / "results"
@@ -69,7 +70,12 @@ DEV_SAMPLE_MAX = 400
 FEW_SHOT_INCLUDES = 2
 FEW_SHOT_EXCLUDES = 2
 FEW_SHOT_ABSTRACT_CHARS = 1200
-RECALL_TIE = 0.01
+RECALL_FLOOR = 0.90
+SELECTION_RULE = (
+    f"D51: among candidates with macro recall >= {RECALL_FLOOR} on dev, the lowest macro share of "
+    "records passed to a human (kept_share); if none reaches the floor, the highest macro recall, "
+    "reported as an LLM step that adds little"
+)
 WORKERS = 16
 # Expected billed output tokens per call (visible + reasoning), for the pre-run estimate only.
 # Dev measures the real figure; the test estimate uses dev's measured mean instead.
@@ -257,20 +263,22 @@ def usage(conn, keys: list[str]) -> dict:
 # ---------- running a strategy
 
 
-def run_strategy(provider, strategy, jobs, examples) -> dict[tuple[str, str], dict]:
+def run_strategy(
+    provider, strategy, jobs, examples, version: int | None = None
+) -> dict[tuple[str, str], dict]:
     """jobs: (review, criteria, labeled record). Returns {(review key, openalex id): outcome}."""
 
     def one(job):
         review, crit, lr = job
-        return screen(provider, strategy, review, crit, lr.record, examples)
+        return screen(provider, strategy, review, crit, lr.record, examples, version)
 
     out = {}
     for (review, crit, lr), result, err in run_many(one, jobs, workers=WORKERS):
         key = (review.key, lr.record.openalex_id)
-        name, version, variables, schema = request(
-            provider, strategy, review, crit, lr.record, examples
+        name, v, variables, schema = request(
+            provider, strategy, review, crit, lr.record, examples, version
         )
-        cache_key = provider.request_key(name, version, variables, schema)[0]
+        cache_key = provider.request_key(name, v, variables, schema)[0]
         if err is None:
             res, _trace = result
             out[key] = {
@@ -310,8 +318,35 @@ def _items(jobs, outcomes, weights) -> dict[str, list[dict]]:
 
 # ---------- dev
 
+# Every dev candidate tried, in order (D51). Replies of earlier candidates are cached, so rerunning
+# the list costs only the new ones.
+DEV_CANDIDATES = ["zero_shot@2", "few_shot@2", "criteria@2"]
 
-def run_dev(confirm_spend: bool, freeze: bool, strategies: list[str]) -> dict:
+
+def _sv(candidate: str):
+    return parse_candidate(candidate)
+
+
+def select(results: dict[str, dict], floor: float = RECALL_FLOOR) -> dict:
+    """D51: among candidates with macro recall >= floor, the lowest macro kept_share (ties: higher
+    recall, then name). If none reaches the floor, the highest recall, flagged."""
+    ok = [c for c in results if results[c]["macro"]["recall"] >= floor]
+    if ok:
+        chosen = min(
+            ok, key=lambda c: (results[c]["macro"]["kept_share"], -results[c]["macro"]["recall"], c)
+        )
+        return {"chosen": chosen, "meeting_floor": ok, "floor_met": True}
+    chosen = max(results, key=lambda c: (results[c]["macro"]["recall"], c))
+    return {
+        "chosen": chosen,
+        "meeting_floor": [],
+        "floor_met": False,
+        "note": f"no candidate reached macro recall {floor}; the highest-recall one is frozen, and "
+        "the LLM step adds little beyond stage A",
+    }
+
+
+def run_dev(confirm_spend: bool, freeze: bool, candidates: list[str]) -> dict:
     reviews = load_reviews("dev")
     crits = {r.key: cr.load(r.key) for r in reviews}
     rng = random.Random(SEED)
@@ -329,22 +364,25 @@ def run_dev(confirm_spend: bool, freeze: bool, strategies: list[str]) -> dict:
 
     with open_provider("screen:dev") as provider:
         reqs = [
-            request(provider, s, r, c, lr.record, examples) for s in strategies for r, c, lr in jobs
+            request(provider, *_sv(cand), r, c, lr.record, examples)
+            for cand in candidates
+            for r, c, lr in jobs
         ]
         spend_gate(
             provider, reqs, output_tokens=DEV_OUTPUT_TOKENS_GUESS, confirm_spend=confirm_spend
         )
         results = {}
-        for s in strategies:
+        for s in candidates:
             t0 = time.perf_counter()
-            outcomes = run_strategy(provider, s, jobs, examples)
+            strategy, version = parse_candidate(s)
+            outcomes = run_strategy(provider, strategy, jobs, examples, version)
             by_review = _items(jobs, outcomes, weights)
             rows = {k: outcome_rows(v) for k, v in by_review.items()}
             with connect() as conn:
                 u = usage(conn, [o["cache_key"] for o in outcomes.values()])
             errors = Counter(o["error"].split(":")[0] for o in outcomes.values() if o["error"])
             results[s] = {
-                "prompt": f"{PROMPTS[s][0]}/v{PROMPTS[s][1]}",
+                "prompt": f"{PROMPTS[strategy][0]}/v{version}",
                 "macro": macro(rows),
                 "per_review": rows,
                 "usage": u,
@@ -353,9 +391,9 @@ def run_dev(confirm_spend: bool, freeze: bool, strategies: list[str]) -> dict:
             }
             log.info("dev %s macro %s", s, results[s]["macro"])
 
-    best_recall = max(results[s]["macro"]["recall"] for s in results)
-    tied = [s for s in results if results[s]["macro"]["recall"] >= best_recall - RECALL_TIE]
-    chosen = max(tied, key=lambda s: results[s]["macro"]["precision_vs_abstract_label"] or 0)
+    selection = select(results)
+    chosen = selection["chosen"]
+    chosen_strategy, chosen_version = parse_candidate(chosen)
     out = {
         "generated_by": "eval/screening.py --split dev"
         + (" --confirm-spend" if confirm_spend else "")
@@ -371,10 +409,9 @@ def run_dev(confirm_spend: bool, freeze: bool, strategies: list[str]) -> dict:
             "records": len(jobs),
         },
         "few_shot_examples": [e.model_dump(exclude={"record_abstract"}) for e in examples],
-        "selection_rule": f"highest macro recall; strategies within {RECALL_TIE} of the best are "
-        "tied and the tie goes to the higher macro precision against the title/abstract label",
-        "chosen_strategy": chosen,
-        "tied_on_recall": tied,
+        "selection_rule": SELECTION_RULE,
+        "chosen_candidate": chosen,
+        "selection": selection,
         "recall_ceiling": recall_ceiling(
             [r.key for r in reviews], {r.key: r.domain for r in reviews}
         ),
@@ -382,20 +419,20 @@ def run_dev(confirm_spend: bool, freeze: bool, strategies: list[str]) -> dict:
     }
     if freeze:
         cascade = load_cascade()
-        name, version = PROMPTS[chosen]
+        name = PROMPTS[chosen_strategy][0]
         cascade["screener"] = ScreenerConfig(
             chosen_on="dev split, 8 reviews (results/screening_dev.json)",
             selection_rule=out["selection_rule"],
             model=WORKHORSE["model"],
             reasoning_effort=WORKHORSE["reasoning_effort"],
-            strategy=chosen,
+            strategy=chosen_strategy,
             prompt_name=name,
-            prompt_version=version,
+            prompt_version=chosen_version,
             criteria_prompt_version=cr.PROMPT_VERSION,
             criteria_model=cr.CRITERIA_MODEL["model"],
             criteria_reasoning_effort=cr.CRITERIA_MODEL["reasoning_effort"],
             criteria_max_output_tokens=cr.CRITERIA_MODEL["max_output_tokens"],
-            few_shot_seed=SEED if chosen == "few_shot" else None,
+            few_shot_seed=SEED if chosen_strategy == "few_shot" else None,
         ).model_dump()
         write_cascade(cascade)
     return out
@@ -408,13 +445,11 @@ def run_test(final: bool, confirm_spend: bool) -> dict:
     commit = frozen_commit(CASCADE_PATH)
     frozen = load_frozen()
     sc = frozen.screener
-    if sc.criteria_prompt_version != cr.PROMPT_VERSION or PROMPTS[sc.strategy] != (
-        sc.prompt_name,
-        sc.prompt_version,
-    ):
-        raise RuntimeError("code prompt versions differ from the frozen config")
+    if sc.criteria_prompt_version != cr.PROMPT_VERSION or PROMPTS[sc.strategy][0] != sc.prompt_name:
+        raise RuntimeError("code prompt names or versions differ from the frozen config")
+    review_keys("test", final=final)  # the seal check, before anything else is read
     dev_results = json.loads((RESULTS / "screening_dev.json").read_text())
-    dev_usage = dev_results["strategies"][sc.strategy]["usage"]
+    dev_usage = dev_results["strategies"][f"{sc.strategy}@{sc.prompt_version}"]["usage"]
     t0 = time.perf_counter()
     reviews = load_reviews("test", final=final)
     pools = {r.key: load_pool(r.key, final=final) for r in reviews}
@@ -477,7 +512,7 @@ def run_test(final: bool, confirm_spend: bool) -> dict:
 
     with open_provider(f"screen:test:{sc.strategy}", **settings) as provider:
         jobs = [(r, crits[r.key], lr) for r in reviews for lr in pools[r.key]]
-        outcomes = run_strategy(provider, sc.strategy, jobs, examples)
+        outcomes = run_strategy(provider, sc.strategy, jobs, examples, sc.prompt_version)
 
     llm_rows, a_rows, c_rows = {}, {}, {}
     llm_keys, cascade_keys = [], []
@@ -607,7 +642,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--final", action="store_true", help="unseal test (frozen config only)")
     parser.add_argument("--confirm-spend", action="store_true")
     parser.add_argument("--freeze", action="store_true", help="dev: write the screener block")
-    parser.add_argument("--strategies", default=",".join(STRATEGIES))
+    parser.add_argument(
+        "--candidates",
+        default=",".join(DEV_CANDIDATES),
+        help="strategy@prompt_version, comma-separated",
+    )
     args = parser.parse_args(argv)
     if args.split == "test" and not args.final:
         parser.error("--split test needs --final (test reviews are sealed)")
@@ -618,8 +657,8 @@ def main(argv: list[str] | None = None) -> int:
     # `kill -USR1 <pid>` prints every thread's stack, for diagnosing a stalled run.
     faulthandler.register(signal.SIGUSR1, all_threads=True)
     if args.split == "dev":
-        strategies = [s for s in args.strategies.split(",") if s]
-        out = run_dev(args.confirm_spend, args.freeze, strategies)
+        candidates = [c for c in args.candidates.split(",") if c]
+        out = run_dev(args.confirm_spend, args.freeze, candidates)
         path = RESULTS / "screening_dev.json"
     else:
         if (RESULTS / "screening_test.json").exists():

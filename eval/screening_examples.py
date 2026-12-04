@@ -52,7 +52,9 @@ def main() -> int:
         )
         if sc.strategy == "few_shot":
             raise NotImplementedError("few-shot examples are not rebuilt here")
-        name, version, variables, schema = request(provider, sc.strategy, review, crit, lr.record)
+        name, version, variables, schema = request(
+            provider, sc.strategy, review, crit, lr.record, version=sc.prompt_version
+        )
         key = provider.request_key(name, version, variables, schema)[0]
         entry = PostgresCache(conn).get(key)
         if entry is None:
