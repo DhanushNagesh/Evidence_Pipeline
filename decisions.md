@@ -611,3 +611,12 @@ reached 0.914 with `kept_share` 0.804, against `criteria@2`'s 0.932 and 0.901. B
 the floor and the rule froze `criteria@4`. Caveat: `criteria@4` had 83 failed calls of 2,944 (81 OpenAI
 safety-filter rejections, "Invalid prompt" or "Request blocked", against 0 for `criteria@2`); failures count
 as passed to a human (D47), which lifts its recall a little and raises its `kept_share`.
+Amendment 2026-12-04: the run that produced `results/screening_test.json` (frozen config at `7a6b312`,
+`criteria@4`) was itself interrupted twice before it wrote anything, and resumed from the response cache
+each time with the same frozen config: once on purpose at 1,000 of 33,000, to add a guard that stops a run
+when OpenAI reports no credit (before, each refused call would have been counted as a failed record); once
+when the laptop slept at 16,500 of 33,000 and every open HTTPS read hung (the stall guard did not fire,
+because Python's timeouts do not count time the machine sleeps). The third start ran under `caffeinate`
+and wrote the results. Test metrics were computed once, at the end of that start; no test number was seen
+before it. Every replayed reply is the cached reply of an identical request, so the results equal those of
+one uninterrupted run.

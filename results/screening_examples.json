@@ -1,6 +1,6 @@
 {
   "generated_by": "eval/screening_examples.py",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "review": "van_Hoorn_2020",
   "rule": "the included record with the lowest stage-A score at or above the threshold",
   "record": {
@@ -44,7 +44,7 @@
   "llm": {
     "model": "gpt-5-nano",
     "strategy": "criteria",
-    "prompt": "screen_criteria/v2",
+    "prompt": "screen_criteria/v4",
     "criteria_shown": "Inclusion criteria (each must be met):\n- I4: the participants’ mean age had to be between 5 and 13 years\n- I5: studies addressed associations between DCD (or motor impairment) and early life factors (i.e. pregnancy-related factors, birth factors, child factors, or sociodemographic determinants)\nInclusion criteria, alternatives (at least one of I1, I2, I3 must be met):\n- I1: children who met the diagnostic criteria for DCD according to the Diagnostic and Statistical Manual of Mental Disorders (DSM), Fourth or Fifth Editions\n- I2: children with motor impairment as assessed with a standardized motor test (e.g. Movement Assessment Battery for Children [MABC] score below the 16th centile as a cut-off) or another appropriate, valid, reliable, and standardized motor test (appropriately norm-referenced)\n- I3: children with probable DCD identified by means of questionnaires like the DCD Questionnaire\nExclusion criteria (any one that applies excludes the record):\n- E1: included fewer than 10 participants\n- E2: reviews\n- E3: case-reports\n- E4: specifically addressed the effect of drugs (e.g. caffeine) or nutritional supplements (e.g. vitamin D and vitamin A)\n- E5: studies that included children with a neurological disorder such as cerebral palsy (CP)\nNotes from the review authors (context for the criteria above; no verdict):\n- Early life factors were defined as factors occurring in the period ranging from pregnancy until 3 months post-term\n- Studies that addressed the follow-up of specific groups of infants at increased risk of neurodevelopmental disorders (e.g. infants with neonatal hypoxic ischaemic encephalopathy or infants born preterm with a lesion of the brain but no diagnosis of CP) were eligible for our study",
     "reply_json": {
       "criteria": {
@@ -59,15 +59,15 @@
         "E4": "not_met",
         "E5": "not_met"
       },
-      "reason": "Record title/abstract describes follow-up of newborns treated with ECMO at age 5, focusing on neuromotor outcomes. It does not specify DCD diagnosis, motor impairment with standardized tests, or early life factors as defined. Exclusion criteria appear not to be clearly met (no drug/nutrition focus, etc.), but several exclusion criteria (E1-E5) are not evidently addressed in abstract; I labeled them not_met because not clearly excluded. Overall, information needed to determine inclusion criteria applicability is not present."
+      "reason": "The abstract is about follow-up of ECMO-treated newborns at age 5, focusing on neuromotor and cognitive outcomes. It does not mention DCD, inclusion criteria, or early-life risk factors as defined for the review. Consequently, eligibility criteria related to DCD population and early-life factors cannot be assessed as met; the topic clearly differs from the target condition (DCD associations). Exclusion criteria E1-E5: the abstract does include more than 10 participants, is not a review or case report, and does not discuss drugs/nutrition or CP explicitly, but the record is a primary follow-up study with neurological/motor outcomes in a specific clinical group (ECMO-treated neonates), which may still be excluded due to topic mismatch rather than the listed exclusions. The safe verdict is not_met for exclusion criteria as none clearly apply; however, since the study topic is not about DCD and early life associations, all inclusion criteria about DCD-related factors are unclear or not_met. The note: a strict interpretation yields E2, E3, E4, E5 as not_met because not reviews, case reports, drug/nutrition, or CP are explicitly addressed; but the core issue is topic mismatch, so I labeled inclusion criteria as unclear/not_met and exclusion criteria as not_met unless clearly applicable. If you want a stricter alignment, I can reassess with emphasis on topic mismatch as not_met for all inclusion items and E-related criteria as not_met due to lack of relevance. "
     },
     "tokens": {
-      "input": 1228,
-      "output": 196,
+      "input": 1289,
+      "output": 395,
       "thinking": 0
     },
-    "cost_usd": 0.0001398,
-    "latency_ms": 1489.6
+    "cost_usd": 0.00022244999999999999,
+    "latency_ms": 2621.1
   },
   "decision": "uncertain",
   "counts_as": "include (sent to full text)"
