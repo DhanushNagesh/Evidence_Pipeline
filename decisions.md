@@ -585,10 +585,21 @@ I then changed my answer to "Tune on dev first", and the run was stopped at 8,00
 run_label `screen:test:criteria`) and 23 `gpt-5-mini` criteria parses of the test reviews ($0.0532,
 `criteria_parse:test`). Nobody has looked at those replies or at any test number. Their cached replies
 stay in `llm_cache`; a later `--final` run reuses them only if it sends the identical request (same model,
-prompt version, schema and input). The 23 test criteria YAMLs it wrote are left untracked and untouched.
+prompt version, schema and input). The 23 test criteria YAMLs it wrote were left untracked and untouched at
+the time; they were committed later without edits (`6db88b6`).
 Why I stopped: the frozen screener keeps about 90% of records on dev (`results/screening_dev.json`), so
 the LLM step would add little, and dev is the place to fix that. Changing the strategy now is a dev
 decision made before any test result was seen, recorded in D51.
+Amendment 2026-12-04: the run that produced `results/screening_test.json` (frozen config at `7a6b312`,
+`criteria@4`) was itself interrupted twice before it wrote anything, and resumed from the response cache
+each time with the same frozen config: once on purpose at 1,000 of 33,000, to add a guard that stops a run
+when OpenAI reports no credit (before, each refused call would have been counted as a failed record); once
+when the laptop slept at 16,500 of 33,000 and every open HTTPS read hung (the stall guard did not fire,
+because Python's timeouts do not count time the machine sleeps). The third start ran under `caffeinate`
+and wrote the results. Test metrics were computed once, at the end of that start; no test number was seen
+before it. Each record's reply is the one first received for its request and cached; calls that failed at
+the API (no reply, so nothing cached) were sent again on each start, so their final count reflects the last
+start.
 
 ### D51 — Screener selection: lowest share passed to a human among candidates with dev recall >= 0.90
 2026-12-03 · accepted (floor 0.90 set by me, relayed by the overseer session) · defensible
@@ -608,19 +619,10 @@ Outcome (2026-12-03, `results/screening_dev.json`): three new `gpt-5-nano` candi
 `criteria@3` (verdicts made more decisive) fell to macro recall 0.673; `zero_shot@3` (recall-first wording)
 reached 0.698; `criteria@4` (v2 plus "a record on a clearly different topic fails that inclusion criterion")
 reached 0.914 with `kept_share` 0.804, against `criteria@2`'s 0.932 and 0.901. Both criteria candidates meet
-the floor and the rule froze `criteria@4`. Caveat: `criteria@4` had 83 failed calls of 2,944 (81 OpenAI
-safety-filter rejections, "Invalid prompt" or "Request blocked", against 0 for `criteria@2`); failures count
-as passed to a human (D47), which lifts its recall a little and raises its `kept_share`.
-Amendment 2026-12-04: the run that produced `results/screening_test.json` (frozen config at `7a6b312`,
-`criteria@4`) was itself interrupted twice before it wrote anything, and resumed from the response cache
-each time with the same frozen config: once on purpose at 1,000 of 33,000, to add a guard that stops a run
-when OpenAI reports no credit (before, each refused call would have been counted as a failed record); once
-when the laptop slept at 16,500 of 33,000 and every open HTTPS read hung (the stall guard did not fire,
-because Python's timeouts do not count time the machine sleeps). The third start ran under `caffeinate`
-and wrote the results. Test metrics were computed once, at the end of that start; no test number was seen
-before it. Each record's reply is the one first received for its request and cached; calls that failed at
-the API (no reply, so nothing cached) were sent again on each start, so their final count reflects the last
-start.
+the floor and the rule froze `criteria@4`. Caveat: `criteria@4` had 83 failed calls of 2,944 (81 refused by
+OpenAI's API: "Invalid prompt", flagged under its usage policy, or "Request blocked", which gives no reason;
+against 0 for `criteria@2`); failures count as passed to a human (D47), which lifts its recall a little and
+raises its `kept_share`.
 
 ### D52 — No comparison-model run on test
 2026-12-04 · accepted · defensible
