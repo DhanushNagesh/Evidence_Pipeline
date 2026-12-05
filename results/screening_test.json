@@ -1,0 +1,1812 @@
+{
+  "generated_by": "eval/screening.py --split test --final --confirm-spend",
+  "split": "test",
+  "date": "2026-12-04",
+  "n_reviews": 23,
+  "n_records": 33000,
+  "frozen_config": {
+    "path": "configs/frozen/cascade.yaml",
+    "commit": "7a6b3128e019d6da2024cf13c977ea186dc38d29",
+    "config": {
+      "stage_a": {
+        "chosen_on": "train split, 91 reviews (results/stage_a_train.json)",
+        "selection_rule": "highest threshold with out-of-fold macro recall >= 0.95 over train reviews, 5 folds grouped by review (seed 20261202)",
+        "threshold": 0.2666053547833247,
+        "model": {
+          "features": [
+            "pct_bm25",
+            "pct_bge",
+            "pct_medcpt",
+            "pct_hybrid",
+            "pct_rerank",
+            "in_rerank_top",
+            "log_rank_hybrid",
+            "log_pool_size"
+          ],
+          "mean": [
+            0.49999999999999484,
+            0.5000000000000001,
+            0.49999999999999967,
+            0.5000000000000001,
+            0.5000000000000001,
+            0.12844333620201395,
+            6.909375852612499,
+            7.906529622035247
+          ],
+          "scale": [
+            0.28885737040741055,
+            0.28886875377284865,
+            0.2888687537843714,
+            0.28886874526757295,
+            0.2888687530619426,
+            0.33458279332200414,
+            1.4172981464439312,
+            1.016909787007456
+          ],
+          "coef": [
+            0.0860986357547879,
+            0.9942402891197669,
+            0.5082139758461799,
+            -0.5554506967150359,
+            0.6337503400161143,
+            -0.13322362314585187,
+            -0.23061261924346005,
+            -0.3431657290554712
+          ],
+          "intercept": -1.0743020505883085
+        },
+        "rerank_depth": 200
+      },
+      "screener": {
+        "chosen_on": "dev split, 8 reviews (results/screening_dev.json)",
+        "selection_rule": "D51: among candidates with macro recall >= 0.9 on dev, the lowest macro share of records passed to a human (kept_share); if none reaches the floor, the highest macro recall, reported as an LLM step that adds little",
+        "model": "gpt-5-nano",
+        "reasoning_effort": "minimal",
+        "strategy": "criteria",
+        "prompt_name": "screen_criteria",
+        "prompt_version": 4,
+        "criteria_prompt_version": 3,
+        "criteria_model": "gpt-5-mini",
+        "criteria_reasoning_effort": "low",
+        "criteria_max_output_tokens": 8192,
+        "few_shot_seed": null
+      }
+    }
+  },
+  "recall_ceiling": {
+    "source": "results/synergy_profile.json",
+    "all": 0.3999,
+    "by_domain": {
+      "Health Sciences": 0.4121,
+      "Life Sciences": 0.75,
+      "Physical Sciences": 0.3795,
+      "Social Sciences": 0.3647
+    }
+  },
+  "prediction_rule": "include = include or uncertain (D10); a failed call has no label and counts as sent to a human (D47); stage A keeps records scoring >= its threshold",
+  "llm_failures": {
+    "total": 2187,
+    "rate": 0.066273,
+    "by_kind": {
+      "api": 2171,
+      "parse": 16
+    }
+  },
+  "systems": {
+    "stage_a_only": {
+      "macro": {
+        "recall": 0.9706,
+        "precision": 0.0582,
+        "specificity": 0.4123,
+        "kept_share": 0.601,
+        "uncertain_rate": 0.0,
+        "failure_rate": 0.0,
+        "worst_recall": {
+          "key": "Chakraborty_2023",
+          "recall": 0.8571
+        },
+        "precision_vs_abstract_label": 0.1902,
+        "specificity_vs_abstract_label": 0.4425,
+        "pooled_confusion": {
+          "tp": 573,
+          "fp": 15420,
+          "fn": 24,
+          "tn": 16983
+        },
+        "failed_total": 0,
+        "auto_excluded_share": 0.399
+      },
+      "per_review": {
+        "Abgaz_2023": {
+          "n": 288,
+          "included": 11,
+          "confusion": {
+            "tp": 11,
+            "fp": 179,
+            "fn": 0,
+            "tn": 98
+          },
+          "recall": 1.0,
+          "precision": 0.0579,
+          "specificity": 0.3538,
+          "kept_share": 0.6597,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 32,
+              "fp": 158,
+              "fn": 1,
+              "tn": 97
+            },
+            "precision": 0.1684,
+            "specificity": 0.3804
+          },
+          "auto_excluded_share": 0.3403
+        },
+        "Attai_2022": {
+          "n": 1726,
+          "included": 135,
+          "confusion": {
+            "tp": 129,
+            "fp": 778,
+            "fn": 6,
+            "tn": 813
+          },
+          "recall": 0.9556,
+          "precision": 0.1422,
+          "specificity": 0.511,
+          "kept_share": 0.5255,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.4745
+        },
+        "Boersma-van_Dam_2024": {
+          "n": 578,
+          "included": 24,
+          "confusion": {
+            "tp": 24,
+            "fp": 334,
+            "fn": 0,
+            "tn": 220
+          },
+          "recall": 1.0,
+          "precision": 0.067,
+          "specificity": 0.3971,
+          "kept_share": 0.6194,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 68,
+              "fp": 290,
+              "fn": 0,
+              "tn": 220
+            },
+            "precision": 0.1899,
+            "specificity": 0.4314
+          },
+          "auto_excluded_share": 0.3806
+        },
+        "Bos_2018": {
+          "n": 2241,
+          "included": 6,
+          "confusion": {
+            "tp": 6,
+            "fp": 1116,
+            "fn": 0,
+            "tn": 1119
+          },
+          "recall": 1.0,
+          "precision": 0.0053,
+          "specificity": 0.5007,
+          "kept_share": 0.5007,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.4993
+        },
+        "Bosch_2021": {
+          "n": 1716,
+          "included": 22,
+          "confusion": {
+            "tp": 21,
+            "fp": 913,
+            "fn": 1,
+            "tn": 781
+          },
+          "recall": 0.9545,
+          "precision": 0.0225,
+          "specificity": 0.461,
+          "kept_share": 0.5443,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.4557
+        },
+        "Chakraborty_2023": {
+          "n": 2233,
+          "included": 7,
+          "confusion": {
+            "tp": 6,
+            "fp": 1130,
+            "fn": 1,
+            "tn": 1096
+          },
+          "recall": 0.8571,
+          "precision": 0.0053,
+          "specificity": 0.4924,
+          "kept_share": 0.5087,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 34,
+              "fp": 1102,
+              "fn": 7,
+              "tn": 1090
+            },
+            "precision": 0.0299,
+            "specificity": 0.4973
+          },
+          "auto_excluded_share": 0.4913
+        },
+        "Chueca_2023": {
+          "n": 609,
+          "included": 16,
+          "confusion": {
+            "tp": 16,
+            "fp": 368,
+            "fn": 0,
+            "tn": 225
+          },
+          "recall": 1.0,
+          "precision": 0.0417,
+          "specificity": 0.3794,
+          "kept_share": 0.6305,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 30,
+              "fp": 354,
+              "fn": 8,
+              "tn": 217
+            },
+            "precision": 0.0781,
+            "specificity": 0.38
+          },
+          "auto_excluded_share": 0.3695
+        },
+        "Donners_2021": {
+          "n": 119,
+          "included": 14,
+          "confusion": {
+            "tp": 14,
+            "fp": 69,
+            "fn": 0,
+            "tn": 36
+          },
+          "recall": 1.0,
+          "precision": 0.1687,
+          "specificity": 0.3429,
+          "kept_share": 0.6975,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.3025
+        },
+        "Eggmann_2023": {
+          "n": 266,
+          "included": 9,
+          "confusion": {
+            "tp": 9,
+            "fp": 178,
+            "fn": 0,
+            "tn": 79
+          },
+          "recall": 1.0,
+          "precision": 0.0481,
+          "specificity": 0.3074,
+          "kept_share": 0.703,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.297
+        },
+        "Hall_2011": {
+          "n": 340,
+          "included": 4,
+          "confusion": {
+            "tp": 4,
+            "fp": 225,
+            "fn": 0,
+            "tn": 111
+          },
+          "recall": 1.0,
+          "precision": 0.0175,
+          "specificity": 0.3304,
+          "kept_share": 0.6735,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.3265
+        },
+        "Harms_2024": {
+          "n": 840,
+          "included": 48,
+          "confusion": {
+            "tp": 47,
+            "fp": 466,
+            "fn": 1,
+            "tn": 326
+          },
+          "recall": 0.9792,
+          "precision": 0.0916,
+          "specificity": 0.4116,
+          "kept_share": 0.6107,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 87,
+              "fp": 426,
+              "fn": 5,
+              "tn": 322
+            },
+            "precision": 0.1696,
+            "specificity": 0.4305
+          },
+          "auto_excluded_share": 0.3893
+        },
+        "Kerschbaumer_2024b": {
+          "n": 1145,
+          "included": 15,
+          "confusion": {
+            "tp": 14,
+            "fp": 650,
+            "fn": 1,
+            "tn": 480
+          },
+          "recall": 0.9333,
+          "precision": 0.0211,
+          "specificity": 0.4248,
+          "kept_share": 0.5799,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.4201
+        },
+        "Lewowski_2021": {
+          "n": 329,
+          "included": 9,
+          "confusion": {
+            "tp": 9,
+            "fp": 216,
+            "fn": 0,
+            "tn": 104
+          },
+          "recall": 1.0,
+          "precision": 0.04,
+          "specificity": 0.325,
+          "kept_share": 0.6839,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 29,
+              "fp": 196,
+              "fn": 1,
+              "tn": 103
+            },
+            "precision": 0.1289,
+            "specificity": 0.3445
+          },
+          "auto_excluded_share": 0.3161
+        },
+        "Menon_2022": {
+          "n": 485,
+          "included": 35,
+          "confusion": {
+            "tp": 32,
+            "fp": 290,
+            "fn": 3,
+            "tn": 160
+          },
+          "recall": 0.9143,
+          "precision": 0.0994,
+          "specificity": 0.3556,
+          "kept_share": 0.6639,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.3361
+        },
+        "Moran_2020": {
+          "n": 1992,
+          "included": 39,
+          "confusion": {
+            "tp": 36,
+            "fp": 1017,
+            "fn": 3,
+            "tn": 936
+          },
+          "recall": 0.9231,
+          "precision": 0.0342,
+          "specificity": 0.4793,
+          "kept_share": 0.5286,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 159,
+              "fp": 894,
+              "fn": 34,
+              "tn": 905
+            },
+            "precision": 0.151,
+            "specificity": 0.5031
+          },
+          "auto_excluded_share": 0.4714
+        },
+        "Parodis_2023b": {
+          "n": 1679,
+          "included": 33,
+          "confusion": {
+            "tp": 31,
+            "fp": 858,
+            "fn": 2,
+            "tn": 788
+          },
+          "recall": 0.9394,
+          "precision": 0.0349,
+          "specificity": 0.4787,
+          "kept_share": 0.5295,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.4705
+        },
+        "Roberts_2021": {
+          "n": 883,
+          "included": 3,
+          "confusion": {
+            "tp": 3,
+            "fp": 526,
+            "fn": 0,
+            "tn": 354
+          },
+          "recall": 1.0,
+          "precision": 0.0057,
+          "specificity": 0.4023,
+          "kept_share": 0.5991,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 12,
+              "fp": 517,
+              "fn": 1,
+              "tn": 353
+            },
+            "precision": 0.0227,
+            "specificity": 0.4057
+          },
+          "auto_excluded_share": 0.4009
+        },
+        "Seghers_2022": {
+          "n": 1759,
+          "included": 16,
+          "confusion": {
+            "tp": 16,
+            "fp": 925,
+            "fn": 0,
+            "tn": 818
+          },
+          "recall": 1.0,
+          "precision": 0.017,
+          "specificity": 0.4693,
+          "kept_share": 0.535,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.465
+        },
+        "Theobald_2021": {
+          "n": 70,
+          "included": 9,
+          "confusion": {
+            "tp": 9,
+            "fp": 44,
+            "fn": 0,
+            "tn": 17
+          },
+          "recall": 1.0,
+          "precision": 0.1698,
+          "specificity": 0.2787,
+          "kept_share": 0.7571,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 35,
+              "fp": 18,
+              "fn": 2,
+              "tn": 15
+            },
+            "precision": 0.6604,
+            "specificity": 0.4545
+          },
+          "auto_excluded_share": 0.2429
+        },
+        "Toffalini_2021": {
+          "n": 328,
+          "included": 22,
+          "confusion": {
+            "tp": 22,
+            "fp": 206,
+            "fn": 0,
+            "tn": 100
+          },
+          "recall": 1.0,
+          "precision": 0.0965,
+          "specificity": 0.3268,
+          "kept_share": 0.6951,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 87,
+              "fp": 141,
+              "fn": 2,
+              "tn": 98
+            },
+            "precision": 0.3816,
+            "specificity": 0.41
+          },
+          "auto_excluded_share": 0.3049
+        },
+        "Tumkaya_2018": {
+          "n": 481,
+          "included": 39,
+          "confusion": {
+            "tp": 35,
+            "fp": 276,
+            "fn": 4,
+            "tn": 166
+          },
+          "recall": 0.8974,
+          "precision": 0.1125,
+          "specificity": 0.3756,
+          "kept_share": 0.6466,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 78,
+              "fp": 233,
+              "fn": 10,
+              "tn": 160
+            },
+            "precision": 0.2508,
+            "specificity": 0.4071
+          },
+          "auto_excluded_share": 0.3534
+        },
+        "Walker_2018": {
+          "n": 11735,
+          "included": 64,
+          "confusion": {
+            "tp": 62,
+            "fp": 3997,
+            "fn": 2,
+            "tn": 7674
+          },
+          "recall": 0.9688,
+          "precision": 0.0153,
+          "specificity": 0.6575,
+          "kept_share": 0.3459,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 208,
+              "fp": 3851,
+              "fn": 18,
+              "tn": 7658
+            },
+            "precision": 0.0512,
+            "specificity": 0.6654
+          },
+          "auto_excluded_share": 0.6541
+        },
+        "van_der_Waal_2022": {
+          "n": 1158,
+          "included": 17,
+          "confusion": {
+            "tp": 17,
+            "fp": 659,
+            "fn": 0,
+            "tn": 482
+          },
+          "recall": 1.0,
+          "precision": 0.0251,
+          "specificity": 0.4224,
+          "kept_share": 0.5838,
+          "failed": 0,
+          "uncertain": 0,
+          "uncertain_rate": 0.0,
+          "auto_excluded_share": 0.4162
+        }
+      }
+    },
+    "llm_only": {
+      "macro": {
+        "recall": 0.7664,
+        "precision": 0.046,
+        "specificity": 0.336,
+        "kept_share": 0.6684,
+        "uncertain_rate": 0.643,
+        "failure_rate": 0.0128,
+        "worst_recall": {
+          "key": "Roberts_2021",
+          "recall": 0.3333
+        },
+        "precision_vs_abstract_label": 0.1517,
+        "specificity_vs_abstract_label": 0.3428,
+        "pooled_confusion": {
+          "tp": 423,
+          "fp": 21272,
+          "fn": 174,
+          "tn": 11131
+        },
+        "failed_total": 2187,
+        "auto_excluded_share": 0.0
+      },
+      "per_review": {
+        "Abgaz_2023": {
+          "n": 288,
+          "included": 11,
+          "confusion": {
+            "tp": 10,
+            "fp": 246,
+            "fn": 1,
+            "tn": 31
+          },
+          "recall": 0.9091,
+          "precision": 0.0391,
+          "specificity": 0.1119,
+          "kept_share": 0.8889,
+          "failed": 0,
+          "uncertain": 254,
+          "uncertain_rate": 0.8819,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 32,
+              "fp": 224,
+              "fn": 1,
+              "tn": 31
+            },
+            "precision": 0.125,
+            "specificity": 0.1216
+          }
+        },
+        "Attai_2022": {
+          "n": 1726,
+          "included": 135,
+          "confusion": {
+            "tp": 94,
+            "fp": 840,
+            "fn": 41,
+            "tn": 751
+          },
+          "recall": 0.6963,
+          "precision": 0.1006,
+          "specificity": 0.472,
+          "kept_share": 0.5411,
+          "failed": 2,
+          "uncertain": 927,
+          "uncertain_rate": 0.5371
+        },
+        "Boersma-van_Dam_2024": {
+          "n": 578,
+          "included": 24,
+          "confusion": {
+            "tp": 20,
+            "fp": 380,
+            "fn": 4,
+            "tn": 174
+          },
+          "recall": 0.8333,
+          "precision": 0.05,
+          "specificity": 0.3141,
+          "kept_share": 0.692,
+          "failed": 0,
+          "uncertain": 400,
+          "uncertain_rate": 0.692,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 49,
+              "fp": 351,
+              "fn": 19,
+              "tn": 159
+            },
+            "precision": 0.1225,
+            "specificity": 0.3118
+          }
+        },
+        "Bos_2018": {
+          "n": 2241,
+          "included": 6,
+          "confusion": {
+            "tp": 6,
+            "fp": 2068,
+            "fn": 0,
+            "tn": 167
+          },
+          "recall": 1.0,
+          "precision": 0.0029,
+          "specificity": 0.0747,
+          "kept_share": 0.9255,
+          "failed": 0,
+          "uncertain": 2074,
+          "uncertain_rate": 0.9255
+        },
+        "Bosch_2021": {
+          "n": 1716,
+          "included": 22,
+          "confusion": {
+            "tp": 22,
+            "fp": 1471,
+            "fn": 0,
+            "tn": 223
+          },
+          "recall": 1.0,
+          "precision": 0.0147,
+          "specificity": 0.1316,
+          "kept_share": 0.87,
+          "failed": 5,
+          "uncertain": 1483,
+          "uncertain_rate": 0.8642
+        },
+        "Chakraborty_2023": {
+          "n": 2233,
+          "included": 7,
+          "confusion": {
+            "tp": 6,
+            "fp": 2131,
+            "fn": 1,
+            "tn": 95
+          },
+          "recall": 0.8571,
+          "precision": 0.0028,
+          "specificity": 0.0427,
+          "kept_share": 0.957,
+          "failed": 1,
+          "uncertain": 1651,
+          "uncertain_rate": 0.7394,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 38,
+              "fp": 2099,
+              "fn": 3,
+              "tn": 93
+            },
+            "precision": 0.0178,
+            "specificity": 0.0424
+          }
+        },
+        "Chueca_2023": {
+          "n": 609,
+          "included": 16,
+          "confusion": {
+            "tp": 13,
+            "fp": 439,
+            "fn": 3,
+            "tn": 154
+          },
+          "recall": 0.8125,
+          "precision": 0.0288,
+          "specificity": 0.2597,
+          "kept_share": 0.7422,
+          "failed": 1,
+          "uncertain": 450,
+          "uncertain_rate": 0.7389,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 32,
+              "fp": 420,
+              "fn": 6,
+              "tn": 151
+            },
+            "precision": 0.0708,
+            "specificity": 0.2644
+          }
+        },
+        "Donners_2021": {
+          "n": 119,
+          "included": 14,
+          "confusion": {
+            "tp": 14,
+            "fp": 102,
+            "fn": 0,
+            "tn": 3
+          },
+          "recall": 1.0,
+          "precision": 0.1207,
+          "specificity": 0.0286,
+          "kept_share": 0.9748,
+          "failed": 0,
+          "uncertain": 116,
+          "uncertain_rate": 0.9748
+        },
+        "Eggmann_2023": {
+          "n": 266,
+          "included": 9,
+          "confusion": {
+            "tp": 6,
+            "fp": 87,
+            "fn": 3,
+            "tn": 170
+          },
+          "recall": 0.6667,
+          "precision": 0.0645,
+          "specificity": 0.6615,
+          "kept_share": 0.3496,
+          "failed": 1,
+          "uncertain": 80,
+          "uncertain_rate": 0.3008
+        },
+        "Hall_2011": {
+          "n": 340,
+          "included": 4,
+          "confusion": {
+            "tp": 4,
+            "fp": 210,
+            "fn": 0,
+            "tn": 126
+          },
+          "recall": 1.0,
+          "precision": 0.0187,
+          "specificity": 0.375,
+          "kept_share": 0.6294,
+          "failed": 0,
+          "uncertain": 213,
+          "uncertain_rate": 0.6265
+        },
+        "Harms_2024": {
+          "n": 840,
+          "included": 48,
+          "confusion": {
+            "tp": 33,
+            "fp": 404,
+            "fn": 15,
+            "tn": 388
+          },
+          "recall": 0.6875,
+          "precision": 0.0755,
+          "specificity": 0.4899,
+          "kept_share": 0.5202,
+          "failed": 2,
+          "uncertain": 435,
+          "uncertain_rate": 0.5179,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 57,
+              "fp": 380,
+              "fn": 35,
+              "tn": 368
+            },
+            "precision": 0.1304,
+            "specificity": 0.492
+          }
+        },
+        "Kerschbaumer_2024b": {
+          "n": 1145,
+          "included": 15,
+          "confusion": {
+            "tp": 12,
+            "fp": 729,
+            "fn": 3,
+            "tn": 401
+          },
+          "recall": 0.8,
+          "precision": 0.0162,
+          "specificity": 0.3549,
+          "kept_share": 0.6472,
+          "failed": 0,
+          "uncertain": 741,
+          "uncertain_rate": 0.6472
+        },
+        "Lewowski_2021": {
+          "n": 329,
+          "included": 9,
+          "confusion": {
+            "tp": 9,
+            "fp": 273,
+            "fn": 0,
+            "tn": 47
+          },
+          "recall": 1.0,
+          "precision": 0.0319,
+          "specificity": 0.1469,
+          "kept_share": 0.8571,
+          "failed": 0,
+          "uncertain": 280,
+          "uncertain_rate": 0.8511,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 26,
+              "fp": 256,
+              "fn": 4,
+              "tn": 43
+            },
+            "precision": 0.0922,
+            "specificity": 0.1438
+          }
+        },
+        "Menon_2022": {
+          "n": 485,
+          "included": 35,
+          "confusion": {
+            "tp": 16,
+            "fp": 142,
+            "fn": 19,
+            "tn": 308
+          },
+          "recall": 0.4571,
+          "precision": 0.1013,
+          "specificity": 0.6844,
+          "kept_share": 0.3258,
+          "failed": 4,
+          "uncertain": 152,
+          "uncertain_rate": 0.3134
+        },
+        "Moran_2020": {
+          "n": 1992,
+          "included": 39,
+          "confusion": {
+            "tp": 14,
+            "fp": 670,
+            "fn": 25,
+            "tn": 1283
+          },
+          "recall": 0.359,
+          "precision": 0.0205,
+          "specificity": 0.6569,
+          "kept_share": 0.3434,
+          "failed": 3,
+          "uncertain": 680,
+          "uncertain_rate": 0.3414,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 81,
+              "fp": 603,
+              "fn": 112,
+              "tn": 1196
+            },
+            "precision": 0.1184,
+            "specificity": 0.6648
+          }
+        },
+        "Parodis_2023b": {
+          "n": 1679,
+          "included": 33,
+          "confusion": {
+            "tp": 20,
+            "fp": 898,
+            "fn": 13,
+            "tn": 748
+          },
+          "recall": 0.6061,
+          "precision": 0.0218,
+          "specificity": 0.4544,
+          "kept_share": 0.5468,
+          "failed": 5,
+          "uncertain": 913,
+          "uncertain_rate": 0.5438
+        },
+        "Roberts_2021": {
+          "n": 883,
+          "included": 3,
+          "confusion": {
+            "tp": 1,
+            "fp": 383,
+            "fn": 2,
+            "tn": 497
+          },
+          "recall": 0.3333,
+          "precision": 0.0026,
+          "specificity": 0.5648,
+          "kept_share": 0.4349,
+          "failed": 11,
+          "uncertain": 373,
+          "uncertain_rate": 0.4224,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 5,
+              "fp": 379,
+              "fn": 8,
+              "tn": 491
+            },
+            "precision": 0.013,
+            "specificity": 0.5644
+          }
+        },
+        "Seghers_2022": {
+          "n": 1759,
+          "included": 16,
+          "confusion": {
+            "tp": 14,
+            "fp": 1520,
+            "fn": 2,
+            "tn": 223
+          },
+          "recall": 0.875,
+          "precision": 0.0091,
+          "specificity": 0.1279,
+          "kept_share": 0.8721,
+          "failed": 10,
+          "uncertain": 1524,
+          "uncertain_rate": 0.8664
+        },
+        "Theobald_2021": {
+          "n": 70,
+          "included": 9,
+          "confusion": {
+            "tp": 9,
+            "fp": 53,
+            "fn": 0,
+            "tn": 8
+          },
+          "recall": 1.0,
+          "precision": 0.1452,
+          "specificity": 0.1311,
+          "kept_share": 0.8857,
+          "failed": 0,
+          "uncertain": 62,
+          "uncertain_rate": 0.8857,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 32,
+              "fp": 30,
+              "fn": 5,
+              "tn": 3
+            },
+            "precision": 0.5161,
+            "specificity": 0.0909
+          }
+        },
+        "Toffalini_2021": {
+          "n": 328,
+          "included": 22,
+          "confusion": {
+            "tp": 17,
+            "fp": 189,
+            "fn": 5,
+            "tn": 117
+          },
+          "recall": 0.7727,
+          "precision": 0.0825,
+          "specificity": 0.3824,
+          "kept_share": 0.628,
+          "failed": 1,
+          "uncertain": 205,
+          "uncertain_rate": 0.625,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 74,
+              "fp": 132,
+              "fn": 15,
+              "tn": 107
+            },
+            "precision": 0.3592,
+            "specificity": 0.4477
+          }
+        },
+        "Tumkaya_2018": {
+          "n": 481,
+          "included": 39,
+          "confusion": {
+            "tp": 19,
+            "fp": 199,
+            "fn": 20,
+            "tn": 243
+          },
+          "recall": 0.4872,
+          "precision": 0.0872,
+          "specificity": 0.5498,
+          "kept_share": 0.4532,
+          "failed": 3,
+          "uncertain": 215,
+          "uncertain_rate": 0.447,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 50,
+              "fp": 168,
+              "fn": 38,
+              "tn": 225
+            },
+            "precision": 0.2294,
+            "specificity": 0.5725
+          }
+        },
+        "Walker_2018": {
+          "n": 11735,
+          "included": 64,
+          "confusion": {
+            "tp": 53,
+            "fp": 7060,
+            "fn": 11,
+            "tn": 4611
+          },
+          "recall": 0.8281,
+          "precision": 0.0075,
+          "specificity": 0.3951,
+          "kept_share": 0.6061,
+          "failed": 2062,
+          "uncertain": 5050,
+          "uncertain_rate": 0.4303,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 179,
+              "fp": 6934,
+              "fn": 47,
+              "tn": 4575
+            },
+            "precision": 0.0252,
+            "specificity": 0.3975
+          }
+        },
+        "van_der_Waal_2022": {
+          "n": 1158,
+          "included": 17,
+          "confusion": {
+            "tp": 11,
+            "fp": 778,
+            "fn": 6,
+            "tn": 363
+          },
+          "recall": 0.6471,
+          "precision": 0.0139,
+          "specificity": 0.3181,
+          "kept_share": 0.6813,
+          "failed": 76,
+          "uncertain": 713,
+          "uncertain_rate": 0.6157
+        }
+      },
+      "usage": {
+        "llm_calls": 33000,
+        "calls_with_reply": 30829,
+        "input_tokens": 36501337,
+        "output_tokens": 7258948,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1184.0,
+        "mean_billed_output_tokens": 235.5,
+        "cost_usd": 4.728646,
+        "pricing_tiers": {
+          "standard": 30829
+        },
+        "latency_ms_p50": 1535.5,
+        "latency_ms_p95": 2494.4,
+        "usd_per_1k_abstracts": 0.1433
+      }
+    },
+    "cascade": {
+      "macro": {
+        "recall": 0.7484,
+        "precision": 0.0662,
+        "specificity": 0.5935,
+        "kept_share": 0.4191,
+        "uncertain_rate": 0.4062,
+        "failure_rate": 0.0052,
+        "worst_recall": {
+          "key": "Roberts_2021",
+          "recall": 0.3333
+        },
+        "precision_vs_abstract_label": 0.2048,
+        "specificity_vs_abstract_label": 0.6157,
+        "pooled_confusion": {
+          "tp": 411,
+          "fp": 10749,
+          "fn": 186,
+          "tn": 21654
+        },
+        "failed_total": 684,
+        "auto_excluded_share": 0.399
+      },
+      "per_review": {
+        "Abgaz_2023": {
+          "n": 288,
+          "included": 11,
+          "confusion": {
+            "tp": 10,
+            "fp": 161,
+            "fn": 1,
+            "tn": 116
+          },
+          "recall": 0.9091,
+          "precision": 0.0585,
+          "specificity": 0.4188,
+          "kept_share": 0.5938,
+          "failed": 0,
+          "uncertain": 169,
+          "uncertain_rate": 0.5868,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 31,
+              "fp": 140,
+              "fn": 2,
+              "tn": 115
+            },
+            "precision": 0.1813,
+            "specificity": 0.451
+          },
+          "auto_excluded_share": 0.3403
+        },
+        "Attai_2022": {
+          "n": 1726,
+          "included": 135,
+          "confusion": {
+            "tp": 91,
+            "fp": 487,
+            "fn": 44,
+            "tn": 1104
+          },
+          "recall": 0.6741,
+          "precision": 0.1574,
+          "specificity": 0.6939,
+          "kept_share": 0.3349,
+          "failed": 0,
+          "uncertain": 574,
+          "uncertain_rate": 0.3326,
+          "auto_excluded_share": 0.4745
+        },
+        "Boersma-van_Dam_2024": {
+          "n": 578,
+          "included": 24,
+          "confusion": {
+            "tp": 20,
+            "fp": 242,
+            "fn": 4,
+            "tn": 312
+          },
+          "recall": 0.8333,
+          "precision": 0.0763,
+          "specificity": 0.5632,
+          "kept_share": 0.4533,
+          "failed": 0,
+          "uncertain": 262,
+          "uncertain_rate": 0.4533,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 49,
+              "fp": 213,
+              "fn": 19,
+              "tn": 297
+            },
+            "precision": 0.187,
+            "specificity": 0.5824
+          },
+          "auto_excluded_share": 0.3806
+        },
+        "Bos_2018": {
+          "n": 2241,
+          "included": 6,
+          "confusion": {
+            "tp": 6,
+            "fp": 1057,
+            "fn": 0,
+            "tn": 1178
+          },
+          "recall": 1.0,
+          "precision": 0.0056,
+          "specificity": 0.5271,
+          "kept_share": 0.4743,
+          "failed": 0,
+          "uncertain": 1063,
+          "uncertain_rate": 0.4743,
+          "auto_excluded_share": 0.4993
+        },
+        "Bosch_2021": {
+          "n": 1716,
+          "included": 22,
+          "confusion": {
+            "tp": 21,
+            "fp": 809,
+            "fn": 1,
+            "tn": 885
+          },
+          "recall": 0.9545,
+          "precision": 0.0253,
+          "specificity": 0.5224,
+          "kept_share": 0.4837,
+          "failed": 3,
+          "uncertain": 824,
+          "uncertain_rate": 0.4802,
+          "auto_excluded_share": 0.4557
+        },
+        "Chakraborty_2023": {
+          "n": 2233,
+          "included": 7,
+          "confusion": {
+            "tp": 5,
+            "fp": 1082,
+            "fn": 2,
+            "tn": 1144
+          },
+          "recall": 0.7143,
+          "precision": 0.0046,
+          "specificity": 0.5139,
+          "kept_share": 0.4868,
+          "failed": 0,
+          "uncertain": 843,
+          "uncertain_rate": 0.3775,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 31,
+              "fp": 1056,
+              "fn": 10,
+              "tn": 1136
+            },
+            "precision": 0.0285,
+            "specificity": 0.5182
+          },
+          "auto_excluded_share": 0.4913
+        },
+        "Chueca_2023": {
+          "n": 609,
+          "included": 16,
+          "confusion": {
+            "tp": 13,
+            "fp": 281,
+            "fn": 3,
+            "tn": 312
+          },
+          "recall": 0.8125,
+          "precision": 0.0442,
+          "specificity": 0.5261,
+          "kept_share": 0.4828,
+          "failed": 1,
+          "uncertain": 292,
+          "uncertain_rate": 0.4795,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 25,
+              "fp": 269,
+              "fn": 13,
+              "tn": 302
+            },
+            "precision": 0.085,
+            "specificity": 0.5289
+          },
+          "auto_excluded_share": 0.3695
+        },
+        "Donners_2021": {
+          "n": 119,
+          "included": 14,
+          "confusion": {
+            "tp": 14,
+            "fp": 68,
+            "fn": 0,
+            "tn": 37
+          },
+          "recall": 1.0,
+          "precision": 0.1707,
+          "specificity": 0.3524,
+          "kept_share": 0.6891,
+          "failed": 0,
+          "uncertain": 82,
+          "uncertain_rate": 0.6891,
+          "auto_excluded_share": 0.3025
+        },
+        "Eggmann_2023": {
+          "n": 266,
+          "included": 9,
+          "confusion": {
+            "tp": 6,
+            "fp": 62,
+            "fn": 3,
+            "tn": 195
+          },
+          "recall": 0.6667,
+          "precision": 0.0882,
+          "specificity": 0.7588,
+          "kept_share": 0.2556,
+          "failed": 0,
+          "uncertain": 57,
+          "uncertain_rate": 0.2143,
+          "auto_excluded_share": 0.297
+        },
+        "Hall_2011": {
+          "n": 340,
+          "included": 4,
+          "confusion": {
+            "tp": 4,
+            "fp": 142,
+            "fn": 0,
+            "tn": 194
+          },
+          "recall": 1.0,
+          "precision": 0.0274,
+          "specificity": 0.5774,
+          "kept_share": 0.4294,
+          "failed": 0,
+          "uncertain": 145,
+          "uncertain_rate": 0.4265,
+          "auto_excluded_share": 0.3265
+        },
+        "Harms_2024": {
+          "n": 840,
+          "included": 48,
+          "confusion": {
+            "tp": 32,
+            "fp": 241,
+            "fn": 16,
+            "tn": 551
+          },
+          "recall": 0.6667,
+          "precision": 0.1172,
+          "specificity": 0.6957,
+          "kept_share": 0.325,
+          "failed": 2,
+          "uncertain": 271,
+          "uncertain_rate": 0.3226,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 54,
+              "fp": 219,
+              "fn": 38,
+              "tn": 529
+            },
+            "precision": 0.1978,
+            "specificity": 0.7072
+          },
+          "auto_excluded_share": 0.3893
+        },
+        "Kerschbaumer_2024b": {
+          "n": 1145,
+          "included": 15,
+          "confusion": {
+            "tp": 11,
+            "fp": 472,
+            "fn": 4,
+            "tn": 658
+          },
+          "recall": 0.7333,
+          "precision": 0.0228,
+          "specificity": 0.5823,
+          "kept_share": 0.4218,
+          "failed": 0,
+          "uncertain": 483,
+          "uncertain_rate": 0.4218,
+          "auto_excluded_share": 0.4201
+        },
+        "Lewowski_2021": {
+          "n": 329,
+          "included": 9,
+          "confusion": {
+            "tp": 9,
+            "fp": 186,
+            "fn": 0,
+            "tn": 134
+          },
+          "recall": 1.0,
+          "precision": 0.0462,
+          "specificity": 0.4188,
+          "kept_share": 0.5927,
+          "failed": 0,
+          "uncertain": 193,
+          "uncertain_rate": 0.5866,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 25,
+              "fp": 170,
+              "fn": 5,
+              "tn": 129
+            },
+            "precision": 0.1282,
+            "specificity": 0.4314
+          },
+          "auto_excluded_share": 0.3161
+        },
+        "Menon_2022": {
+          "n": 485,
+          "included": 35,
+          "confusion": {
+            "tp": 16,
+            "fp": 102,
+            "fn": 19,
+            "tn": 348
+          },
+          "recall": 0.4571,
+          "precision": 0.1356,
+          "specificity": 0.7733,
+          "kept_share": 0.2433,
+          "failed": 4,
+          "uncertain": 113,
+          "uncertain_rate": 0.233,
+          "auto_excluded_share": 0.3361
+        },
+        "Moran_2020": {
+          "n": 1992,
+          "included": 39,
+          "confusion": {
+            "tp": 14,
+            "fp": 400,
+            "fn": 25,
+            "tn": 1553
+          },
+          "recall": 0.359,
+          "precision": 0.0338,
+          "specificity": 0.7952,
+          "kept_share": 0.2078,
+          "failed": 3,
+          "uncertain": 410,
+          "uncertain_rate": 0.2058,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 72,
+              "fp": 342,
+              "fn": 121,
+              "tn": 1457
+            },
+            "precision": 0.1739,
+            "specificity": 0.8099
+          },
+          "auto_excluded_share": 0.4714
+        },
+        "Parodis_2023b": {
+          "n": 1679,
+          "included": 33,
+          "confusion": {
+            "tp": 18,
+            "fp": 489,
+            "fn": 15,
+            "tn": 1157
+          },
+          "recall": 0.5455,
+          "precision": 0.0355,
+          "specificity": 0.7029,
+          "kept_share": 0.302,
+          "failed": 3,
+          "uncertain": 504,
+          "uncertain_rate": 0.3002,
+          "auto_excluded_share": 0.4705
+        },
+        "Roberts_2021": {
+          "n": 883,
+          "included": 3,
+          "confusion": {
+            "tp": 1,
+            "fp": 231,
+            "fn": 2,
+            "tn": 649
+          },
+          "recall": 0.3333,
+          "precision": 0.0043,
+          "specificity": 0.7375,
+          "kept_share": 0.2627,
+          "failed": 5,
+          "uncertain": 227,
+          "uncertain_rate": 0.2571,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 4,
+              "fp": 228,
+              "fn": 9,
+              "tn": 642
+            },
+            "precision": 0.0172,
+            "specificity": 0.7379
+          },
+          "auto_excluded_share": 0.4009
+        },
+        "Seghers_2022": {
+          "n": 1759,
+          "included": 16,
+          "confusion": {
+            "tp": 14,
+            "fp": 825,
+            "fn": 2,
+            "tn": 918
+          },
+          "recall": 0.875,
+          "precision": 0.0167,
+          "specificity": 0.5267,
+          "kept_share": 0.477,
+          "failed": 6,
+          "uncertain": 833,
+          "uncertain_rate": 0.4736,
+          "auto_excluded_share": 0.465
+        },
+        "Theobald_2021": {
+          "n": 70,
+          "included": 9,
+          "confusion": {
+            "tp": 9,
+            "fp": 39,
+            "fn": 0,
+            "tn": 22
+          },
+          "recall": 1.0,
+          "precision": 0.1875,
+          "specificity": 0.3607,
+          "kept_share": 0.6857,
+          "failed": 0,
+          "uncertain": 48,
+          "uncertain_rate": 0.6857,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 31,
+              "fp": 17,
+              "fn": 6,
+              "tn": 16
+            },
+            "precision": 0.6458,
+            "specificity": 0.4848
+          },
+          "auto_excluded_share": 0.2429
+        },
+        "Toffalini_2021": {
+          "n": 328,
+          "included": 22,
+          "confusion": {
+            "tp": 17,
+            "fp": 142,
+            "fn": 5,
+            "tn": 164
+          },
+          "recall": 0.7727,
+          "precision": 0.1069,
+          "specificity": 0.5359,
+          "kept_share": 0.4848,
+          "failed": 1,
+          "uncertain": 158,
+          "uncertain_rate": 0.4817,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 72,
+              "fp": 87,
+              "fn": 17,
+              "tn": 152
+            },
+            "precision": 0.4528,
+            "specificity": 0.636
+          },
+          "auto_excluded_share": 0.3049
+        },
+        "Tumkaya_2018": {
+          "n": 481,
+          "included": 39,
+          "confusion": {
+            "tp": 18,
+            "fp": 139,
+            "fn": 21,
+            "tn": 303
+          },
+          "recall": 0.4615,
+          "precision": 0.1146,
+          "specificity": 0.6855,
+          "kept_share": 0.3264,
+          "failed": 2,
+          "uncertain": 155,
+          "uncertain_rate": 0.3222,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 47,
+              "fp": 110,
+              "fn": 41,
+              "tn": 283
+            },
+            "precision": 0.2994,
+            "specificity": 0.7201
+          },
+          "auto_excluded_share": 0.3534
+        },
+        "Walker_2018": {
+          "n": 11735,
+          "included": 64,
+          "confusion": {
+            "tp": 51,
+            "fp": 2644,
+            "fn": 13,
+            "tn": 9027
+          },
+          "recall": 0.7969,
+          "precision": 0.0189,
+          "specificity": 0.7735,
+          "kept_share": 0.2297,
+          "failed": 614,
+          "uncertain": 2081,
+          "uncertain_rate": 0.1773,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 164,
+              "fp": 2531,
+              "fn": 62,
+              "tn": 8978
+            },
+            "precision": 0.0609,
+            "specificity": 0.7801
+          },
+          "auto_excluded_share": 0.6541
+        },
+        "van_der_Waal_2022": {
+          "n": 1158,
+          "included": 17,
+          "confusion": {
+            "tp": 11,
+            "fp": 448,
+            "fn": 6,
+            "tn": 693
+          },
+          "recall": 0.6471,
+          "precision": 0.024,
+          "specificity": 0.6074,
+          "kept_share": 0.3964,
+          "failed": 40,
+          "uncertain": 419,
+          "uncertain_rate": 0.3618,
+          "auto_excluded_share": 0.4162
+        }
+      },
+      "usage": {
+        "llm_calls": 15993,
+        "calls_with_reply": 15315,
+        "input_tokens": 18104269,
+        "output_tokens": 3561215,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1182.1,
+        "mean_billed_output_tokens": 232.5,
+        "cost_usd": 2.329699,
+        "pricing_tiers": {
+          "standard": 15315
+        },
+        "latency_ms_p50": 1537.6,
+        "latency_ms_p95": 2524.7,
+        "usd_per_1k_abstracts": 0.0706
+      }
+    }
+  },
+  "records_sent_to_llm_by_cascade": {
+    "Abgaz_2023": 190,
+    "Attai_2022": 907,
+    "Boersma-van_Dam_2024": 358,
+    "Bos_2018": 1122,
+    "Bosch_2021": 934,
+    "Chakraborty_2023": 1136,
+    "Chueca_2023": 384,
+    "Donners_2021": 83,
+    "Eggmann_2023": 187,
+    "Hall_2011": 229,
+    "Harms_2024": 513,
+    "Kerschbaumer_2024b": 664,
+    "Lewowski_2021": 225,
+    "Menon_2022": 322,
+    "Moran_2020": 1053,
+    "Parodis_2023b": 889,
+    "Roberts_2021": 529,
+    "Seghers_2022": 941,
+    "Theobald_2021": 53,
+    "Toffalini_2021": 228,
+    "Tumkaya_2018": 311,
+    "Walker_2018": 4059,
+    "van_der_Waal_2022": 676
+  },
+  "wall_seconds": 2063.9
+}
