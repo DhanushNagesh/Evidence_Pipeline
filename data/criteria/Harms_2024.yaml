@@ -1,0 +1,66 @@
+review_key: Harms_2024
+review_doi: 10.1186/s42854-024-00066-2
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Peer-reviewed original empirical articles
+  abstract_decidable: false
+  role: required
+- id: I2
+  kind: inclusion
+  text: English
+  abstract_decidable: false
+  role: required
+- id: I3
+  kind: inclusion
+  text: 2016–2022
+  abstract_decidable: false
+  role: required
+- id: I4
+  kind: inclusion
+  text: Europe
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Is the spatial context of cities addressed?
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Is planning addressed as a field of action?
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: Is any kind of nature addressed?
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I1: peer_review
+  I2: language
+  I3: publication_date
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+source_text: 'Type: Peer-reviewed original empirical articles
+
+
+  Language: English
+
+
+  Publication: 2016–2022
+
+
+  Geography: Europe
+
+
+  Content: Is the spatial context of cities addressed? Is planning addressed as a field of action? Is
+  any kind of nature addressed?'
+hand_edits: []

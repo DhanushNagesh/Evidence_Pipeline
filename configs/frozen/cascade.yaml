@@ -1,0 +1,62 @@
+# Frozen screening cascade. stage_a is written by `eval/stage_a.py --freeze` (train only);
+# screener by `eval/screening.py --split dev --freeze` (dev only). `eval/screening.py
+# --split test --final` reads this file only once it is committed and unmodified.
+stage_a:
+  chosen_on: train split, 91 reviews (results/stage_a_train.json)
+  selection_rule: highest threshold with out-of-fold macro recall >= 0.95 over train reviews, 5 folds
+    grouped by review (seed 20261202)
+  threshold: 0.2666053547833247
+  model:
+    features:
+    - pct_bm25
+    - pct_bge
+    - pct_medcpt
+    - pct_hybrid
+    - pct_rerank
+    - in_rerank_top
+    - log_rank_hybrid
+    - log_pool_size
+    mean:
+    - 0.49999999999999484
+    - 0.5000000000000001
+    - 0.49999999999999967
+    - 0.5000000000000001
+    - 0.5000000000000001
+    - 0.12844333620201395
+    - 6.909375852612499
+    - 7.906529622035247
+    scale:
+    - 0.28885737040741055
+    - 0.28886875377284865
+    - 0.2888687537843714
+    - 0.28886874526757295
+    - 0.2888687530619426
+    - 0.33458279332200414
+    - 1.4172981464439312
+    - 1.016909787007456
+    coef:
+    - 0.0860986357547879
+    - 0.9942402891197669
+    - 0.5082139758461799
+    - -0.5554506967150359
+    - 0.6337503400161143
+    - -0.13322362314585187
+    - -0.23061261924346005
+    - -0.3431657290554712
+    intercept: -1.0743020505883085
+  rerank_depth: 200
+screener:
+  chosen_on: dev split, 8 reviews (results/screening_dev.json)
+  selection_rule: 'D51: among candidates with macro recall >= 0.9 on dev, the lowest macro share of records
+    passed to a human (kept_share); if none reaches the floor, the highest macro recall, reported as an
+    LLM step that adds little'
+  model: gpt-5-nano
+  reasoning_effort: minimal
+  strategy: criteria
+  prompt_name: screen_criteria
+  prompt_version: 4
+  criteria_prompt_version: 3
+  criteria_model: gpt-5-mini
+  criteria_reasoning_effort: low
+  criteria_max_output_tokens: 8192
+  few_shot_seed: null

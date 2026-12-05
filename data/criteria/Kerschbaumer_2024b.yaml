@@ -1,0 +1,62 @@
+review_key: Kerschbaumer_2024b
+review_doi: 10.1136/ard-2024-225534
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Randomised controlled trials (RCTs) reporting safety data
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: Long-term extension studies of RCTs with adequately defined comparator arms (placebo or active
+    therapy)
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: Observational studies (including registry analyses, claims data, cohort studies and case–control
+    studies) reporting safety data with adequately defined controls
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Patient populations classified as having psoriatic arthritis (PsA)
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Safety outcomes including infections (serious infections, herpes zoster, opportunistic and fungal
+    infections, tuberculosis); malignancies; major adverse cardiovascular events (MACEs); venous thromboembolic
+    events (VTE); liver disease; gastrointestinal side effects; incidence of inflammatory bowel disease
+    (IBD); uveitis; depression, suicidal ideation and behaviour
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Patients could be DMARD-naïve, or with intolerance and/or insufficient response to csDMARDs, patients
+    who were bDMARD-IR and/or tsDMARD-IR, or mixed populations with previous IR to csDMARDs and/or bDMARDs;
+    in some studies patients with IR to NSAIDs were also eligible
+  abstract_decidable: true
+  role: note
+not_decidable_because: {}
+source_overlap:
+  I1: 0.429
+  I2: 0.933
+  I3: 0.95
+  I4: 0.75
+  I5: 1.0
+  I6: 1.0
+source_text: For safety, data of identified RCTs as well as long-term extensions studies of RCTs with
+  adequately defined comparator arms (placebo (PBO) or active therapy) were eligible. In addition to RCT
+  safety data (including long-term extensions with adequate comparator arms) also observational studies
+  (including registry analyses, claims data, cohort studies and case–control studies) with adequately
+  defined controls were eligible for inclusion. Patient populations of interest were defined as patients
+  classified as having PsA; patients could be either DMARD-naïve, or with intolerance and/or insufficient
+  response (IR) to csDMARDs, patients who were bDMARD-IR and/or tsDMARD-IR or mixed populations with previous
+  IR to cs-DMARDs or/and bDMARDs; in some studies patients with IR to NSAIDs were also eligible. Safety
+  outcomes included infections (serious infections, herpes zoster (HZ), opportunistic and fungal infections,
+  tuberculosis (Tb)); malignancies; major adverse cardiovascular events (MACEs); venous thromboembolic
+  events (VTE); liver disease; gastrointestinal side effects; incidence of inflammatory bowel disease
+  (IBD), uveitis; depression, suicidal ideation and behaviour
+hand_edits: []

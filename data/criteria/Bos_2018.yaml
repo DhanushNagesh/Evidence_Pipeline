@@ -1,0 +1,102 @@
+review_key: Bos_2018
+review_doi: 10.1016/j.jalz.2018.04.007
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: prospective population-based cohort studies
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: except for a selection criterion of age, no other selection criteria were applied
+  abstract_decidable: true
+  role: note
+- id: I3
+  kind: inclusion
+  text: cerebral imaging performed (magnetic resonance imaging or computed tomography) for the visualization
+    of white matter hyperintensities, covert brain infarcts, or microbleeds
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: investigated the association of white matter hyperintensities, covert brain infarcts, or microbleeds
+    with the risk of incident all-dementia or Alzheimer disease
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: original articles
+  abstract_decidable: false
+  role: required
+- id: I6
+  kind: inclusion
+  text: written in English
+  abstract_decidable: false
+  role: required
+- id: E1
+  kind: exclusion
+  text: review articles
+  abstract_decidable: false
+  role: required
+- id: E2
+  kind: exclusion
+  text: case reports
+  abstract_decidable: false
+  role: required
+- id: E3
+  kind: exclusion
+  text: conference papers
+  abstract_decidable: false
+  role: required
+- id: E4
+  kind: exclusion
+  text: editorials
+  abstract_decidable: false
+  role: required
+- id: E5
+  kind: exclusion
+  text: studies that did not investigate all-dementia as an outcome (all-dementia was chosen as the primary
+    outcome measure)
+  abstract_decidable: true
+  role: note
+- id: E6
+  kind: exclusion
+  text: studies that did not report Alzheimer disease as a secondary outcome when available
+  abstract_decidable: true
+  role: note
+not_decidable_because:
+  I5: peer_review
+  I6: language
+  E1: peer_review
+  E2: peer_review
+  E3: peer_review
+  E4: peer_review
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 0.955
+  I5: 1.0
+  I6: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 0.737
+  E6: 0.692
+source_text: 'For the current review, we used the following inclusion criteria: (1) all studies had to
+  be prospective population-based cohort studies. Inherent to the nature of population-based studies this
+  meant that except for a selection criterion of age, no other selection criteria were applied; (2) cerebral
+  imaging had to be performed (either magnetic resonance imaging [MRI] or computed tomography) for the
+  visualization of white matter hyperintensities, covert brain infarcts, or microbleeds; (3) all studies
+  had to have investigated the association of any of the three pathologies with the risk of incident all-dementia
+  or AD. We specifically note that we chose all-dementia as primary outcome measure, given that the syndrome
+  diagnosis of dementia can be defined with high consistency across studies and is less dependent on advanced
+  diagnostic testing, which is often not feasible in large population-based studies. Still, we acknowledge
+  the importance of various neuropathologies underlying the clinical manifestation of dementia. To provide
+  additional insight into the association of cerebral small vessel disease with dementia independent of
+  manifest cerebrovascular disease, we also highlighted the associations with a diagnosis of AD (if available
+  in the study) as a secondary outcome measure. We restricted our inclusion to original articles that
+  were written in English and excluded review articles, case reports, conference papers, and editorials.'
+hand_edits: []

@@ -1,0 +1,107 @@
+review_key: van_Hoorn_2020
+review_doi: 10.1111/dmcn.14781
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: children who met the diagnostic criteria for DCD according to the Diagnostic and Statistical Manual
+    of Mental Disorders (DSM), Fourth or Fifth Editions
+  abstract_decidable: true
+  role: any_of_1
+- id: I2
+  kind: inclusion
+  text: children with motor impairment as assessed with a standardized motor test (e.g. Movement Assessment
+    Battery for Children [MABC] score below the 16th centile as a cut-off) or another appropriate, valid,
+    reliable, and standardized motor test (appropriately norm-referenced)
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: children with probable DCD identified by means of questionnaires like the DCD Questionnaire
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: the participants’ mean age had to be between 5 and 13 years
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: studies addressed associations between DCD (or motor impairment) and early life factors (i.e.
+    pregnancy-related factors, birth factors, child factors, or sociodemographic determinants)
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Early life factors were defined as factors occurring in the period ranging from pregnancy until
+    3 months post-term
+  abstract_decidable: true
+  role: note
+- id: I7
+  kind: inclusion
+  text: Studies that addressed the follow-up of specific groups of infants at increased risk of neurodevelopmental
+    disorders (e.g. infants with neonatal hypoxic ischaemic encephalopathy or infants born preterm with
+    a lesion of the brain but no diagnosis of CP) were eligible for our study
+  abstract_decidable: true
+  role: note
+- id: E1
+  kind: exclusion
+  text: included fewer than 10 participants
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: reviews
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: case-reports
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: specifically addressed the effect of drugs (e.g. caffeine) or nutritional supplements (e.g. vitamin
+    D and vitamin A)
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: studies that included children with a neurological disorder such as cerebral palsy (CP)
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+source_text: 'In order to be included in the review, studies had to fulfil the following criteria: (1)
+  they had to address children with DCD: children who met the diagnostic criteria for DCD according to
+  the Diagnostic and Statistical Manual of Mental Disorders (DSM), Fourth or Fifth Editions, or children
+  with motor impairment as assessed with a standardized motor test (e.g. Movement Assessment Battery for
+  Children [MABC] score below the 16th centile as a cut-off) or another appropriate, valid, reliable,
+  and standardized motor test (appropriately norm-referenced). Also, articles in which children with probable
+  DCD were identified by means of questionnaires like the DCD Questionnaire were included; (2) the participants’
+  mean age had to be between 5 and 13 years; (3) studies addressed associations between DCD (or motor
+  impairment) and early life factors (i.e. pregnancy-related factors, birth factors, child factors, or
+  sociodemographic determinants). Early life factors were defined as factors occurring in the period ranging
+  from pregnancy until 3 months post-term, since the latter age is characterized by a major neurodevelopmental
+  transition.16
+
+
+  We excluded studies that: (1) included fewer than 10 participants; (2) were reviews or case-reports;
+  and (3) specifically addressed the effect of drugs (e.g. caffeine) or nutritional supplements (e.g.
+  vitamin D and vitamin A). The application of the DSM-5 criteria for inclusion also implied that studies
+  that included children with a neurological disorder such as cerebral palsy (CP) were excluded. Studies
+  that addressed the follow-up of specific groups of infants at increased risk of neurodevelopmental disorders
+  (e.g. infants with neonatal hypoxic ischaemic encephalopathy or infants born preterm with a lesion of
+  the brain but no diagnosis of CP) were eligible for our study.'

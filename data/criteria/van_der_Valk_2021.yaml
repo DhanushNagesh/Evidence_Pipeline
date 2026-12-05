@@ -1,0 +1,61 @@
+review_key: van_der_Valk_2021
+review_doi: 10.1111/obr.13376
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Reported cross-sectional associations between HairGC and measurements of obesity
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: Case reports
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Animal studies
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Review articles
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Non-English studies
+  abstract_decidable: false
+  role: required
+- id: E5
+  kind: exclusion
+  text: Nonpeer reviewed studies
+  abstract_decidable: false
+  role: required
+- id: E6
+  kind: exclusion
+  text: Studies in which hair sampling and weight measurements were not performed simultaneously
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Pediatric studies that only included children younger than age 2 years
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  E4: language
+  E5: peer_review
+source_overlap:
+  I1: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+source_text: We included studies that reported cross-sectional associations between HairGC and measurements
+  of obesity. We excluded case reports, animal studies, review articles, non-English or nonpeer reviewed
+  studies, and studies in which hair sampling and weight measurements were not performed simultaneously
+  (Figure 1). Pediatric studies that only included children younger than age 2 years were also excluded
+  because BMI-based definitions of obesity are not available for this age group

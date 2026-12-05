@@ -1,0 +1,58 @@
+review_key: Lauper_2021
+review_doi: 10.1136/rmdopen-2021-001818
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: original longitudinal observational CER studies
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: ≥100 participants
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: exploring effectiveness of different drugs, even if treatment was not the main exposure, nor effectiveness
+    the only outcome
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: <100 participants
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: studies evaluating extra-articular organ damage
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: smaller studies were not included because they could have additional methodological issues that
+    were felt to be out of the scope for this Task Force
+  abstract_decidable: true
+  role: note
+- id: E4
+  kind: exclusion
+  text: extra-articular organ damage was considered a different outcome that may need different types
+    of analyses or reporting, as reversibility is rarely achievable
+  abstract_decidable: true
+  role: note
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 0.913
+source_text: Studies were included if they were original longitudinal observational CER studies with ≥100
+  participants and exploring effectiveness of different drugs, even if treatment was not the main exposure,
+  nor effectiveness the only outcome. We decided a priori not to include smaller studies (<100 participants),
+  because they could have additional methodological issues that were felt to be out of the scope for this
+  Task Force. Furthermore, studies evaluating extra-articular organ damage were not included as it was
+  felt that this would be a different outcome and thus may need different type of analyses or reporting,
+  as reversibility is rarely achievable.

@@ -1,0 +1,186 @@
+review_key: Appenzeller-Herzog_2019
+review_doi: 10.1111/liv.14179
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: WD patients of any age or stage
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: 'The study drug had to be one of four established therapies: DPen, trientine, TTM or Zn'
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: The control could be placebo, no treatment or any other treatment that does not include the respective
+    study drug
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Concomitant therapies had to be identical in the compared treatment arms (eg trientine plus Zn
+    vs TTM plus Zn)
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Studies that reported all‐cause mortality
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Studies that reported orthotopic liver transplantation (OLT)
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: Studies that reported neurological symptoms (eg dystonia, dysarthria, cognitive decline, drooling,
+    tremor, gait disturbance, chorea, seizure, psychosis)
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: Studies that reported liver‐related symptoms (eg icterus, ascites, steatosis, fibrosis, mild hepatitis,
+    acute liver failure, cirrhosis, serum transaminases)
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: Studies that reported adverse effects (eg dermatological manifestations, nephrotoxicity, pulmonary
+    toxicity, autoimmune disorders, anaemia, neutrophilic agranulocytosis, thrombocytopenia, hypothyroidism,
+    liver dysfunction, colitis, status dystonicus, myasthenia gravis, arthropathy, macromastia, early
+    neurological deterioration, gastrointestinal irritation)
+  abstract_decidable: true
+  role: required
+- id: I10
+  kind: inclusion
+  text: Studies that reported frequency of treatment discontinuation (ie switching to another drug, stopping
+    or changing the treatment)
+  abstract_decidable: true
+  role: required
+- id: I11
+  kind: inclusion
+  text: Prospective and retrospective studies, including randomized and non-randomized controlled trials
+    and comparative observational studies
+  abstract_decidable: true
+  role: required
+- id: I12
+  kind: inclusion
+  text: Studies written in English, German, Dutch, French, Spanish or Portuguese
+  abstract_decidable: false
+  role: required
+- id: E1
+  kind: exclusion
+  text: Comparisons of different doses of the same drug (eg Zn 50 mg vs Zn 100 mg)
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Comparisons between monotherapy and combination therapy regimens that included the respective
+    monotherapy drug (eg DPen plus Zn vs Zn)
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Animal studies
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Case reports
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Case series
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: Cross‐sectional studies
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Before‐after studies
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: Reviews
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: Letters
+  abstract_decidable: true
+  role: required
+- id: E10
+  kind: exclusion
+  text: Abstract‐only publications
+  abstract_decidable: true
+  role: required
+- id: E11
+  kind: exclusion
+  text: Editorials
+  abstract_decidable: true
+  role: required
+- id: E12
+  kind: exclusion
+  text: Diagnostic or other testing studies
+  abstract_decidable: true
+  role: required
+- id: E13
+  kind: exclusion
+  text: Non‐controlled studies
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I12: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  I12: 1.0
+  E1: 0.812
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 1.0
+  E12: 1.0
+  E13: 1.0
+source_text: We included WD patients of any age or stage. The study drug had to be one of four established
+  therapies, namely DPen, trientine, TTM or Zn. The control could be placebo, no treatment or any other
+  treatment that does not include the respective study drug (eg Zn vs trientine was allowed, Zn 50 mg
+  vs Zn 100 mg was not allowed). Concomitant therapies had to be identical in the compared treatment arms
+  (eg trientine plus Zn vs TTM plus Zn). Comparisons between monotherapy and combination therapy regimens
+  that included the respective monotherapy drug (eg DPen plus Zn vs Zn) have been analysed elsewhere and
+  were not considered any further here. We included studies that reported all‐cause mortality, orthotopic
+  liver transplantation (OLT), neurological symptoms (eg dystonia, dysarthria, cognitive decline, drooling,
+  tremor, gait disturbance, chorea, seizure, psychosis), liver‐related symptoms (eg icterus, ascites,
+  steatosis, fibrosis, mild hepatitis, acute liver failure, cirrhosis, serum transaminases), adverse effects
+  (eg dermatological manifestations, nephrotoxicity, pulmonary toxicity, autoimmune disorders, anaemia,
+  neutrophilic agranulocytosis, thrombocytopenia, hypothyroidism, liver dysfunction, colitis, status dystonicus,
+  myasthenia gravis, arthropathy, macromastia, early neurological deterioration, gastrointestinal irritation),
+  and frequency of treatment discontinuation (ie switching to another drug, stopping or changing the treatment).
+  We included prospective and retrospective studies, including randomized, non‐randomized controlled trials
+  and comparative observational studies that were written in English, German, Dutch, French, Spanish or
+  Portuguese. Animal studies, case reports, case series, cross‐sectional studies, before‐after studies,
+  reviews, letters, abstract‐only publications, editorials, diagnostic or other testing studies and non‐controlled
+  studies were excluded. No publication date restrictions were applied.

@@ -1,0 +1,113 @@
+review_key: Taschner_2024
+review_doi: 10.3102/00346543231221499
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: The study is an empirical primary study that implemented some form of intervention (e.g., internship,
+    classroom management training, coaching).
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: The sample consists mainly of pre-service teachers, teacher students, or in-service teachers for
+    elementary, middle, high, or vocational schools.
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: The sample size is at least 10 persons.
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Teacher self-efficacy is the outcome variable.
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Studies used the TSES from Tschannen-Moran and Woolfolk Hoy (2001) to measure teacher self-efficacy
+  abstract_decidable: true
+  role: any_of_1
+- id: I6
+  kind: inclusion
+  text: Studies with scales with at least one subscale comparable to the three subscales of the TSES,
+    provided all items of the scale used for measuring teacher self-efficacy are available
+  abstract_decidable: true
+  role: any_of_1
+- id: I7
+  kind: inclusion
+  text: The study provides a pre- and post-measure of teacher self-efficacy.
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: The study provides sufficient quantitative data to calculate the standardized mean change, that
+    is, M, SD, n for pre- and post-test (mixed-methods studies are included).
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: The study is written in English or German.
+  abstract_decidable: false
+  role: required
+- id: I10
+  kind: inclusion
+  text: The study is available in full text.
+  abstract_decidable: false
+  role: required
+- id: E1
+  kind: exclusion
+  text: Purely longitudinal studies
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Samples consisting mainly of teachers for pre-school, higher education, or special education
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I9: language
+  I10: full_text_availability
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 0.967
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  E1: 1.0
+  E2: 1.0
+source_text: '1) The study is an empirical primary study that implemented some form of intervention (e.g.,
+  internship, classroom management training, coaching). Purely longitudinal studies were excluded.
+
+  2) Sample characteristics:
+
+  a. The sample consists mainly of pre-service teachers, teacher students, or in-service teachers for
+  elementary, middle, high, or vocational schools. Studies with samples consisting mainly of teachers
+  for pre-school, higher education, or special education were excluded.
+
+  b. The sample size is at least 10 persons.
+
+  3) Teacher self-efficacy is the outcome variable.
+
+  4) The measure of teacher self-efficacy:
+
+  a. Studies used the TSES from Tschannen-Moran and Woolfolk Hoy (2001) to measure teacher self-efficacy
+
+  b. Studies with scales with at least one subscale comparable to the three subscales of the TSES were
+  also included. In this case, all items of the scale used for measuring teacher self-efficacy must be
+  available.
+
+  5) The study provides a pre- and post-measure of teacher self-efficacy.
+
+  6) The study provides sufficient quantitative data to calculate the standardized mean change, that is, M, SD, n for
+  pre- and post-test (mixed-methods studies are included).
+
+  7) The study is written in English or German.
+
+  8) The study is available in full text.'

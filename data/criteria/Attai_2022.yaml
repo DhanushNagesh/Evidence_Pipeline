@@ -1,0 +1,86 @@
+review_key: Attai_2022
+review_doi: 10.3390/tropicalmed7120398
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Relevance of the topic of each study to the tropical disease diagnosis concepts
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: The level of comprehensiveness and evaluation followed in the study
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: Whether the study was peer-reviewed
+  abstract_decidable: false
+  role: required
+- id: E1
+  kind: exclusion
+  text: Conference/poster abstract
+  abstract_decidable: false
+  role: required
+- id: E2
+  kind: exclusion
+  text: Duplicate instances of the same study
+  abstract_decidable: false
+  role: required
+- id: E3
+  kind: exclusion
+  text: Focus of the study does not answer RQs
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Focus is not ML for tropical disease
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Not written in English
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  I3: peer_review
+  E1: peer_review
+  E2: duplicate
+  E5: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+source_text: 'In our study, the following inclusion criteria were considered during the literature review:
+
+
+  Relevance of the topic of each study to the tropical disease diagnosis concepts
+
+
+  The level of comprehensiveness and evaluation followed in the study
+
+
+  Whether the study was peer-reviewed
+
+  In this study, the following exclusion criteria were considered during the literature review:
+
+
+  Conference/poster abstract
+
+
+  Duplicate instances of the same study
+
+
+  Focus of the study does not answer RQs
+
+
+  Focus is not ML for tropical disease
+
+
+  Not written in English'
+hand_edits: []

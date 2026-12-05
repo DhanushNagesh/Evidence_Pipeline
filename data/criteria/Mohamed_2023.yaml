@@ -1,0 +1,97 @@
+review_key: Mohamed_2023
+review_doi: 10.1093/carcin/bgad091
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Human studies
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: Mentioned the method of analysis
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: Human subjects more than 10 to calculate the statistics
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Mentioned the cut-off value of the antigen and healthy volunteers’ inclusion
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Measurement of biomarkers in body fluids including blood (serum or plasma), urine, sputum, pleural
+    effusion, and bronchial lavage
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Studies focuses on NSCLC and high-risk individuals are considered for further analysis
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: Animal studies
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Cell-line studies
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Workshop and conferences
+  abstract_decidable: false
+  role: required
+- id: E4
+  kind: exclusion
+  text: Reviews
+  abstract_decidable: false
+  role: required
+- id: E5
+  kind: exclusion
+  text: Unrelated studies such as those that use antigen as a vaccine or immunotherapy
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: Omics data such as proteomic and transcriptomics that haven’t mentioned the sensitivity /specificity/AUC
+    of biomarkers identified
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: SCLC
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  E3: peer_review
+  E4: peer_review
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+source_text: "Inclusion criteria \n•\tHuman studies \n•\tMentioned the method of analysis \n•\tHuman subjects\
+  \ more than 10 to calculate the statistics  \n•\tMentioned the cut-off value of the antigen and healthy\
+  \ volunteers’ inclusion \n•\tMeasurement of biomarkers in body fluids including blood (serum or plasma),\
+  \ urine, sputum, pleural effusion, and bronchial lavage \n•\tStudies focuses on NSCLC and high-risk\
+  \ individuals are considered for further analysis\n\nExclusion criteria \n•\tAnimal studies \n•\tCell-line\
+  \ studies \n•\tWorkshop and conferences \n•\tReviews\n•\tUnrelated studies such as those that use antigen\
+  \ as a vaccine or immunotherapy \n•\tOmics data such as proteomic and transcriptomics that haven’t mentioned\
+  \ the sensitivity /specificity/AUC of biomarkers identified\n•\tSCLC is excluded as it constitutes about\
+  \ 20% of LC"

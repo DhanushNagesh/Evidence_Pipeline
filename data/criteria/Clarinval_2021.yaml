@@ -1,0 +1,66 @@
+review_key: Clarinval_2021
+review_doi: 10.1109/tits.2021.3092036
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: E1
+  kind: exclusion
+  text: Articles not written in English
+  abstract_decidable: false
+  role: required
+- id: E2
+  kind: exclusion
+  text: Duplicated articles
+  abstract_decidable: false
+  role: required
+- id: E3
+  kind: exclusion
+  text: Articles published before 2008
+  abstract_decidable: false
+  role: required
+- id: E4
+  kind: exclusion
+  text: Secondary studies
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Articles published in poster, challenge, or demo tracks
+  abstract_decidable: false
+  role: required
+- id: E6
+  kind: exclusion
+  text: Articles that do not provide any figure representing the proposed visualizations
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Articles proposing visualizations not directly destined to any end-user
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: Traffic beyond the city scale
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  E1: language
+  E2: duplicate
+  E3: publication_date
+  E5: peer_review
+source_overlap:
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+source_text: '1) Articles not written in English. 2) Duplicated articles 3) Articles published before
+  2008 4) Secondary studies 5) Articles published in poster, challenge, or demo
+
+  tracks 6) Articles that do not provide any figure representing
+
+  the proposed visualizations 7) Articles proposing visualizations not directly destined
+
+  to any end-user 8) Traffic beyond the city scale'

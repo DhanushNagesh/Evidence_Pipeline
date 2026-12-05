@@ -1,0 +1,175 @@
+review_key: van_Heugten_Breurkes_2022
+review_doi: 10.1145/3530019.3530028
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: papers that mine data from existing software repositories to understand practices used
+  abstract_decidable: true
+  role: any_of_1
+- id: I2
+  kind: inclusion
+  text: surveys, interviews and focus groups used to understand industry practices
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: empirical studies with industrial applications
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: techniques proposed or discussed by industry
+  abstract_decidable: true
+  role: any_of_1
+- id: I5
+  kind: inclusion
+  text: academic case studies or experiments in which industry representatives participated
+  abstract_decidable: true
+  role: any_of_1
+- id: E1
+  kind: exclusion
+  text: the focus of the paper is not primarily on automated software testing
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: topic is teaching-specific
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: not software testing, e.g., system, hardware, deployment configuration
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: manual testing
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: model checking and symbolic execution
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: optimisation or prioritisation (of testing execution)
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: in-line code assertions instead of test cases
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: test data generation
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: experience report with no qualitative or quantitative analysis
+  abstract_decidable: true
+  role: required
+- id: E10
+  kind: exclusion
+  text: not software (e.g., testing in a manufacturing context)
+  abstract_decidable: true
+  role: required
+- id: E11
+  kind: exclusion
+  text: not reporting results properly (i.e. not following commonly accepted guidelines)
+  abstract_decidable: true
+  role: required
+- id: E12
+  kind: exclusion
+  text: behind a paywall
+  abstract_decidable: false
+  role: required
+- id: E13
+  kind: exclusion
+  text: not written in English
+  abstract_decidable: false
+  role: required
+- id: E14
+  kind: exclusion
+  text: test case generation and assertion generation were included
+  abstract_decidable: true
+  role: note
+not_decidable_because:
+  E12: full_text_availability
+  E13: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 1.0
+  E12: 1.0
+  E13: 1.0
+  E14: 1.0
+source_text: 'the focus of the the paper is not primarily on automated
+
+  software testing
+
+  • topic is teaching-specific
+
+  • not software testing, e.g., system, hardware, deployment
+
+  configuration
+
+  • manual testing
+
+  • model checking and symbolic execution
+
+  • optimisation or prioritisation (of testing execution)
+
+  • in-line code assertions instead of test cases
+
+  • test data generation (test case generation and assertion generation were included)
+
+  • experience report with no qualitative or quantitative analysis
+
+  • not software (e.g., testing in a manufacturing context)
+
+  • not reporting results properly (i.e. not following commonly
+
+  accepted guidelines [42])
+
+  • behind a paywall (typically other than ACM, IEEE, Springer,
+
+  Elsevier, Wiley)
+
+  • not written in English
+
+  selecting papers from the
+
+  MS pool that met any of the following inclusion criteria:
+
+  • papers that mine data from existing software repositories to
+
+  understand practices used
+
+  • surveys, interviews and focus groups used to understand
+
+  industry practices
+
+  • empirical studies with industrial applications
+
+  • techniques proposed or discussed by industry
+
+  • academic case studies or experiments in which industry
+
+  representatives participated'

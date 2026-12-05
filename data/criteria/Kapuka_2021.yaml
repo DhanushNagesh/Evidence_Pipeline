@@ -1,0 +1,28 @@
+review_key: Kapuka_2021
+review_doi: 10.1002/ecs2.3860
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: explicitly provided information about climate change-related impacts on ecosystems, species, or
+    populations
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: provided evident characteristics of these ecological units
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: informed about management actions supporting adaptation to climate change
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+source_text: which explicitly provided information about (1) climate change-related impacts on ecosystems,
+  species, or populations, (2) provided evident characteristics of these ecological units, and (3) informed
+  about management actions supporting adaptation to climate change.

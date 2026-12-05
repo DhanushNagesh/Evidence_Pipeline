@@ -1,0 +1,76 @@
+review_key: Tektonidou_2019
+review_doi: 10.1136/rmdopen-2019-000924
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: E1
+  kind: exclusion
+  text: Animal studies
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Basic science studies, laboratory definition studies
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Pediatric studies
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Narrative review, editorials, letters
+  abstract_decidable: false
+  role: required
+- id: E5
+  kind: exclusion
+  text: Case reports
+  abstract_decidable: false
+  role: required
+- id: E6
+  kind: exclusion
+  text: Conference abstracts
+  abstract_decidable: false
+  role: required
+- id: E7
+  kind: exclusion
+  text: Non-English language publications
+  abstract_decidable: false
+  role: required
+- id: E8
+  kind: exclusion
+  text: Not related to PICO questions (unrelated topic)
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: Publications on the same cohort (same cohorts)
+  abstract_decidable: false
+  role: required
+- id: E10
+  kind: exclusion
+  text: Other (other disorder or not related to prevention or management topics in APS)
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  E4: peer_review
+  E5: peer_review
+  E6: peer_review
+  E7: language
+  E9: duplicate
+source_overlap:
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+source_text: "1.\tExclusion criteria for the systematic literature review\n\n•\tAnimal studies\n•\tBasic\
+  \ science studies, laboratory definition studies\n•\tPediatric studies\n•\tNarrative review, editorials,\
+  \ letters\n•\tCase reports \n•\tConference abstracts\n•\tNon-English language publications\n•\tNot related\
+  \ to PICO questions (unrelated topic) \n•\tPublications on the same cohort (same cohorts)\n•\tOther\
+  \ (other disorder or not related to prevention or management topics in APS)"

@@ -1,0 +1,155 @@
+review_key: Lewowski_2021
+review_doi: 10.1016/j.infsof.2021.106783
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: The entry is a single journal paper, chapter of a book or conference proceedings paper which requires
+    peer review (i.e., it is not an editorial, abstract, technical report etc.)
+  abstract_decidable: false
+  role: required
+- id: I2
+  kind: inclusion
+  text: The paper is written in English
+  abstract_decidable: false
+  role: required
+- id: I3
+  kind: inclusion
+  text: The paper was published in 1999 or later
+  abstract_decidable: false
+  role: required
+- id: I4
+  kind: inclusion
+  text: Title or abstract of the paper indicates that it is related to software engineering
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Title or abstract of the paper indicates that at least one code smell/anti-pattern plays an important
+    part of the study
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Title or abstract of the paper indicates that it might use machine learning techniques
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: Abstract or full text of the paper indicates that it focuses on code smells/anti-patterns in programming
+    languages
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: Abstract or full text of the paper indicates that it focuses on code smells/anti-patterns detection
+    using source code
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: The paper focuses on detection/prediction of code smells/anti-patterns
+  abstract_decidable: true
+  role: required
+- id: I10
+  kind: inclusion
+  text: If the paper is a chapter of a book or conference proceedings publication, its authors have not
+    published a study under the same title in a journal
+  abstract_decidable: false
+  role: required
+- id: I11
+  kind: inclusion
+  text: Full text of the paper is available
+  abstract_decidable: false
+  role: required
+- id: E1
+  kind: exclusion
+  text: The paper focuses on techniques for resolving code smells/anti-patterns
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: The paper focuses on using code smells/anti-patterns as predictors of other code or project traits
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I1: peer_review
+  I2: language
+  I3: publication_date
+  I10: duplicate
+  I11: full_text_availability
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  E1: 1.0
+  E2: 1.0
+source_text: 'A paper would be further processed (i.e., relevant data would be extracted from it) only
+  if all of the following statements would be true regarding it:
+
+  1.
+
+  The entry is a single journal paper, chapter of a book or conference proceedings paper which requires
+  peer review (i.e., it is not an editorial, abstract, technical report etc.).
+
+  2.
+
+  The paper is written in English.
+
+  3.
+
+  The paper was published in 1999 or later.
+
+  4.
+
+  Title or abstract of the paper indicates that it is related to software engineering.
+
+  5.
+
+  Title or abstract of the paper indicates that at least one code smell/anti-pattern plays an important
+  part of the study.
+
+  6.
+
+  Title or abstract of the paper indicates that it might use machine learning techniques.
+
+  7.
+
+  Abstract or full text of the paper indicates that it focuses on code smells/anti-patterns in programming
+  languages.
+
+  8.
+
+  Abstract or full text of the paper indicates that it focuses on code smells/anti-patterns detection
+  using source code.
+
+  9.
+
+  The paper does not focus on techniques for resolving code smells/anti-patterns.
+
+  10.
+
+  The paper does not focus on using code smells/anti-patterns as predictors of other code or project traits.
+
+  11.
+
+  The paper focuses on detection/prediction of code smells/anti-patterns.
+
+  12.
+
+  If the paper is a chapter of a book or conference proceedings publication, its authors have not published
+  a study under the same title in a journal (we want to include the paper once and it may be expected
+  that the journal version includes more details).
+
+  13.
+
+  Full text of the paper is available.'
+hand_edits: []

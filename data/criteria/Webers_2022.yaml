@@ -1,0 +1,33 @@
+review_key: Webers_2022
+review_doi: 10.1136/ard-2022-223298
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Randomised controlled trials (RCTs)
+  abstract_decidable: true
+  role: any_of_1
+- id: I2
+  kind: inclusion
+  text: Strategy trials
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: Observational studies (only for safety and extra-musculoskeletal manifestations)
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: Includes relevant efficacy and/or safety outcomes
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 0.714
+source_text: Eligible study designs included randomised controlled trials (RCTs), strategy trials and
+  observational studies (the latter only for safety and extra-musculoskeletal manifestations). All relevant
+  efficacy/safety outcomes were included.

@@ -149,11 +149,15 @@ By domain, Hybrid (RRF) (macro over reviews):
 `uncertain` LLM decisions count as include (D10). Per-review confusion matrices are in the JSON.
 
 <!-- results:screening_test -->
-| Method | Recall | Precision | Specificity | Workload saved | LLM calls | $ per 1K abstracts | Latency p50 / p95 |
-|---|---|---|---|---|---|---|---|
-| Stage A only | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
-| LLM only | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
-| Cascade | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+Frozen configuration from `configs/frozen/cascade.yaml` at commit `7a6b312`, run once with `--final`. Screener: `gpt-5-nano`, `screen_criteria/v4` (criteria); stage A threshold 0.2666. Macro over reviews; recall is within the pool.
+
+| Method | Recall | Worst review | Precision | Precision (TA label) | Specificity | Workload saved | LLM calls | $ per 1K abstracts | Latency p50 / p95 (ms) |
+|---|---|---|---|---|---|---|---|---|---|
+| Stage A only | 0.971 | 0.857 | 0.058 | 0.190 | 0.412 | 0.399 | 0 | 0 | n/a |
+| LLM only | 0.766 | 0.333 | 0.046 | 0.152 | 0.336 | 0.332 | 33000 | 0.1433 | 1536 / 2494 |
+| Cascade | 0.748 | 0.333 | 0.066 | 0.205 | 0.594 | 0.581 | 15993 | 0.0706 | 1538 / 2525 |
+
+Recall ceiling for these reviews: 0.400 (D17). Workload saved = share of records not passed to a human. LLM failures (no label; counted as passed to a human, D47): 2187 of 33000 (6.63%), {'api': 2171, 'parse': 16}. Precision (TA label) is against title/abstract labels, where a review has them (D9).
 <!-- /results:screening_test -->
 
 ### Metric definitions

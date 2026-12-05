@@ -1,0 +1,36 @@
+review_key: Parodis_2023b
+review_doi: 10.1136/rmdopen-2023-003297
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: The populations of interest were adult patients with SSc
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: For all research questions, the populations of interest were adult patients with SLE or SSc
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: These RQs concerned the aims of non-pharmacological management (RQ1), types of interventions (RQ2),
+    efficacy of interventions (RQ3), health-related domains or organ systems assessed (RQ4), outcome measures
+    used (RQ5), time points of assessment (RQ6), patients’ needs, expectations and preferences (RQ7),
+    educational needs for patients as well as healthcare providers (RQ8), and facilitators and barriers
+    to the non-pharmacological management of SLE and SSc (RQ9)
+  abstract_decidable: true
+  role: note
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  E1: 1.0
+source_text: The populations of interest were adult patients with SSc[systemic sclerosis]. These RQs concerned
+  the aims of non-pharmacological management (RQ1), types of interventions (RQ2), efficacy of interventions
+  (RQ3), health-related domains or organ systems assessed (RQ4), outcome measures used (RQ5), time points
+  of assessment (RQ6), patients’ needs, expectations and preferences (RQ7), educational needs for patients
+  as well as healthcare providers (RQ8), and facilitators and barriers to the non-pharmacological management
+  of SLE and SSc (RQ9). For all research questions, the populations of interest were adult patients with
+  SLE or SSc
+hand_edits: []

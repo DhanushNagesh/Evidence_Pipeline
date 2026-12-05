@@ -1,0 +1,121 @@
+review_key: Zakeri-Nasrabadi_2023b
+review_doi: 10.1016/j.jss.2023.111796
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: At least one keyword of the article existed in our search string
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: The title or abstract of the article is about the measurement or application of the source code
+    similarity
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: The article has been cited at least once (considered only for articles published before 2021)
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: Articles duplicated in citation databases (multiple versions)
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Articles whose main text was written in any language other than English or only their abstract
+    and keywords were in English
+  abstract_decidable: false
+  role: required
+- id: E3
+  kind: exclusion
+  text: Articles whose total text was less than three pages
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Articles that did not directly discuss a source code similarity measurement approach in their
+    abstract
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Papers that had not proposed an automated approach for source code similarity measurement
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: Theses, books, journal covers and metadata, secondary, tertiary, empirical, and case studies
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Conference papers that have a journal extension (only the journal extension was included)
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  E2: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  E1: 0.714
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+source_text: '•
+
+  EC1: The articles repeated in citation databases were removed. We kept only one version of each duplicated
+  article.
+
+  •
+
+  EC2: Articles whose main text was written in any language other than English or only their abstract
+  and keywords were in English were eliminated.
+
+  •
+
+  EC3: Articles whose total text was less than three pages were removed. After reviewing them, we removed
+  these articles and ensured they did not contain significant contributions. If there are good clues in
+  these articles to find other suitable topics and articles, we consider these clues while applying the
+  inclusion criteria and snowballing phases.
+
+  •
+
+  EC4: Articles that did not directly discuss a source code similarity measurement approach in their abstract
+  were removed. For example, some papers have discussed binary code similarity.
+
+  •
+
+  EC5: The papers that had not proposed an automated approach for source code similarity measurement were
+  removed. We excluded these articles since the similarity measurement technique was necessary when classifying
+  methods.
+
+  •
+
+  EC6: Theses, books, journal covers and metadata, secondary, tertiary, empirical, and case studies were
+  removed. •
+
+  IC1: At least one keyword of the article existed in our search string.
+
+  •
+
+  IC2: The title or abstract of the article is about the measurement or application of the source code
+  similarity.
+
+  •
+
+  IC3: The article has been cited at least once. This criterion was considered only for articles that
+  were published before 2021. Using this condition, we could ensure other researchers in the community
+  have considered the paper.
+
+  •
+
+  IC4: The conference paper is considered if it does not have any journal extension. Otherwise, only its
+  journal extension was included since articles published in a journal often offer more complete descriptions
+  than their conferences counterpart.'

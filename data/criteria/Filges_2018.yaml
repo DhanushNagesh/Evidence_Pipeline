@@ -1,0 +1,41 @@
+review_key: Filges_2018
+review_doi: 10.4073/csr.2018.10
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: The intervention of interest was a reduction in class size.
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: We included children in grades kindergarten to 12 (or the equivalent in European countries) in
+    general education.
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: The primary focus was on measures of academic achievement.
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: All study designs that used a well-defined control group were eligible for inclusion.
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: Studies that utilized qualitative approaches were not included.
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  E1: 1.0
+source_text: The intervention of interest was a reduction in class size. We included children in grades
+  kindergarten to 12 (or the equivalent in European countries) in general education. The primary focus
+  was on measures of academic achievement. All study designs that used a well-defined control group were
+  eligible for inclusion. Studies that utilized qualitative approaches were not included.
