@@ -177,6 +177,75 @@ def run(freeze: bool) -> dict:
     return out
 
 
+def _f(x: float) -> str:
+    return f"{x:.3f}"
+
+
+def _row(label: str, n_reviews: str, s: dict) -> str:
+    w = s["worst_review"]
+    return (
+        f"| {label} | {n_reviews} | {_f(s['macro_recall'])} | {_f(s['pooled_recall'])} "
+        f"| {w['key']} ({_f(w['recall'])}) | {s['reviews_below_target']} "
+        f"| {_f(s['macro_auto_excluded'])} | {_f(s['pooled_auto_excluded'])} |"
+    )
+
+
+def train_table(d: dict) -> str:
+    """README block for results/stage_a_train.json.
+
+    `reviews_below_target` counts reviews below TARGET in every row, including the sweep rows,
+    whose own targets differ (summarize() uses the module constant), so the column says 0.95.
+    """
+    cv = d["cv"]
+    lines = [
+        f"Stage A is a logistic regression on {len(d['features'])} rank features from the frozen "
+        f"retrieval (D45), trained on the {d['n_reviews']} train reviews "
+        f"({d['n_records']:,} records, {d['n_included']:,} included) with no LLM. Its threshold, "
+        f"{d['threshold']:.4f}, is the highest score at which out-of-fold macro recall reaches "
+        f"{d['target_macro_recall']:.2f} ({cv['folds']} folds grouped by {cv['grouped_by']}, "
+        f"seed {cv['seed']}). Records below it are auto-excluded; the rest go to the LLM.",
+        "",
+        f"| Scores | Reviews | Macro recall | Pooled recall | Worst review | Reviews below "
+        f"{TARGET} | Auto-excluded (macro) | Auto-excluded (pooled) |",
+        "|---|---|---|---|---|---|---|---|",
+        _row("Out of fold, train (threshold chosen here)", str(d["n_reviews"]), d["out_of_fold"]),
+        _row(
+            "Out of fold, dev reviews only",
+            str(len(load_splits().dev)),
+            d["out_of_fold_dev_reviews"],
+        ),
+        _row(
+            "In sample, final model refit on all train",
+            str(d["n_reviews"]),
+            d["in_sample_final_model"],
+        ),
+        "",
+        "Trade-off on out-of-fold scores (the threshold for each target recall):",
+        "",
+        f"| Target macro recall | Threshold | Macro recall | Worst review | Reviews below {TARGET} "
+        "| Auto-excluded (macro) |",
+        "|---|---|---|---|---|---|",
+    ]
+    for r in d["sweep_out_of_fold"]:
+        w = r["worst_review"]
+        mark = " **(frozen)**" if r["threshold"] == d["threshold"] else ""
+        lines.append(
+            f"| {r['target_macro_recall']}{mark} | {r['threshold']:.4f} | {_f(r['macro_recall'])} "
+            f"| {w['key']} ({_f(w['recall'])}) | {r['reviews_below_target']} "
+            f"| {_f(r['macro_auto_excluded'])} |"
+        )
+    lines += [
+        "",
+        "The target is a macro average, not a per-review floor, so single reviews fall well "
+        "below it. Used as a ranking, the out-of-fold stage-A score has macro WSS@95 "
+        f"{_f(d['ranking_out_of_fold']['macro_wss@95'])}, close to the frozen hybrid's in the "
+        "train retrieval table: the model mainly buys a threshold that transfers across pool "
+        f"sizes. Recall is within the pool (train recall ceiling {_f(d['recall_ceiling']['all'])}, "
+        "D17).",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Stage A on train")
     parser.add_argument("--freeze", action="store_true")

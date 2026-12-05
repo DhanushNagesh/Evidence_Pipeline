@@ -1,6 +1,6 @@
 # Verification of spec VERIFY items (Phase 1 scope)
 
-Checked 2026-11-30 by the overseer session. Method is noted per item: **live** means a real request or
+Checked 2026-11-30 by Claude. Method is noted per item: **live** means a real request or
 install was made and its output read, **docs** means read from the official page, **secondhand** means
 an aggregator or an unconfirmed source. Re-check anything marked secondhand before depending on it.
 
@@ -24,9 +24,9 @@ Accepting it is my call. No session should pass `--ignore-legal` until I have re
 
 The original 26-review SYNERGY is still available with `SYNERGY_SET=synergy`.
 
-**Measured by WP1 (2026-11-30, data v3.0, package 2.2).** These replace the README-derived figures above wherever
-they differ. Source: `results/synergy_profile.json` (`totals`, `anomalies`) and D17–D22. The overseer recounted the
-export CSVs and the database independently, and the counts matched.
+**Measured by the SYNERGY+ ingest (2026-11-30, data v3.0, package 2.2).** These replace the README-derived figures above wherever
+they differ. Source: `results/synergy_profile.json` (`totals`, `anomalies`) and D17–D22. A separate Claude session
+recounted the export CSVs and the database independently, and the counts matched.
 - 114 benchmark reviews after the package's `MIN_INCLUSIONS = 3` rule (not 5 as in the table above). Split: 91 train
   (8 of them dev), 23 test, with test identical to `synergy_dataset.TEST_SPLIT`.
 - 478,478 labeled (review, work) pairs with 10,679 included. The export (open access + valid abstract) keeps 168,969
@@ -58,7 +58,7 @@ Pinned tags exist, e.g. `pgvector/pgvector:0.8.7-pg18` and `pgvector/pgvector:0.
 
 ## 4. Gemini API
 - **SDK (live install):** `google-genai` **3.6.1**. `types.GenerateContentConfig` has `response_mime_type`, `response_schema`, `response_json_schema`, and `thinking_config`. The client also has a newer `client.interactions` API.
-- **Docs (docs):** `ai.google.dev/gemini-api/docs/*` now redirects to `aistudio.google.com/docs/*`. The structured-output page now documents the Interactions API: `response_format={"type": "text", "mime_type": "application/json", "schema": Model.model_json_schema()}` then `Model.model_validate_json(interaction.output_text)`. The Nov 2025 launch blog uses `generate_content` with `response_mime_type="application/json"` + `response_json_schema=Model.model_json_schema()`. **Both exist in 3.6.1.** The implementing session picks one, writes a live smoke test, and records the choice.
+- **Docs (docs):** `ai.google.dev/gemini-api/docs/*` now redirects to `aistudio.google.com/docs/*`. The structured-output page now documents the Interactions API: `response_format={"type": "text", "mime_type": "application/json", "schema": Model.model_json_schema()}` then `Model.model_validate_json(interaction.output_text)`. The Nov 2025 launch blog uses `generate_content` with `response_mime_type="application/json"` + `response_json_schema=Model.model_json_schema()`. **Both exist in 3.6.1.** The choice and its live smoke test are recorded in D41.
 - **Schema support (docs, partly summarized):** enums/`Literal`, nullable (`X | None`), and `anyOf` are supported. `additionalProperties` is listed as supported, but arbitrary-key `dict[str, X]` is not documented. `minLength`/`maxLength` are silently not enforced, while `minItems`/`maxItems` are. Overly complex schemas return 400 `INVALID_ARGUMENT`.
 - **Models and prices, USD per 1M text tokens, Standard (Batch) (docs):**
 
@@ -82,7 +82,14 @@ Pinned tags exist, e.g. `pgvector/pgvector:0.8.7-pg18` and `pgvector/pgvector:0.
 
 ## 7. WSS and references
 - **Cohen AM, Hersh WR, Peterson K, Yen PY.** Reducing workload in systematic review preparation using automated citation classification. *J Am Med Inform Assoc.* 2006;13(2):206–219. doi:10.1197/jamia.M1929. PMID 16357352. (Citation checked live via Crossref + esummary.)
-- Formula as standardly cited: `WSS@R = (TN + FN) / N − (1 − R)`. For a ranking: `WSS@95 = (N − n_read) / N − 0.05`, where `n_read` is the rank position at which 95% of includes have been found. **The paper's own text was not fetched (NCBI blocks automated fetches), so confirm the formula against the paper before citing it in the README.** With few includes, "95% recall" means `ceil(0.95 × n_includes)` found; for a review with 5 includes that is all 5. State this rule.
+- Formula as standardly cited: `WSS@R = (TN + FN) / N − (1 − R)`. For a ranking: `WSS@95 = (N − n_read) / N − 0.05`, where `n_read` is the rank position at which 95% of includes have been found. With few includes, "95% recall" means `ceil(0.95 × n_includes)` found; for a review with 5 includes that is all 5. State this rule.
+- **Checked against the paper (live, 2026-12-05).** Europe PMC has no full text for it (not open access there;
+  `fullTextXML` returns 500), so Claude read the PMC page, https://pmc.ncbi.nlm.nih.gov/articles/PMC1447545/, in a
+  browser. Equation (4): `WSS = (TN + FN)/N − (1.0 − R) = (TN + FN)/N − 1 + TP/(TP + FN)`, where N is the total
+  number of samples in the test set. Equation (5), with recall fixed at 0.95: `WSS@95% = (TN + FN)/N − 0.05`. The
+  paper defines it for a classifier and reaches 0.95 recall by linearly interpolating WSS between classifier
+  settings above and below it. `evidence.metrics.wss_at_recall` applies equation (5) at a ranking cutoff, where
+  `TN + FN = N − n_read`; when the cutoff lands above 0.95 recall it still subtracts 0.05. The README states this.
 - arXiv 2507.19027 = **SESR-Eval** (Huotala, Kuutila, Mäntylä, 2025). ✔ (live)
 - arXiv 2511.12635 = **LLM4SCREENLIT**: recommendations on assessing LLM performance for screening (Madeyski, Kitchenham, Shepperd, 2025). ✔ (live)
 - doi:10.1017/rsm.2025.10044 = "Compact large language models for title and abstract screening in systematic reviews…", *Research Synthesis Methods*, 2025-11. ✔ (live, Crossref)

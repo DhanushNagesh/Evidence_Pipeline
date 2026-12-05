@@ -1,4 +1,4 @@
-# A fixed project name makes every git worktree (WP1, WP3, ...) reuse this one container and volume.
+# A fixed project name makes every git worktree reuse this one container and volume.
 # Without it, compose names the project after the folder, so a worktree would start a second
 # container that fails to bind the same host port.
 name: evidence-pipeline

@@ -11,10 +11,11 @@ from evidence.config import PROJECT_ROOT, get_settings
 SQL_DIR = PROJECT_ROOT / "sql"
 
 # Three-digit prefix so lexical order is apply order: "10_x.sql" would otherwise sort before
-# "2_x.sql". WP3 uses the 3xx range so parallel worktrees never pick the same number.
+# "2_x.sql". The corpus and dedup migrations use the 3xx range so parallel worktrees never pick
+# the same number.
 MIGRATION_NAME = re.compile(r"^(\d{3})_[a-z0-9_]+\.sql$")
 
-# Session-level advisory lock id. WP1 and WP3 worktrees share one database, so two migrate()
+# Session-level advisory lock id. Parallel worktrees share one database, so two migrate()
 # calls can race; the second waits for the first instead of applying the same file twice.
 _MIGRATION_LOCK_ID = 2026_11_30
 

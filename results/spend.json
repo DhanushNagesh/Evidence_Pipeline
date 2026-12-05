@@ -1,0 +1,353 @@
+{
+ "generated_by": "eval/spend.py",
+ "generated_at": "2026-12-05T09:44:33+00:00",
+ "git_commit": "dd9566b",
+ "phase_budget_usd": 25.0,
+ "spent_usd": 9.000784,
+ "remaining_usd": 15.999216,
+ "llm": {
+  "source": "llm_calls (one row per call; cache hits cost 0)",
+  "by_run": [
+   {
+    "run_label": "criteria_parse:train",
+    "model": "gpt-5-nano",
+    "prompt": "criteria_parse/v1",
+    "calls": 91,
+    "cache_hits": 0,
+    "api_calls": 91,
+    "api_errors": 0,
+    "input_tokens": 79355,
+    "output_tokens": 31998,
+    "thinking_tokens": 0,
+    "cost_usd": 0.016767,
+    "first_call": "2026-12-03",
+    "last_call": "2026-12-03"
+   },
+   {
+    "run_label": "criteria_parse:train",
+    "model": "gpt-5-nano",
+    "prompt": "criteria_parse/v2",
+    "calls": 91,
+    "cache_hits": 0,
+    "api_calls": 91,
+    "api_errors": 0,
+    "input_tokens": 81812,
+    "output_tokens": 28562,
+    "thinking_tokens": 0,
+    "cost_usd": 0.015515,
+    "first_call": "2026-12-03",
+    "last_call": "2026-12-03"
+   },
+   {
+    "run_label": "criteria_parse:train",
+    "model": "gpt-5-nano",
+    "prompt": "criteria_parse/v3",
+    "calls": 91,
+    "cache_hits": 0,
+    "api_calls": 91,
+    "api_errors": 0,
+    "input_tokens": 108839,
+    "output_tokens": 31105,
+    "thinking_tokens": 0,
+    "cost_usd": 0.017884,
+    "first_call": "2026-12-03",
+    "last_call": "2026-12-03"
+   },
+   {
+    "run_label": "criteria_parse:dev",
+    "model": "gpt-5-mini",
+    "prompt": "criteria_parse/v3",
+    "calls": 8,
+    "cache_hits": 0,
+    "api_calls": 8,
+    "api_errors": 0,
+    "input_tokens": 9546,
+    "output_tokens": 4015,
+    "thinking_tokens": 2816,
+    "cost_usd": 0.016049,
+    "first_call": "2026-12-03",
+    "last_call": "2026-12-03"
+   },
+   {
+    "run_label": "criteria_parse:train",
+    "model": "gpt-5-mini",
+    "prompt": "criteria_parse/v3",
+    "calls": 182,
+    "cache_hits": 8,
+    "api_calls": 174,
+    "api_errors": 0,
+    "input_tokens": 208132,
+    "output_tokens": 85928,
+    "thinking_tokens": 69376,
+    "cost_usd": 0.362641,
+    "first_call": "2026-12-03",
+    "last_call": "2026-12-03"
+   },
+   {
+    "run_label": "screen:dev",
+    "model": "gpt-5-nano",
+    "prompt": "screen_zero_shot/v1",
+    "calls": 458,
+    "cache_hits": 0,
+    "api_calls": 458,
+    "api_errors": 0,
+    "input_tokens": 374217,
+    "output_tokens": 73254,
+    "thinking_tokens": 0,
+    "cost_usd": 0.048012,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-04"
+   },
+   {
+    "run_label": "screen:dev",
+    "model": "gpt-5-nano",
+    "prompt": "screen_zero_shot/v2",
+    "calls": 14720,
+    "cache_hits": 11776,
+    "api_calls": 2944,
+    "api_errors": 0,
+    "input_tokens": 3340102,
+    "output_tokens": 608950,
+    "thinking_tokens": 0,
+    "cost_usd": 0.410585,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-04"
+   },
+   {
+    "run_label": "screen:dev",
+    "model": "gpt-5-nano",
+    "prompt": "screen_few_shot/v2",
+    "calls": 14720,
+    "cache_hits": 11775,
+    "api_calls": 2945,
+    "api_errors": 1,
+    "input_tokens": 7579462,
+    "output_tokens": 585106,
+    "thinking_tokens": 0,
+    "cost_usd": 0.613016,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-04"
+   },
+   {
+    "run_label": "screen:dev",
+    "model": "gpt-5-nano",
+    "prompt": "screen_criteria/v2",
+    "calls": 13300,
+    "cache_hits": 10334,
+    "api_calls": 2966,
+    "api_errors": 22,
+    "input_tokens": 3125190,
+    "output_tokens": 552199,
+    "thinking_tokens": 0,
+    "cost_usd": 0.377139,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-04"
+   },
+   {
+    "run_label": "criteria_parse:test",
+    "model": "gpt-5-mini",
+    "prompt": "criteria_parse/v3",
+    "calls": 92,
+    "cache_hits": 69,
+    "api_calls": 23,
+    "api_errors": 0,
+    "input_tokens": 27823,
+    "output_tokens": 14078,
+    "thinking_tokens": 9024,
+    "cost_usd": 0.05316,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-05"
+   },
+   {
+    "run_label": "screen:test:criteria",
+    "model": "gpt-5-nano",
+    "prompt": "screen_criteria/v2",
+    "calls": 8463,
+    "cache_hits": 0,
+    "api_calls": 8463,
+    "api_errors": 32,
+    "input_tokens": 9151683,
+    "output_tokens": 1534947,
+    "thinking_tokens": 0,
+    "cost_usd": 1.071563,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-04"
+   },
+   {
+    "run_label": "screen:dev",
+    "model": "gpt-5-nano",
+    "prompt": "screen_criteria/v3",
+    "calls": 8832,
+    "cache_hits": 5807,
+    "api_calls": 3025,
+    "api_errors": 82,
+    "input_tokens": 3300856,
+    "output_tokens": 731039,
+    "thinking_tokens": 0,
+    "cost_usd": 0.457458,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-04"
+   },
+   {
+    "run_label": "screen:dev",
+    "model": "gpt-5-nano",
+    "prompt": "screen_zero_shot/v3",
+    "calls": 6574,
+    "cache_hits": 3626,
+    "api_calls": 2948,
+    "api_errors": 4,
+    "input_tokens": 3543238,
+    "output_tokens": 590488,
+    "thinking_tokens": 0,
+    "cost_usd": 0.413357,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-04"
+   },
+   {
+    "run_label": "screen:dev",
+    "model": "gpt-5-nano",
+    "prompt": "screen_criteria/v4",
+    "calls": 2944,
+    "cache_hits": 0,
+    "api_calls": 2944,
+    "api_errors": 81,
+    "input_tokens": 3200955,
+    "output_tokens": 598446,
+    "thinking_tokens": 0,
+    "cost_usd": 0.399426,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-04"
+   },
+   {
+    "run_label": "screen:test:criteria",
+    "model": "gpt-5-nano",
+    "prompt": "screen_criteria/v4",
+    "calls": 50813,
+    "cache_hits": 17554,
+    "api_calls": 33259,
+    "api_errors": 2433,
+    "input_tokens": 36496603,
+    "output_tokens": 7258455,
+    "thinking_tokens": 0,
+    "cost_usd": 4.728212,
+    "first_call": "2026-12-04",
+    "last_call": "2026-12-05"
+   }
+  ],
+  "by_model": {
+   "gpt-5-mini": {
+    "calls": 282,
+    "cache_hits": 77,
+    "api_calls": 205,
+    "input_tokens": 245501,
+    "output_tokens": 104021,
+    "cost_usd": 0.43185
+   },
+   "gpt-5-nano": {
+    "calls": 121097,
+    "cache_hits": 60872,
+    "api_calls": 60225,
+    "input_tokens": 70382312,
+    "output_tokens": 12624549,
+    "cost_usd": 8.568934
+   }
+  },
+  "api_errors_by_run": {
+   "screen:dev": {
+    "refused: flagged under usage policy": 182,
+    "refused: request blocked": 8
+   },
+   "screen:test:criteria": {
+    "refused: flagged under usage policy": 2094,
+    "refused: request blocked": 371
+   }
+  },
+  "api_errors_note": "counts logged attempts: a call that failed at the API left nothing in the cache, so each restart of a run sent it again and logged it again",
+  "total_calls": 121379,
+  "total_cache_hits": 60949,
+  "total_usd": 9.000784
+ },
+ "local_compute": {
+  "train": {
+   "source": "results/retrieval_train.json runtime.logged_compute",
+   "jobs": [
+    {
+     "kind": "embed",
+     "model_id": "BAAI/bge-small-en-v1.5",
+     "device": "mps",
+     "items": 131923,
+     "seconds": 2241.3,
+     "items_per_second": 58.9
+    },
+    {
+     "kind": "embed",
+     "model_id": "ncbi/MedCPT",
+     "device": "mps",
+     "items": 131923,
+     "seconds": 7937.2,
+     "items_per_second": 16.6
+    },
+    {
+     "kind": "rerank",
+     "model_id": "BAAI/bge-reranker-base",
+     "device": "mps",
+     "items": 69811,
+     "seconds": 4892.0,
+     "items_per_second": 14.3
+    }
+   ],
+   "seconds": 15070.5,
+   "hardware": {
+    "machine": "arm64",
+    "system": "Darwin 24.6.0",
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "mps": true,
+    "cuda": false,
+    "cpu": "Apple M4",
+    "ram_bytes": "17179869184"
+   }
+  },
+  "test": {
+   "source": "results/retrieval_test.json runtime.logged_compute",
+   "jobs": [
+    {
+     "kind": "embed",
+     "model_id": "BAAI/bge-small-en-v1.5",
+     "device": "mps",
+     "items": 31343,
+     "seconds": 580.5,
+     "items_per_second": 54.0
+    },
+    {
+     "kind": "embed",
+     "model_id": "ncbi/MedCPT",
+     "device": "mps",
+     "items": 31343,
+     "seconds": 1826.2,
+     "items_per_second": 17.2
+    },
+    {
+     "kind": "rerank",
+     "model_id": "BAAI/bge-reranker-base",
+     "device": "mps",
+     "items": 4340,
+     "seconds": 287.1,
+     "items_per_second": 15.1
+    }
+   ],
+   "seconds": 2693.8,
+   "hardware": {
+    "machine": "arm64",
+    "system": "Darwin 24.6.0",
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "mps": true,
+    "cuda": false,
+    "cpu": "Apple M4",
+    "ram_bytes": "17179869184"
+   }
+  }
+ },
+ "not_covered": "live smoke tests trace to memory, not llm_calls"
+}
