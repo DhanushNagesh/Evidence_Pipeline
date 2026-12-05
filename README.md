@@ -324,7 +324,7 @@ What these results do not show, with the source of each point.
   the share passed on for the LLM rows. Source: `results/screening_test.json` (`llm_failures`,
   `systems.llm_only.per_review`), `results/spend.json` (`llm.api_errors_by_run`), D47, D51.
 - **Memorization.** The model may have seen the published reviews or their included studies in
-  training. I did not test for it ([spec §9](docs/SPEC.md)).
+  training. I did not test for it.
 - **Retrieval: the frozen hybrid was not the best on test.** On the one test run, bge-small alone
   beat the frozen hybrid on WSS@95 (0.486 against 0.464) and nDCG@100 (0.399 against 0.372); the
   hybrid was higher on recall@100. The cross-encoder reranker lowered WSS@95 and nDCG@100 on both

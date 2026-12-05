@@ -1,7 +1,7 @@
 # Phase 1 plan: L0 + L1 + L2 on SYNERGY+
 
 Status: **confirmed 2026-11-30** (SYNERGY+, cross-review stage A, $25 cap, local commits). Nothing below is built yet.
-Read with `docs/SPEC.md` (what), `docs/verification.md` (what's true today), and `decisions.md` (D1–D11).
+Read with my project spec (kept out of the repo), `docs/verification.md` (what's true today), and `decisions.md` (D1–D11).
 
 ## What changed from the spec after verification
 

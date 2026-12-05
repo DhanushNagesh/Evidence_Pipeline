@@ -23,3 +23,6 @@ logs/
 
 # Personal drafts (resume bullets); never tracked.
 private/
+
+# Project spec with personal career notes; kept on disk, never tracked.
+docs/SPEC.md
