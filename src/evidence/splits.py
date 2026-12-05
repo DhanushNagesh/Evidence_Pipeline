@@ -85,7 +85,8 @@ def load_reviews(
     keys = review_keys(split, final=final, path=splits_path)
     with connect(database_url) as conn:
         rows = conn.execute(
-            "SELECT key, title, doi, eligibility_criteria, domain FROM reviews WHERE key = ANY(%s)",
+            "SELECT key, title, doi, eligibility_criteria, domain, research_question"
+            " FROM reviews WHERE key = ANY(%s)",
             (keys,),
         ).fetchall()
     by_key = {row[0]: row for row in rows}
@@ -99,6 +100,7 @@ def load_reviews(
             eligibility_criteria_text=by_key[key][3],
             split=split,
             domain=by_key[key][4],
+            research_question=by_key[key][5],
         )
         for key in keys
     ]

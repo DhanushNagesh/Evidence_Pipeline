@@ -20,7 +20,7 @@ an aggregator or an unconfirmed source. Re-check anything marked secondhand befo
 | Data DOI 10.34894/HE6NAQ | That is the original SYNERGY. SYNERGY+ data DOI: **10.34894/DDCVCV**; preprint: van der Kuil et al. (2026), doi:10.5281/zenodo.23687208 | live: README |
 
 **Legal prompt:** `synergy get` shows a legal prompt about plaintext abstracts, and `--ignore-legal` skips it.
-Accepting it is Dhanush's call. No session should pass `--ignore-legal` until he has read and accepted it once himself.
+Accepting it is my call. No session should pass `--ignore-legal` until I have read and accepted it once myself.
 
 The original 26-review SYNERGY is still available with `SYNERGY_SET=synergy`.
 

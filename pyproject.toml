@@ -13,7 +13,9 @@ dependencies = [
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
     "pyyaml>=6.0.4",
+    "rank-bm25>=0.2.2",
     "rapidfuzz>=3.14.6",
+    "scikit-learn>=1.9.1",
     "sentence-transformers>=6.3.0",
     "synergy-dataset==2.2",
 ]

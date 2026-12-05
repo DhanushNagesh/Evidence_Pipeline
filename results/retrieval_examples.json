@@ -1,0 +1,106 @@
+{
+ "generated_by": "eval/retrieval_examples.py",
+ "review": {
+  "key": "Pinos-Cisneros_2023",
+  "domain": "Health Sciences",
+  "title": "Playfulness and New Technologies in Hand Therapy for Children With Cerebral Palsy: Scoping Review",
+  "research_question": "Question 1. Which innovative assistive technologies are used in hand therapies for children with CP?\nQuestion 2. Which playful elements are embedded in the technology-supported therapy to motivate children with CP?",
+  "frozen_query": "Playfulness and New Technologies in Hand Therapy for Children With Cerebral Palsy: Scoping Review\n\nThe inclusion criteria for the analyzed articles were as follows: (1) study participants were children (aged 0-18 years) with spastic CP; (2) the therapy described was focused on hands or upper limbs m"
+ },
+ "bm25": {
+  "query": "question hand",
+  "query_rule": "research-question token pair with the highest summed pool IDF that an included record contains",
+  "N": 108,
+  "avgdl": 171.472,
+  "k1": 1.5,
+  "b": 0.75,
+  "record": {
+   "openalex_id": "W3012940541",
+   "title": "The design and evaluation of electromyography and inertial biofeedback in hand motor therapy gaming",
+   "included": true,
+   "doc_len_tokens": 157
+  },
+  "terms": [
+   {
+    "term": "question",
+    "n_docs_with_term": 2,
+    "idf": 3.7519,
+    "tf": 1,
+    "contribution": 3.9
+   },
+   {
+    "term": "hand",
+    "n_docs_with_term": 64,
+    "idf": 0.9388,
+    "tf": 2,
+    "contribution": 1.3785
+   }
+  ],
+  "score": 5.2784,
+  "score_check": 5.2784,
+  "rank_in_pool": 1
+ },
+ "rrf": {
+  "rule": "the included record whose component ranks disagree the most",
+  "k": 60,
+  "record": {
+   "openalex_id": "W2440682802",
+   "title": "Novel Virtual Environment for Alternative Treatment of Children with Cerebral Palsy"
+  },
+  "components": {
+   "bge": {
+    "spec": [
+     "bge",
+     "research_question+criteria",
+     null
+    ],
+    "rank": 15.0,
+    "term": 0.013333
+   },
+   "medcpt": {
+    "spec": [
+     "medcpt",
+     "title+criteria",
+     512
+    ],
+    "rank": 88.0,
+    "term": 0.006757
+   }
+  },
+  "rrf_score": 0.02009,
+  "hybrid_rank": 43.0,
+  "pool_size": 108
+ },
+ "wss": {
+  "method": "hybrid",
+  "N": 108,
+  "n_included": 21,
+  "target_includes": 20,
+  "include_ranks": [
+   4,
+   9,
+   10,
+   11,
+   14,
+   15,
+   16,
+   17,
+   26,
+   31,
+   37,
+   41,
+   42,
+   43,
+   46,
+   51,
+   53,
+   59,
+   61,
+   63,
+   70
+  ],
+  "reads_to_95": 63,
+  "wss@95": 0.3667,
+  "formula": "(108 - 63) / 108 - 0.05"
+ }
+}

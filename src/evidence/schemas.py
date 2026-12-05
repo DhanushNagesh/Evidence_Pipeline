@@ -100,7 +100,10 @@ class Review(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     key: str = Field(min_length=1, description="SYNERGY+ dataset name, e.g. 'Abgaz_2023'.")
-    title: str = Field(min_length=1, description="Title of the review paper; used as its question.")
+    title: str = Field(min_length=1, description="Title of the review paper.")
+    research_question: str | None = Field(
+        default=None, description="From SYNERGY+ reviews.csv; present for all 114 reviews (D18)."
+    )
     doi: str | None = None
     eligibility_criteria_text: str = Field(min_length=1)
     split: Literal["train", "dev", "test"]

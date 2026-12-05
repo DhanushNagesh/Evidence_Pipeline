@@ -86,3 +86,11 @@ def test_load_reviews_train(loaded):
     (review,) = load_reviews("train", database_url=db, splits_path=splits_path)
     assert review.key == fx.TRAIN_KEY and review.split == "train"
     assert review.eligibility_criteria_text.startswith("Include RCTs.\n1. Adults")
+
+
+def test_load_reviews_returns_research_question(loaded):
+    db, splits_path = loaded
+    (review,) = load_reviews("train", database_url=db, splits_path=splits_path)
+    assert review.research_question == "Does robotic surgery reduce complications?"
+    (sealed,) = load_reviews("test", final=True, database_url=db, splits_path=splits_path)
+    assert sealed.research_question == "Does robotic surgery reduce complications?"

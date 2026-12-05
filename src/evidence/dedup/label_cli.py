@@ -6,7 +6,7 @@
     uv run python -m evidence.dedup.label_cli status        # progress
 
 Labeling protocol (D39): Claude labels all 200 pairs (data/labels/dedup_pairs_claude.jsonl,
-one reason per answer) and Dhanush labels a seeded random 50 of them blind, without seeing
+one reason per answer) and a human labels a seeded random 50 of them blind, without seeing
 Claude's answers (data/labels/dedup_pairs.jsonl). When the check subset exists, `label` shows
 only those 50; `--all` shows every pair. eval/dedup.py reports the agreement between the two.
 
@@ -46,10 +46,10 @@ SAMPLE_PATH = LABELS_DIR / "dedup_sample.jsonl"
 LABELS_PATH = LABELS_DIR / "dedup_pairs.jsonl"
 CLAUDE_LABELS_PATH = LABELS_DIR / "dedup_pairs_claude.jsonl"
 CHECK_PATH = LABELS_DIR / "dedup_check.txt"
-# Check pairs whose answer Claude gave away while Dhanush was labeling; agreement is also
+# Check pairs whose answer Claude gave away during hand labeling; agreement is also
 # reported without them.
 DISCUSSED_PATH = LABELS_DIR / "dedup_check_discussed.jsonl"
-# Dhanush's final calls on Claude-vs-Dhanush disagreements; they override the labels of record.
+# The human's final calls on Claude-vs-human disagreements; they override the labels of record.
 ADJUDICATED_PATH = LABELS_DIR / "dedup_adjudicated.jsonl"
 CHECK_N = 50
 SEED = 20261130

@@ -2,7 +2,7 @@
 
 One entry per non-obvious choice: date, status, decision, reason. Each is labeled **defensible** (the
 tradeoff can be explained in an interview) or **cargo-culted** (with the simpler alternative).
-Status is `proposed`, `accepted` (Dhanush confirmed), or `superseded by Dn`.
+Status is `proposed`, `accepted` (I confirmed it), or `superseded by Dn`.
 
 ---
 
@@ -58,7 +58,7 @@ run on test with `gemini-3.5-flash-lite`. Avoid `gemini-3.1-flash-lite` (shutdow
 `gemini-2.5-flash` (shut down 2026-12-01). Use Batch mode for bulk eval runs (half price) once the prompt is frozen.
 
 ### D9 — Ground-truth label for title/abstract screening
-2026-11-30 · proposed, **needs Dhanush** · defensible
+2026-11-30 · proposed, **needs my call** · defensible
 Recall is measured against `label_included` (final inclusion): those are the studies whose loss matters.
 Where `label_abstract_included` exists, also report precision and specificity against it, because
 judging a TA screener's precision against full-text labels unfairly counts correct TA includes as false positives.
@@ -77,11 +77,11 @@ pinned price table, cache hit, parse success) and is cached by (model, prompt ve
 ### D12 — Phase 1 LLM budget cap: $25
 2026-11-30 · accepted
 `PHASE_BUDGET_USD=25`, enforced by the budget guard (D11). It covers gemini-2.5-flash-lite runs (~$10 est.) plus a
-gemini-3.5-flash-lite comparison on the records the cascade sends to the LLM. Raising it requires Dhanush.
+gemini-3.5-flash-lite comparison on the records the cascade sends to the LLM. Raising it needs my sign-off.
 
 ### D13 — Implementing sessions commit locally
 2026-11-30 · accepted
-One commit per logical unit, scoped message, no push. Pushing and creating the GitHub repo stay with Dhanush.
+One commit per logical unit, scoped message, no push. Pushing and creating the GitHub repo stay with me.
 
 ### D14 — Metric edge cases: pessimistic ties, raise on zero includes, None for 0/0
 2026-11-30 · proposed · defensible
@@ -199,8 +199,73 @@ OpenAlex `paratext` items such as journal front matter. `Record.title` is requir
 (`anomalies.exported_without_title_dropped_included` is 0), so recall and the recall ceiling are unchanged; pool sizes
 are slightly smaller than the package's export (`exported` vs `pool` in the profile). Ingest still checks the
 package's own counts (pool + untitled = export). Rejected alternative: make `Record.title` optional in `schemas.py`
-and keep the pool identical to the export. Dhanush chose to keep untitled works out (2026-11-30), so `Record.title`
+and keep the pool identical to the export. I chose to keep untitled works out (2026-11-30), so `Record.title`
 stays required for every source.
+
+### D23 — Retrieval embeddings keyed by (model, sha256 of the embedded text)
+2026-12-02 · proposed · defensible
+`retrieval_embeddings` (sql/003) has primary key (model_id, text_sha256), where the hash is of the exact model input
+(bge: "title\nabstract"; MedCPT: title and abstract joined by a NUL byte, because the model reads them as a pair).
+D21 stores the abstract per (review, work), and some works' abstracts differ between reviews, so a key of
+openalex_id alone would score a review against another review's text. The alternative key,
+(model_id, review_key, openalex_id), is also correct but embeds a work once per review that screened it; hashing
+embeds identical text once (`unique_texts` vs `texts_in_pools` in `results/retrieval_train.json` → `runtime.this_run.embedding_sync`) and makes reruns and resumes free.
+The cost: the table cannot say which review a vector belongs to without recomputing hashes from the pool, and
+`load_doc_matrix` raises if any is missing. Cross-encoder scores use the same idea (`rerank_scores`, keyed by
+model, max_length, query hash, text hash).
+
+### D24 — Retrieval configuration chosen by macro WSS@95 on train, greedily
+2026-12-02 · proposed · defensible
+Fixed before any train result existed. Primary: macro WSS@95 over the 91 train reviews; tie-break: macro nDCG@100.
+WSS@95 is the recall-first metric (how much of the pool is left unread once 95% of includes are found, CLAUDE.md
+rule 4); nDCG@100 rewards putting includes at the very top, which matters for the WP4 cascade. Macro, so the
+11,440-record review counts as much as the 54-record one. The search is greedy: the query variant per component
+(BM25; bge; MedCPT with query length 64 or 512), then the RRF combination of components (each pair and all three,
+k = 60), then the reranker's query variant over the chosen hybrid (depth 200). `final` is the best of the five
+methods. Every candidate's train numbers are kept in `results/retrieval_train.json` under `sweep`, so the choice
+can be audited. The simpler alternative, one query variant for the whole system, ignores that the encoders
+truncate differently (MedCPT queries at 64 tokens, the reranker shares 512 tokens between query and document).
+A full grid would be about 4^4 x 4 configurations of the expensive reranker for little expected gain.
+
+### D25 — BM25 tokenizer: lowercase, Unicode words, sklearn stopwords, keep numbers, no stemming
+2026-12-02 · proposed · cargo-culted
+`evidence.retrieval.bm25.tokenize`. Stopwords are scikit-learn's 318-word English list; one-character tokens
+are dropped unless they are digits (so "type 2" keeps "2"). No stemmer: none is in the dependency set, and the
+choice is not tuned. Stemming usually helps BM25 a little on biomedical text; the simpler alternative (no
+stopword removal either) would let "the" and "of" dominate long criteria queries. rank_bm25 defaults
+k1 = 1.5, b = 0.75, epsilon = 0.25, not tuned. IDF is computed within each review's pool.
+
+### D26 — MedCPT scored by dot product, as trained; bge by cosine
+2026-12-02 · proposed · defensible
+MedCPT's query and article encoders were trained contrastively with a dot product of [CLS] vectors (model card,
+Jin et al. 2023), so vectors are stored unnormalized and scored by dot product. bge-small vectors are normalized,
+so its dot product is cosine. Both are exact within the pool (D7). The card encodes queries at max_length 64;
+512 is also tried on train because research-question+criteria queries run to hundreds of tokens.
+
+### D27 — Reranker: raw logits over the top 200, the rest keep the hybrid order
+2026-12-02 · proposed · defensible
+`BAAI/bge-reranker-base` scores the top `depth` = 200 records of the hybrid list (ties at the cutoff keep pool
+order). Its raw logits are used: a sigmoid can round large logits to equal floats, which the pessimistic tie rule
+(D14) would then break against the includes. To evaluate one ordering with `rank_by_score`, the block's logits
+are shifted above every hybrid score, an order-preserving shift. Records below 200 can never move up, so
+recall@500 and WSS@95 change only through the top 200.
+
+### D28 — Frozen retrieval: RRF of bge-small and MedCPT, no reranker, no BM25
+2026-12-02 · accepted (2026-12-02) · defensible
+Applying D24 mechanically to `results/retrieval_train.json` gave `configs/frozen/retrieval.yaml`: bge-small with
+research_question+criteria, MedCPT with title+criteria at query length 512, fused by RRF (k = 60); `final: hybrid`.
+Two outcomes went against the plan's assumptions, and both are kept rather than overridden. First, reranking the
+top 200 with bge-reranker-base lowered macro WSS@95 and nDCG@100 for every query variant (`sweep` in the JSON).
+A likely reason, not tested: the reranker was trained on web question-answer pairs, while a review's inclusion
+decision turns on study design and population, which an abstract-relevance score misses. Second, adding BM25 to
+the fusion lowered WSS@95 against the two dense models alone. The test run still reports all five methods with
+their train-chosen settings, so both observations can be checked on test without having chosen anything there.
+Changing `final` after seeing test numbers would need a new entry here and is not planned.
+Amendment 2026-12-02: on the one sealed test run (`results/retrieval_test.json` → `methods.*.macro`, 23
+reviews), bge-small alone beat the hybrid on WSS@95 (0.4863 vs 0.4644) and nDCG@100 (0.3992 vs 0.3718); the
+hybrid was higher on recall@100 (0.6051 vs 0.5790). I kept `final: hybrid`. Switching to bge-small now would
+be choosing on test, and the gap is small across 23 reviews, with no interval computed. The screening cascade
+uses the frozen config as it stands; the test retrieval numbers stay as reported, not re-run.
 
 <!-- WP3 decisions are numbered from D30 so they cannot collide with WP1's, written in parallel. -->
 
@@ -248,7 +313,7 @@ once. Error messages and logs pass through a redactor because NCBI echoes a reje
 JSON error body and httpx logs full URLs at INFO (silenced to WARNING in the CLIs).
 
 ### D33 — What counts as a duplicate when labeling
-2026-11-30 · accepted (Dhanush, 2026-12-01) · defensible
+2026-11-30 · accepted (2026-12-01) · defensible
 A pair is a duplicate if both records are the same publication: two database copies of one
 article, or a preprint and its published version. Not duplicates: different papers by the same
 authors, a conference abstract and the full paper, and an erratum, comment, or retraction notice
@@ -313,32 +378,32 @@ numbers are in-sample for this rule; the hand labels, drawn afterwards, are the 
 check. Fragile: a publisher that re-registers an article under a new DOI, or a mistyped DOI in
 one source, splits a real duplicate.
 
-### D39 — Dedup labels: Claude labels all 200 pairs, Dhanush checks 50 blind
-2026-12-01 · accepted (Dhanush chose this on 2026-12-01) · defensible
+### D39 — Dedup labels: Claude labels all 200 pairs, I check 50 blind
+2026-12-01 · accepted (I chose this on 2026-12-01) · defensible
 Claude (claude-opus-5-5) labeled all 200 sampled pairs from the fields shown in the labeling CLI,
 without pass scores, strata, or hard-case tags, with a one-line reason per answer
-(`data/labels/dedup_pairs_claude.jsonl`). Dhanush labels a seeded uniform-random 50 of them
+(`data/labels/dedup_pairs_claude.jsonl`). I label a seeded uniform-random 50 of them
 (`data/labels/dedup_check.txt`, drawn from the sample alone and committed before any label
 existed) without seeing Claude's answers. eval/dedup.py reports percent agreement and Cohen's
-kappa on those 50, estimates from Claude's labels (the labels of record unless Dhanush labels
-all 200), and estimates with his answers substituted where they exist. Claims must say
+kappa on those 50, estimates from Claude's labels (the labels of record unless I label
+all 200), and estimates with my answers substituted where they exist. Claims must say
 "labeled by Claude, 50 checked by hand", never "200 hand-labeled pairs". Simpler and stronger
-alternative: Dhanush labels all 200 (about 1.5-2 h), which the CLI still supports (`--all`).
+alternative: I label all 200 (about 1.5-2 h), which the CLI still supports (`--all`).
 Two judgment calls in Claude's labels that D33 does not settle: a Portuguese and an English
 version of one article are labeled duplicates, and one article that the publisher registered
 twice (identical text, two DOIs) is labeled a duplicate. D38's DOI veto splits the latter.
-Amendment 2026-12-02: while Dhanush labeled, Claude answered general labeling questions and one
+Amendment 2026-12-02: while I labeled, Claude answered general labeling questions and one
 specific pair. That pair, and two series pairs the answer's rule decided (labeled within a minute
 after it), are listed in `data/labels/dedup_check_discussed.jsonl`. eval/dedup.py reports agreement
 on all 50 and on the blind pairs only (`check_subset.agreement_blind_pairs_only`).
-Adjudication: Dhanush makes the final call on each disagreement. His call goes in
+Adjudication: I make the final call on each disagreement. My call goes in
 `data/labels/dedup_adjudicated.jsonl`, applies to every sampled pair between copies of the same
-two articles, and overrides Claude's label of record; agreement still uses his blind answer. The
+two articles, and overrides Claude's label of record; agreement still uses my blind answer. The
 last row for a pair wins, so a reversed call is appended, not edited. The one disagreement
 (Video atlas of pulmonary segmentectomy, right S3 vs right S1: PMIDs 39792047 and 40767623, DOIs
-10.1510/mmcts.2024.133 and .2025.076) he first called the same paper, then on 2026-12-02 ruled
+10.1510/mmcts.2024.133 and .2025.076) I first called the same paper, then on 2026-12-02 ruled
 not duplicates: different DOIs, a year apart, different lung segments. That matches D33
-("different papers by the same authors" are not duplicates) and his own n on the Segmentectomies
+("different papers by the same authors" are not duplicates) and my own n on the Segmentectomies
 Made Easy pairs, so the labels of record equal Claude's and no adjudication changes them.
 
 ### D40 — Hand-label intervals: Jeffreys posterior per stratum, not a within-stratum bootstrap

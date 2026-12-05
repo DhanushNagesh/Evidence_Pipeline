@@ -1,9 +1,9 @@
 # WP4: Screening cascade (L2)
 
 You are the implementing session for **WP4**. Read `CLAUDE.md`, `docs/phase1-plan.md` (cost table), `decisions.md`
-(D3, D4, D8, D9, D10, D11, D17–D22), and `docs/verification.md` §1 ("Measured by WP1") and §4. WP0–WP2 are done:
-reviews, splits, retrieval scores, and `configs/frozen/retrieval.yaml` exist. Build only WP4, in the sub-steps below,
-in order.
+(D3, D4, D8, D9, D10, D11, D17–D28), and `docs/verification.md` §1 ("Measured by WP1") and §4. WP0–WP3 are done:
+reviews, splits, the retrieval pipeline, and the committed `configs/frozen/retrieval.yaml` exist. Build only WP4, in
+the sub-steps below, in order.
 
 Carried over from WP1:
 - Read data only through the `evidence.splits` loaders. The `benchmark_pool` view and the tables enforce no seal.
@@ -13,6 +13,27 @@ Carried over from WP1:
   `label_abstract_included` (D9).
 - Criteria text comes from `review_metadata.csv` and can carry raw-text artifacts, such as the stray citation
   marker "17" in Butink_2023.
+
+Carried over from WP2:
+- The frozen retrieval config stands (D28, accepted): `final: hybrid`, RRF (k = 60) of bge-small and MedCPT. On
+  the sealed test run bge-small alone scored higher on WSS@95 and nDCG@100; Dhanush kept the hybrid anyway, because
+  switching would be choosing on test. Don't revisit this, and don't rerun `eval/retrieval.py --final`.
+- Retrieval scores are not stored per record. Get them from `evidence.retrieval.pipeline.score_pool(review, records,
+  models, load_config())`, which returns one array per method (`bm25`, `bge`, `medcpt`, `hybrid`, `hybrid+rerank`),
+  higher = more relevant. Train and test embeddings, and reranker scores for the frozen settings, are cached in
+  Postgres (D23), so it runs fast there. `eval/retrieval.py` never ran on dev, so expect the first dev call to
+  embed and rerank most of those pools on MPS (54.0 texts/s for bge-small and 17.2 for MedCPT on the test run,
+  `results/retrieval_test.json` → `runtime.logged_compute`). Run it in the background.
+- `hybrid+rerank` is **not** a reranker score. The top 200 hybrid records carry cross-encoder logits shifted above
+  every hybrid score, and the rest carry their RRF score (D27, `rerank.rerank_scores`). As a feature use its
+  within-review rank percentile, or the raw logits plus an "in top 200" indicator. The reranker lowered WSS@95 and
+  nDCG@100 on train and on test (D28), so it may still add signal as one feature among several, but don't
+  assume so.
+- Calling `score_pool` on a test review reads the test split. Only `eval/screening.py --final` may do it, and the
+  leakage tests must cover that path.
+- Recall ceilings (included studies that are in the pool at all): train 0.4139 (`results/retrieval_train.json` →
+  `recall_ceiling.all`), test 0.3999 (`results/retrieval_test.json`). Stage-A recall ≥ 0.95 is recall within the
+  pool (D17); report the ceiling next to it.
 
 ## 4a. LLM provider (no spend beyond a smoke test)
 - `llm/base.py`: `LLMProvider.generate(prompt_name, prompt_version, variables, schema: type[BaseModel]) -> (obj, CallTrace)`.
@@ -34,8 +55,11 @@ Carried over from WP1:
 - Stop and ask Dhanush to spot-check the 8 dev reviews' YAML before 4d.
 
 ## 4c. Stage A: cross-review baseline (D3)
-- `screening/features.py`: per (review, record) pair: BM25, dense cosine (each model), rerank score, and each as a
-  within-review rank percentile. `screening/baseline.py`: logistic regression with `class_weight="balanced"`.
+- `screening/features.py`: per (review, record) pair, from `score_pool`: BM25, bge cosine, MedCPT dot product, the
+  hybrid RRF score, the reranker feature described above, and each as a within-review rank percentile. Raw scores
+  are on different scales per review (MedCPT dot products are unnormalized, D26), so the percentiles are the
+  features that transfer across reviews; say in `decisions.md` which ones the model uses.
+  `screening/baseline.py`: logistic regression with `class_weight="balanced"`.
 - Threshold for auto-exclude: grouped K-fold **by review** within train, out-of-fold scores, choose the threshold
   that gives macro recall ≥ 0.95 (also report the worst single review). Write `configs/frozen/cascade.yaml`.
 - Optional, only if time remains: TF-IDF + LR as a second stage-A variant.

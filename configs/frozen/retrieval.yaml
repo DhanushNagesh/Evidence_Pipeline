@@ -1,0 +1,30 @@
+# Frozen L1 retrieval configuration. Written by `eval/retrieval.py --split train --freeze`;
+# chosen on train only. `--split test --final` reads it only once it is committed.
+chosen_on: train split, 91 reviews (results/retrieval_train.json)
+selection_rule: highest macro WSS@95 over train reviews, ties broken by macro nDCG@100
+  (D24); query variant chosen per component, then the RRF combination, then the reranker's
+  variant
+bm25:
+  variant: title+criteria
+  k1: 1.5
+  b: 0.75
+  epsilon: 0.25
+bge:
+  model: BAAI/bge-small-en-v1.5
+  variant: research_question+criteria
+medcpt:
+  query_model: ncbi/MedCPT-Query-Encoder
+  article_model: ncbi/MedCPT-Article-Encoder
+  variant: title+criteria
+  query_max_length: 512
+hybrid:
+  components:
+  - bge
+  - medcpt
+  rrf_k: 60
+rerank:
+  model: BAAI/bge-reranker-base
+  variant: title
+  depth: 200
+  max_length: 512
+final: hybrid
