@@ -248,13 +248,69 @@ Recall ceiling for these reviews: 0.400 (D17). Workload saved = share of records
 ### Metric definitions
 
 - **recall@k**: share of a review's included records that appear in the top k of the ranking.
-- **WSS@95** (work saved over sampling, Cohen et al. 2006): `(N − n_read) / N − 0.05`, where
-  `n_read` is the rank at which `ceil(0.95 × includes)` included records have been found.
+- **WSS@95** (work saved over sampling): Cohen et al. (2006, doi:10.1197/jamia.M1929) define
+  `WSS = (TN + FN) / N − (1 − R)` for a classifier and fix recall at 0.95, giving
+  `WSS@95% = (TN + FN) / N − 0.05`. For a ranking I cut the list at `n_read`, the rank at which
+  `ceil(0.95 × includes)` included records have been found, so `TN + FN = N − n_read` and
+  `WSS@95 = (N − n_read) / N − 0.05`. With few includes the ceiling decides: a review with 5
+  includes needs all 5. Cohen et al. reach exactly 0.95 recall by interpolating between classifier
+  settings; a ranking cutoff can land above 0.95, and I still subtract 0.05.
 - **nDCG@k**: binary relevance, `1 / log2(rank + 1)` discount, normalized by the ideal ranking.
 - **Workload saved**: share of records the system excludes, which a human never reads.
 
 Implementations and hand-computed tests: [src/evidence/metrics.py](src/evidence/metrics.py),
 [tests/test_metrics.py](tests/test_metrics.py).
+
+## Limitations
+
+What these results do not show, with the source of each point.
+
+- **Recall is within the open-access pool.** Only 41.2% of the experts' included studies are in the
+  pool I score (the SYNERGY+ export keeps open-access works with an abstract), so every recall
+  figure above is recall of the studies an abstract screener could see, not of the published
+  review. For the test reviews the ceiling is 0.400. Source: `results/synergy_profile.json`
+  (`totals.all.recall_ceiling`), `results/screening_test.json` (`recall_ceiling.all`), D17.
+- **On test, the LLM step lowered recall.** The cascade reached macro recall 0.748 against 0.971
+  for stage A alone. It saved more reading (0.581 against 0.399), but the extra records it
+  excluded took included studies with them.
+  The frozen screener's dev recall (0.914 on 8 dev reviews) did not predict its test recall
+  (0.766 as LLM only on 23 reviews). On these results stage A alone is the recall-safe system.
+  Source: `results/screening_test.json` (`systems.*.macro`), `results/screening_dev.json`
+  (`strategies["criteria@4"].macro.recall`).
+- **One cheap model, no comparison model.** Every screening number comes from `gpt-5-nano` at
+  reasoning effort `minimal`. I skipped the planned comparison run on budget grounds, so these
+  results say nothing about whether a stronger model closes the dev-to-test gap (D52). The model
+  the plan named, `gemini-2.5-flash-lite`, was closed to new API keys (D44).
+- **OpenAI refused many test calls.** 2,171 test calls failed at the API, and 2,062 of the test
+  failures are in one review (Walker_2018). Following D47, a record with no reply counts as passed
+  to a human, which lifts both recall and the share passed on for the LLM rows. Source:
+  `results/screening_test.json` (`llm_failures`, `systems.llm_only.per_review`), D47, D51.
+- **Memorization.** The model may have seen the published reviews or their included studies in
+  training. I did not test for it ([spec §9](docs/SPEC.md)).
+- **Retrieval: the frozen hybrid was not the best on test.** On the one test run, bge-small alone
+  beat the frozen hybrid on WSS@95 (0.486 against 0.464) and nDCG@100 (0.399 against 0.372); the
+  hybrid was higher on recall@100. The cross-encoder reranker lowered WSS@95 and nDCG@100 on both
+  train and test. I kept the configuration chosen on train rather than switch after seeing test.
+  Source: `results/retrieval_test.json` (`methods.*.macro`), `results/retrieval_train.json`, D28.
+- **Dedup is measured weakly where it matters.** The silver-set numbers are in-sample (thresholds
+  and the DOI veto were chosen there) and its positives are easy. On the out-of-sample labeled
+  pairs, which Claude labeled and I checked 50 of, the final merge's recall interval reaches down
+  to 0.446. The conference-abstract versus paper case is untested because the 2025 corpus has
+  none. Source: `results/dedup.json` (`silver`, `hand_labels.estimates`,
+  `hand_labels.hard_case_pool_sizes`), D35, D38, D39, D40.
+- **Small samples, no intervals.** 23 test and 8 dev reviews, macro averages, and no confidence
+  intervals for retrieval or screening. A macro average hides weak reviews (see the worst-review
+  columns). Dev precision comes from a sample of at most 400 records per review, weighted back to
+  the pool. Source: `data/splits.yaml`, `results/screening_dev.json` (`sample`), D46.
+- **The sealed screening run was started four times before it wrote results.** The first start
+  used an earlier frozen screener and was stopped before any test metric existed; the run with the
+  final configuration was interrupted twice and resumed from the response cache. Test metrics were
+  computed once, at the end. Source: D50.
+- **Criteria were parsed by an LLM.** `gpt-5-mini` split each review's eligibility criteria into
+  items. I spot-checked the 8 dev reviews by hand and made one hand edit; the test reviews'
+  criteria were used as parsed, with no hand edits. Source: `data/criteria/*.yaml`, D48, D50.
+- **Labels are final inclusion decisions.** Recall uses the experts' final (full-text) decision.
+  Precision against the title/abstract decision is shown where a review has it (D9).
 
 ## Setup
 

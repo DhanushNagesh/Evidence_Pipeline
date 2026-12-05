@@ -82,7 +82,14 @@ Pinned tags exist, e.g. `pgvector/pgvector:0.8.7-pg18` and `pgvector/pgvector:0.
 
 ## 7. WSS and references
 - **Cohen AM, Hersh WR, Peterson K, Yen PY.** Reducing workload in systematic review preparation using automated citation classification. *J Am Med Inform Assoc.* 2006;13(2):206–219. doi:10.1197/jamia.M1929. PMID 16357352. (Citation checked live via Crossref + esummary.)
-- Formula as standardly cited: `WSS@R = (TN + FN) / N − (1 − R)`. For a ranking: `WSS@95 = (N − n_read) / N − 0.05`, where `n_read` is the rank position at which 95% of includes have been found. **The paper's own text was not fetched (NCBI blocks automated fetches), so confirm the formula against the paper before citing it in the README.** With few includes, "95% recall" means `ceil(0.95 × n_includes)` found; for a review with 5 includes that is all 5. State this rule.
+- Formula as standardly cited: `WSS@R = (TN + FN) / N − (1 − R)`. For a ranking: `WSS@95 = (N − n_read) / N − 0.05`, where `n_read` is the rank position at which 95% of includes have been found. With few includes, "95% recall" means `ceil(0.95 × n_includes)` found; for a review with 5 includes that is all 5. State this rule.
+- **Checked against the paper (live, 2026-12-05).** Europe PMC has no full text for it (not open access there;
+  `fullTextXML` returns 500), so Claude read the PMC page, https://pmc.ncbi.nlm.nih.gov/articles/PMC1447545/, in a
+  browser. Equation (4): `WSS = (TN + FN)/N − (1.0 − R) = (TN + FN)/N − 1 + TP/(TP + FN)`, where N is the total
+  number of samples in the test set. Equation (5), with recall fixed at 0.95: `WSS@95% = (TN + FN)/N − 0.05`. The
+  paper defines it for a classifier and reaches 0.95 recall by linearly interpolating WSS between classifier
+  settings above and below it. `evidence.metrics.wss_at_recall` applies equation (5) at a ranking cutoff, where
+  `TN + FN = N − n_read`; when the cutoff lands above 0.95 recall it still subtracts 0.05. The README states this.
 - arXiv 2507.19027 = **SESR-Eval** (Huotala, Kuutila, Mäntylä, 2025). ✔ (live)
 - arXiv 2511.12635 = **LLM4SCREENLIT**: recommendations on assessing LLM performance for screening (Madeyski, Kitchenham, Shepperd, 2025). ✔ (live)
 - doi:10.1017/rsm.2025.10044 = "Compact large language models for title and abstract screening in systematic reviews…", *Research Synthesis Methods*, 2025-11. ✔ (live, Crossref)
