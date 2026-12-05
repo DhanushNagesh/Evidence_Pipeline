@@ -621,3 +621,12 @@ and wrote the results. Test metrics were computed once, at the end of that start
 before it. Each record's reply is the one first received for its request and cached; calls that failed at
 the API (no reply, so nothing cached) were sent again on each start, so their final count reflects the last
 start.
+
+### D52 — No comparison-model run on test
+2026-12-04 · accepted · defensible
+The brief allowed one comparison run (D8 named gemini-3.5-flash-lite) on the 15,993 test records the
+cascade sends to the LLM, if the budget allowed. Estimates at the test run's mean tokens per call: about
+$3.75 for gpt-6-luna (needs more OpenAI credit; about $1 of my $10 was left) and about $15 plus thinking
+tokens for gemini-3.5-flash-lite (close to the $16 left of the Phase budget). I chose to skip it. The
+results therefore answer how one cheap model (gpt-5-nano, D44) does, not whether a stronger one closes the
+dev-to-test recall gap.
