@@ -367,6 +367,29 @@ def _interval(iv: list[float]) -> str:
     return f"{iv[0]:.3f}–{iv[1]:.3f}"
 
 
+def _interval_end_note(rows: list[dict]) -> str:
+    """Why the point estimates sit at an interval end (evaluate.posterior_interval, D40).
+
+    Compared at the three decimals the table shows: where the simulated end lands just past the
+    estimate (0.9882 against 0.98814 for "+ embedding" precision), no widening happened, but the
+    reader still sees the estimate at the top.
+    """
+    note = (
+        "Each simulated draw gives the unlabeled pairs some chance of being a wrong merge or a "
+        "missed duplicate, even in cells where every label agreed, so the simulated interval tends "
+        "to sit below the weighted estimate; where it falls short, its end is widened to reach "
+        "the estimate."
+    )
+    at_top = all(
+        r[m] is not None and _f(r[m]) == _f(r["interval95"][m][1])
+        for r in rows
+        for m in ("precision", "recall")
+    )
+    if not at_top:
+        return note
+    return note + " That is why each estimate below sits at the top of its interval."
+
+
 SILVER_LABELS = {"exact_doi": "Exact DOI", "fuzzy": "Fuzzy title", "embed": "Embedding (bge-small)"}
 HAND_LABELS = {
     "exact": "Exact (DOI or PMID)",
@@ -415,18 +438,21 @@ def readme_table(d: dict) -> str:
     ]
 
     e = h["estimates"]
-    agree = h["check_subset"]["agreement_claude_vs_dhanush"]
-    blind = h["check_subset"]["agreement_blind_pairs_only"]
+    check = h["check_subset"]
+    agree = check["agreement_claude_vs_dhanush"]
+    blind = check["agreement_blind_pairs_only"]
     strata = e["per_stratum"]
     lines += [
         f"**Labeled sample (out of sample).** {e['candidates_labeled']} candidate pairs drawn "
         f"after the thresholds were fixed, from {len(strata)} strata (exact, and score bands of "
         "the fuzzy and embedding passes), and weighted back to all candidate pairs (D37). "
-        f"Labeled by Claude, {h['check_subset']['size']} checked by hand: my blind labels agreed "
-        f"with Claude's on {agree['agree']} of {agree['both_y_or_n']} pairs "
-        f"({agree['percent_agreement']:.0%}, Cohen's kappa {agree['cohens_kappa']:.2f}), and on "
-        f"{blind['agree']} of {blind['both_y_or_n']} (kappa {blind['cohens_kappa']:.2f}) without "
-        "the pairs discussed while I labeled (D39). Intervals are 95% posterior intervals (D40).",
+        f"Labeled by Claude, {check['size']} checked by hand: my labels agreed with Claude's on "
+        f"{agree['agree']} of {agree['both_y_or_n']} pairs ({agree['percent_agreement']:.0%}, "
+        f"Cohen's kappa {agree['cohens_kappa']:.2f}), and on {blind['agree']} of the "
+        f"{blind['both_y_or_n']} I labeled blind (kappa {blind['cohens_kappa']:.2f}); the other "
+        f"{len(check['discussed_while_labeling'])} were discussed while I labeled (D39). "
+        "Intervals are 95% posterior intervals (D40). "
+        + _interval_end_note([e["cumulative"][k] for k in HAND_LABELS]),
         "",
         "| Merge rule (cumulative) | Labeled pairs flagged | Precision | 95% interval | Recall "
         "| 95% interval |",

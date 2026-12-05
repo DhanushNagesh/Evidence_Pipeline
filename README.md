@@ -97,7 +97,7 @@ Corpus: 4,410 PubMed and 3,922 Europe PMC records published in 2025 (D30), 8,332
 
 Cumulative columns count every pair inside a cluster after union-find, so they include pairs no pass flagged directly. The veto dropped 57 pairs. Blocking recall of the fuzzy pass: 1.000.
 
-**Labeled sample (out of sample).** 150 candidate pairs drawn after the thresholds were fixed, from 9 strata (exact, and score bands of the fuzzy and embedding passes), and weighted back to all candidate pairs (D37). Labeled by Claude, 50 checked by hand: my blind labels agreed with Claude's on 49 of 50 pairs (98%, Cohen's kappa 0.93), and on 46 of 47 (kappa 0.93) without the pairs discussed while I labeled (D39). Intervals are 95% posterior intervals (D40).
+**Labeled sample (out of sample).** 150 candidate pairs drawn after the thresholds were fixed, from 9 strata (exact, and score bands of the fuzzy and embedding passes), and weighted back to all candidate pairs (D37). Labeled by Claude, 50 checked by hand: my labels agreed with Claude's on 49 of 50 pairs (98%, Cohen's kappa 0.93), and on 46 of the 47 I labeled blind (kappa 0.93); the other 3 were discussed while I labeled (D39). Intervals are 95% posterior intervals (D40). Each simulated draw gives the unlabeled pairs some chance of being a wrong merge or a missed duplicate, even in cells where every label agreed, so the simulated interval tends to sit below the weighted estimate; where it falls short, its end is widened to reach the estimate. That is why each estimate below sits at the top of its interval.
 
 | Merge rule (cumulative) | Labeled pairs flagged | Precision | 95% interval | Recall | 95% interval |
 |---|---|---|---|---|---|

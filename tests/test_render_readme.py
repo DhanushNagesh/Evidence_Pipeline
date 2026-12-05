@@ -94,3 +94,28 @@ def test_api_errors_are_classified_by_their_text():
     assert classify_api_error("{'message': 'Request blocked.'}") == "refused: request blocked"
     assert classify_api_error("connection reset") == "other"
     assert classify_api_error(None) == "other"
+
+
+def test_dedup_block_calls_only_undiscussed_pairs_blind():
+    from eval.dedup import readme_table
+
+    d = json.loads((rr.RESULTS / "dedup.json").read_text(encoding="utf-8"))
+    check = d["hand_labels"]["check_subset"]
+    blind = check["agreement_blind_pairs_only"]
+    text = readme_table(d)
+    assert "my blind labels" not in text
+    assert f"{blind['agree']} of the {blind['both_y_or_n']} I labeled blind" in text
+    assert f"the other {len(check['discussed_while_labeling'])} were discussed" in text
+
+
+def test_dedup_interval_note_claims_estimates_at_the_top_only_when_they_are():
+    from eval.dedup import _interval_end_note
+
+    top = {
+        "precision": 1.0,
+        "recall": 0.9969,
+        "interval95": {"precision": [0.78, 1.0], "recall": [0.45, 0.9969]},
+    }
+    inside = top | {"recall": 0.9, "interval95": {"precision": [0.78, 1.0], "recall": [0.8, 0.95]}}
+    assert _interval_end_note([top]).endswith("sits at the top of its interval.")
+    assert "sits at the top" not in _interval_end_note([top, inside])
