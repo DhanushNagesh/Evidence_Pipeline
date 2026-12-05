@@ -359,6 +359,141 @@ def examples_section(conn, records, passes, config) -> dict:
     return out
 
 
+def _f(x: float | None) -> str:
+    return "n/a" if x is None else f"{x:.3f}"
+
+
+def _interval(iv: list[float]) -> str:
+    return f"{iv[0]:.3f}–{iv[1]:.3f}"
+
+
+SILVER_LABELS = {"exact_doi": "Exact DOI", "fuzzy": "Fuzzy title", "embed": "Embedding (bge-small)"}
+HAND_LABELS = {
+    "exact": "Exact (DOI or PMID)",
+    "exact+fuzzy": "+ fuzzy title",
+    "exact+fuzzy+embed": "+ embedding",
+    "exact+fuzzy+embed, DOI veto": "+ DOI veto: **the final merge**",
+}
+
+
+def readme_table(d: dict) -> str:
+    """README block for results/dedup.json: silver set (in-sample), hand sample, clusters."""
+    c, s, h = d["corpus"], d["silver"], d["hand_labels"]
+    t = s["thresholds_used"]
+    thresholds = {"exact_doi": "n/a", "fuzzy": f"{t['fuzzy']:.2f}", "embed": f"{t['embed']:.2f}"}
+    n_records = sum(c["records"].values())
+    lines = [
+        f"Corpus: {c['records']['pubmed']:,} PubMed and {c['records']['europepmc']:,} Europe PMC "
+        f"records published in 2025 (D30), {n_records:,} in all.",
+        "",
+        f"**PMID silver set (in-sample).** {s['positive_pairs']:,} known duplicate pairs: a PubMed "
+        "record and its Europe PMC copy share a PMID. Scored over the "
+        f"{s['domain_records']:,} records that carry a PMID, with the passes blind to PMIDs (the "
+        "exact pass matches DOIs only). I chose the fuzzy and embedding thresholds (D35) and the "
+        "DOI veto (D38) on this set, and its positives are the easy case, two database copies of "
+        "one record, so these numbers are in-sample and optimistic.",
+        "",
+        "| Pass | Threshold | Pairs flagged | Precision | Recall | Cumulative precision "
+        "| Cumulative recall |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for p, cum in zip(SILVER_LABELS, s["cumulative_id_blind"], strict=True):
+        r, u = s["per_pass"][p], cum["after_union_find"]
+        lines.append(
+            f"| {SILVER_LABELS[p]} | {thresholds[p]} | {r['predicted']:,} | {_f(r['precision'])} "
+            f"| {_f(r['recall'])} | {_f(u['precision'])} | {_f(u['recall'])} |"
+        )
+    v = s["with_doi_veto"]["after_union_find"]
+    lines += [
+        f"| All three with the DOI veto (as merged) | | {v['predicted']:,} | | "
+        f"| {_f(v['precision'])} | {_f(v['recall'])} |",
+        "",
+        "Cumulative columns count every pair inside a cluster after union-find, so they include "
+        f"pairs no pass flagged directly. The veto dropped {s['with_doi_veto']['pairs_vetoed']} "
+        f"pairs. Blocking recall of the fuzzy pass: {_f(s['blocking_recall'])}.",
+        "",
+    ]
+
+    e = h["estimates"]
+    agree = h["check_subset"]["agreement_claude_vs_dhanush"]
+    blind = h["check_subset"]["agreement_blind_pairs_only"]
+    strata = e["per_stratum"]
+    lines += [
+        f"**Labeled sample (out of sample).** {e['candidates_labeled']} candidate pairs drawn "
+        f"after the thresholds were fixed, from {len(strata)} strata (exact, and score bands of "
+        "the fuzzy and embedding passes), and weighted back to all candidate pairs (D37). "
+        f"Labeled by Claude, {h['check_subset']['size']} checked by hand: my blind labels agreed "
+        f"with Claude's on {agree['agree']} of {agree['both_y_or_n']} pairs "
+        f"({agree['percent_agreement']:.0%}, Cohen's kappa {agree['cohens_kappa']:.2f}), and on "
+        f"{blind['agree']} of {blind['both_y_or_n']} (kappa {blind['cohens_kappa']:.2f}) without "
+        "the pairs discussed while I labeled (D39). Intervals are 95% posterior intervals (D40).",
+        "",
+        "| Merge rule (cumulative) | Labeled pairs flagged | Precision | 95% interval | Recall "
+        "| 95% interval |",
+        "|---|---|---|---|---|---|",
+    ]
+    for k, label in HAND_LABELS.items():
+        r = e["cumulative"][k]
+        lines.append(
+            f"| {label} | {r['labeled_flagged']} | {_f(r['precision'])} "
+            f"| {_interval(r['interval95']['precision'])} | {_f(r['recall'])} "
+            f"| {_interval(r['interval95']['recall'])} |"
+        )
+    full, final = (
+        e["cumulative"]["exact+fuzzy+embed"],
+        e["cumulative"]["exact+fuzzy+embed, DOI veto"],
+    )
+    vetoed = full["labeled_flagged"] - final["labeled_flagged"]
+    vetoed_dup = full["labeled_flagged_duplicates"] - final["labeled_flagged_duplicates"]
+    big = sorted(strata.items(), key=lambda kv: -kv[1]["candidate_pairs"])[:2]
+    lines += [
+        "",
+        "Recall's lower bound is low because the two largest strata hold most candidate pairs "
+        "and few labels: "
+        + "; ".join(
+            f"`{k}` has {v['candidate_pairs']:,} pairs, {v.get('y', 0) + v.get('n', 0)} labeled, "
+            f"{v.get('y', 0)} of them duplicates"
+            for k, v in big
+        )
+        + ". The sample cannot rule out duplicates hiding there, so the silver set and the hard "
+        "cases below are the better recall evidence. In the sample the DOI veto "
+        f"removed {vetoed} flagged pairs: {vetoed - vetoed_dup} labeled not duplicates and "
+        f"{vetoed_dup} labeled duplicates (Portuguese and English versions of one article, and one "
+        "article registered under two DOIs).",
+        "",
+        "Hard cases (D37): every sampled pair that matches a hard-case rule, whichever design "
+        "drew it, unweighted, scored against the final merge.",
+        "",
+        "| Case | Pairs labeled | Duplicates | False merges | Duplicates missed |",
+        "|---|---|---|---|---|",
+    ]
+    hard_labels = {
+        "preprint_vs_published": "Preprint and published version",
+        "same_author_year": "Same first author and year",
+        "erratum_or_comment": "Erratum or comment and its article",
+    }
+    for k, label in hard_labels.items():
+        r = e["hard_cases"][k]
+        lines.append(
+            f"| {label} | {r['sampled']} | {r['y']} | {r['false_merges']} "
+            f"| {r['missed_duplicates']} |"
+        )
+    pools = h["hard_case_pool_sizes"]
+    cl = d["clusters"]
+    sizes = cl["size_distribution"]
+    lines += [
+        "",
+        f"The corpus has {pools['conference_vs_journal']} conference-abstract and journal-paper "
+        "pairs, so that case is untested.",
+        "",
+        f"Clusters: {cl['records']:,} records form {cl['clusters']:,} clusters, removing "
+        f"{cl['records_removed_as_duplicates']:,} records as duplicates. Cluster sizes: "
+        + ", ".join(f"{v:,} of size {k}" for k, v in sizes.items())
+        + ".",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evaluate dedup; write results/dedup.json.")
     parser.add_argument("--min-precision", type=float, default=0.99)

@@ -20,5 +20,7 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      # Fails if a results block in README.md was edited by hand or not re-rendered.
+      - run: uv run python -m eval.render_readme --check
       # No database or secrets here: DB tests skip, live tests are deselected.
       - run: uv run pytest -m "not live"

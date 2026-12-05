@@ -633,19 +633,84 @@ def test_table(d: dict) -> str:
         u = sysd.get("usage")
         calls = u["llm_calls"] if u else 0
         usd = f"{u['usd_per_1k_abstracts']:.4f}" if u else "0"
-        lat = f"{u['latency_ms_p50']:.0f} / {u['latency_ms_p95']:.0f}" if u else "n/a"
+        lat = f"{u['latency_ms_p50']:,.0f} / {u['latency_ms_p95']:,.0f}" if u else "n/a"
         lines.append(
             f"| {label} | {_f(m['recall'])} | {_f(m['worst_recall']['recall'])} "
             f"| {_f(m['precision'])} | {_f(m.get('precision_vs_abstract_label'))} "
-            f"| {_f(m['specificity'])} | {_f(1 - m['kept_share'])} | {calls} | {usd} | {lat} |"
+            f"| {_f(m['specificity'])} | {_f(1 - m['kept_share'])} | {calls:,} | {usd} | {lat} |"
         )
     f = d["llm_failures"]
+    per = d["systems"]["llm_only"]["per_review"]
+    worst = max(per, key=lambda k: per[k]["failed"])
+    cascade_failed = d["systems"]["cascade"]["macro"]["failed_total"]
     lines += [
         "",
         f"Recall ceiling for these reviews: {d['recall_ceiling']['all']:.3f} (D17). Workload saved "
         "= share of records not passed to a human. LLM failures (no label; counted as passed to a "
-        f"human, D47): {f['total']} of {d['n_records']} ({f['rate']:.2%}), {f['by_kind']}. "
-        "Precision (TA label) is against title/abstract labels, where a review has them (D9).",
+        f"human, D47): {f['total']:,} of the {d['n_records']:,} LLM-only calls ({f['rate']:.2%}), "
+        f"{_failure_kinds(f['by_kind'])}; {per[worst]['failed']:,} of them in one review "
+        f"({worst}, {per[worst]['n']:,} records). {cascade_failed:,} of them fall among the "
+        f"{d['systems']['cascade']['usage']['llm_calls']:,} records the cascade sends to the LLM. "
+        "Precision (TA label) is against title/abstract labels, where a "
+        "review has them (D9).",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+FAILURE_KIND_WORDS = {
+    "api": "at the API",
+    "parse": "on parsing",
+    "validation": "on schema validation",
+    "check": "on the criterion-id check",
+    "empty": "as empty replies",
+}
+
+
+def _failure_kinds(by_kind: dict[str, int]) -> str:
+    """{'api': 2171, 'parse': 16} -> '2,171 at the API, 16 on parsing'; {} -> 'none'."""
+    if not by_kind:
+        return "none"
+    return ", ".join(
+        f"{n:,} {FAILURE_KIND_WORDS.get(k, k)}"
+        for k, n in sorted(by_kind.items(), key=lambda kv: -kv[1])
+    )
+
+
+def dev_table(d: dict) -> str:
+    """README block for results/screening_dev.json: every candidate tried on dev, in order."""
+    sample = d["sample"]
+    chosen = d["selection"]["chosen"]
+    floor = set(d["selection"]["meeting_floor"])
+    lines = [
+        f"Every screener candidate tried on the {len(sample['per_review'])} dev reviews, in the "
+        f"order tried, with `{d['model']['model']}` at reasoning effort "
+        f"`{d['model']['reasoning_effort']}` (D44). A candidate is a strategy at a prompt "
+        f"version. Dev sample: {sample['records']:,} records, every included record plus random "
+        "excluded ones up to 400 per review (D46), so precision is shown population-weighted. "
+        "Macro over reviews; recall is within the pool.",
+        "",
+        "| Candidate | Prompt | Recall | Worst review | Workload saved | Uncertain | Failed calls "
+        "| Precision (weighted) | Precision vs TA label (weighted) |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for name, s in d["strategies"].items():
+        m = s["macro"]
+        w = m["worst_recall"]
+        mark = " **(frozen)**" if name == chosen else (" (met the floor)" if name in floor else "")
+        lines.append(
+            f"| `{name}`{mark} | `{s['prompt']}` | {_f(m['recall'])} "
+            f"| {w['key']} ({_f(w['recall'])}) | {_f(1 - m['kept_share'])} "
+            f"| {_f(m['uncertain_rate'])} | {m['failed_total']:,} "
+            f"| {_f(m.get('precision_population_weighted'))} "
+            f"| {_f(m.get('precision_vs_abstract_label_population_weighted'))} |"
+        )
+    lines += [
+        "",
+        f"Selection rule. {d['selection_rule']}. Workload saved = 1 − kept_share. Recall ceiling "
+        f"for the dev reviews: {d['recall_ceiling']['all']:.3f} (D17). The first three candidates "
+        "were compared under an earlier rule (D46: highest recall, near-ties to precision), which "
+        "chose `criteria@2`; it passed almost every record to a human, so I replaced the rule "
+        "before trying the last three (D51).",
     ]
     return "\n".join(lines) + "\n"
 

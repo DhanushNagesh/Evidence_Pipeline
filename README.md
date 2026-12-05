@@ -5,8 +5,15 @@ eligibility criteria, then measure how many of the studies the human experts inc
 at what cost. Benchmarked on SYNERGY+ expert screening decisions, then applied to robotic-surgery
 literature from PubMed and Europe PMC.
 
-Status: Phase 1 (dedup, retrieval, screening cascade) is being built. Nothing is measured yet, so
-every result below is `TBD`.
+Status: Phase 1 (dedup, retrieval, screening cascade) is built and measured, and the test reviews
+have been run once with the frozen configuration. Later phases (a fine-tuned screener, an agent
+that searches PubMed, grounded extraction, a service and a Snowflake load) are not started.
+
+In short: on held-out test reviews, a cheap cross-review classifier (stage A) kept recall highest.
+Adding a `gpt-5-nano` screener after it saved more reading but lost included studies, so the LLM
+step does not pay for itself here. Every recall figure is within the open-access pool, which holds
+well under half of the experts' included studies. See [Results](#results) and
+[Limitations](#limitations).
 
 ## Problem
 
@@ -33,23 +40,25 @@ record, and the test reviews are evaluated once, after every threshold and promp
      L0  Normalize → Deduplicate (DOI/PMID → fuzzy → embedding)
                    │
                    ▼
-     L1  Retrieval: BM25 + dense (pgvector) → cross-encoder rerank
+     L1  Retrieval: bge-small + MedCPT (pgvector), fused by RRF
+         (BM25 and a cross-encoder reranker were tested, not frozen)
                    │
                    ▼
-     L2  Screening cascade: cheap classifier → LLM for uncertain only
-         L3  Fine-tuned / distilled small model (alternative to the LLM in L2)
+     L2  Screening cascade: stage A (logistic regression on retrieval
+         features) auto-excludes below its threshold → LLM screens the rest
+         L3  Fine-tuned / distilled small model            [later phase]
                    │
                    ▼
-     L5  Grounded extraction (schema + verbatim quote check)
+     L5  Grounded extraction (schema + verbatim quote)     [later phase]
                    │
                    ▼
-     Postgres (dev) ──► Snowflake (final load, MERGE)
+     Postgres (dev) ──► Snowflake (final load, MERGE)      [later phase]
                    │
-     L4  Agent orchestrates L1→L2→L5 from a research question, with human approval
-     L6  FastAPI service, tracing, caching, CI eval gates (wraps all of the above)
+     L4  Agent: L1→L2→L5 from a research question          [later phase]
+     L6  FastAPI service, tracing, CI eval gates           [later phase]
 ```
 
-Phase 1 covers L0, L1, and L2. Design decisions and their tradeoffs are in
+Phase 1 covers L0, L1, and L2; L3 to L6 belong to later phases. Design decisions and their tradeoffs are in
 [decisions.md](decisions.md); the plan is in [docs/phase1-plan.md](docs/phase1-plan.md).
 
 ## Results
@@ -75,11 +84,41 @@ Records and Included count the benchmark pool: works the SYNERGY+ export keeps (
 ### L0: Deduplication (robotic-surgery corpus)
 
 <!-- results:dedup -->
-| Pass | Precision (hand labels) | Recall (PMID silver set) | Cumulative precision | Cumulative recall |
+Corpus: 4,410 PubMed and 3,922 Europe PMC records published in 2025 (D30), 8,332 in all.
+
+**PMID silver set (in-sample).** 3,819 known duplicate pairs: a PubMed record and its Europe PMC copy share a PMID. Scored over the 8,311 records that carry a PMID, with the passes blind to PMIDs (the exact pass matches DOIs only). I chose the fuzzy and embedding thresholds (D35) and the DOI veto (D38) on this set, and its positives are the easy case, two database copies of one record, so these numbers are in-sample and optimistic.
+
+| Pass | Threshold | Pairs flagged | Precision | Recall | Cumulative precision | Cumulative recall |
+|---|---|---|---|---|---|---|
+| Exact DOI | n/a | 3,773 | 1.000 | 0.988 | 1.000 | 0.988 |
+| Fuzzy title | 0.92 | 3,850 | 0.992 | 1.000 | 0.990 | 1.000 |
+| Embedding (bge-small) | 0.98 | 3,856 | 0.990 | 1.000 | 0.977 | 1.000 |
+| All three with the DOI veto (as merged) | | 3,819 | | | 1.000 | 1.000 |
+
+Cumulative columns count every pair inside a cluster after union-find, so they include pairs no pass flagged directly. The veto dropped 57 pairs. Blocking recall of the fuzzy pass: 1.000.
+
+**Labeled sample (out of sample).** 150 candidate pairs drawn after the thresholds were fixed, from 9 strata (exact, and score bands of the fuzzy and embedding passes), and weighted back to all candidate pairs (D37). Labeled by Claude, 50 checked by hand: my blind labels agreed with Claude's on 49 of 50 pairs (98%, Cohen's kappa 0.93), and on 46 of 47 (kappa 0.93) without the pairs discussed while I labeled (D39). Intervals are 95% posterior intervals (D40).
+
+| Merge rule (cumulative) | Labeled pairs flagged | Precision | 95% interval | Recall | 95% interval |
+|---|---|---|---|---|---|
+| Exact (DOI or PMID) | 10 | 1.000 | 0.773–1.000 | 0.990 | 0.445–0.990 |
+| + fuzzy title | 44 | 0.995 | 0.771–0.995 | 0.997 | 0.449–0.997 |
+| + embedding | 70 | 0.988 | 0.773–0.988 | 0.999 | 0.453–0.999 |
+| + DOI veto: **the final merge** | 24 | 1.000 | 0.777–1.000 | 0.997 | 0.446–0.997 |
+
+Recall's lower bound is low because the two largest strata hold most candidate pairs and few labels: `embed [0.85,0.915)` has 36,935 pairs, 21 labeled, 0 of them duplicates; `embed [0.915,0.98)` has 8,974 pairs, 21 labeled, 0 of them duplicates. The sample cannot rule out duplicates hiding there, so the silver set and the hard cases below are the better recall evidence. In the sample the DOI veto removed 46 flagged pairs: 41 labeled not duplicates and 5 labeled duplicates (Portuguese and English versions of one article, and one article registered under two DOIs).
+
+Hard cases (D37): every sampled pair that matches a hard-case rule, whichever design drew it, unweighted, scored against the final merge.
+
+| Case | Pairs labeled | Duplicates | False merges | Duplicates missed |
 |---|---|---|---|---|
-| Exact (DOI / PMID) | TBD | TBD | TBD | TBD |
-| Fuzzy title | TBD | TBD | TBD | TBD |
-| Embedding | TBD | TBD | TBD | TBD |
+| Preprint and published version | 20 | 20 | 0 | 0 |
+| Same first author and year | 38 | 0 | 0 | 0 |
+| Erratum or comment and its article | 6 | 0 | 0 | 0 |
+
+The corpus has 0 conference-abstract and journal-paper pairs, so that case is untested.
+
+Clusters: 8,332 records form 4,503 clusters, removing 3,829 records as duplicates. Cluster sizes: 684 of size 1, 3,809 of size 2, 10 of size 3.
 <!-- /results:dedup -->
 
 ### L1: Retrieval (rank each review's pool from its question)
@@ -144,9 +183,55 @@ By domain, Hybrid (RRF) (macro over reviews):
 | Social Sciences | 6 | 0.729 | 0.943 | 0.458 | 0.398 | 0.365 |
 <!-- /results:retrieval_test -->
 
-### L2: Screening cascade (test reviews)
+### L2: Screening cascade
 
-`uncertain` LLM decisions count as include (D10). Per-review confusion matrices are in the JSON.
+`uncertain` LLM decisions count as include (D10). Per-review confusion matrices are in
+`results/stage_a_train.json`, `results/screening_dev.json`, and `results/screening_test.json`.
+
+Stage A on train reviews (chooses the threshold):
+
+<!-- results:stage_a_train -->
+Stage A is a logistic regression on 8 rank features from the frozen retrieval (D45), trained on the 91 train reviews (135,951 records, 3,802 included) with no LLM. Its threshold, 0.2666, is the highest score at which out-of-fold macro recall reaches 0.95 (5 folds grouped by review, seed 20261202). Records below it are auto-excluded; the rest go to the LLM.
+
+| Scores | Reviews | Macro recall | Pooled recall | Worst review | Reviews below 0.95 | Auto-excluded (macro) | Auto-excluded (pooled) |
+|---|---|---|---|---|---|---|---|
+| Out of fold, train (threshold chosen here) | 91 | 0.950 | 0.914 | Monschau_2025 (0.569) | 25 | 0.404 | 0.516 |
+| Out of fold, dev reviews only | 8 | 0.926 | 0.893 | Monschau_2025 (0.569) | 3 | 0.422 | 0.531 |
+| In sample, final model refit on all train | 91 | 0.958 | 0.939 | Monschau_2025 (0.569) | 25 | 0.403 | 0.513 |
+
+Trade-off on out-of-fold scores (the threshold for each target recall):
+
+| Target macro recall | Threshold | Macro recall | Worst review | Reviews below 0.95 | Auto-excluded (macro) |
+|---|---|---|---|---|---|
+| 0.9 | 0.4227 | 0.900 | Monschau_2025 (0.353) | 42 | 0.541 |
+| 0.925 | 0.3521 | 0.925 | Monschau_2025 (0.451) | 35 | 0.482 |
+| 0.95 **(frozen)** | 0.2666 | 0.950 | Monschau_2025 (0.569) | 25 | 0.404 |
+| 0.97 | 0.1910 | 0.971 | Monschau_2025 (0.726) | 17 | 0.321 |
+| 0.98 | 0.1515 | 0.980 | Giesen_2021 (0.727) | 12 | 0.270 |
+| 0.99 | 0.1025 | 0.990 | Monschau_2025 (0.824) | 5 | 0.193 |
+| 1.0 | 0.0169 | 1.000 | Adamo_2021 (1.000) | 0 | 0.005 |
+
+The target is a macro average, not a per-review floor, so single reviews fall well below it. Used as a ranking, the out-of-fold stage-A score has macro WSS@95 0.531, close to the frozen hybrid's in the train retrieval table: the model mainly buys a threshold that transfers across pool sizes. Recall is within the pool (train recall ceiling 0.414, D17).
+<!-- /results:stage_a_train -->
+
+LLM screener on dev reviews (chooses the prompt):
+
+<!-- results:screening_dev -->
+Every screener candidate tried on the 8 dev reviews, in the order tried, with `gpt-5-nano` at reasoning effort `minimal` (D44). A candidate is a strategy at a prompt version. Dev sample: 2,944 records, every included record plus random excluded ones up to 400 per review (D46), so precision is shown population-weighted. Macro over reviews; recall is within the pool.
+
+| Candidate | Prompt | Recall | Worst review | Workload saved | Uncertain | Failed calls | Precision (weighted) | Precision vs TA label (weighted) |
+|---|---|---|---|---|---|---|---|---|
+| `zero_shot@2` | `screen_zero_shot/v2` | 0.745 | Sanchez-Acedo_2023 (0.400) | 0.575 | 0.331 | 0 | 0.050 | 0.126 |
+| `few_shot@2` | `screen_few_shot/v2` | 0.611 | Monschau_2025 (0.176) | 0.625 | 0.307 | 1 | 0.043 | 0.123 |
+| `criteria@2` (met the floor) | `screen_criteria/v2` | 0.932 | Sanchez-Acedo_2023 (0.850) | 0.099 | 0.892 | 0 | 0.024 | 0.087 |
+| `criteria@3` | `screen_criteria/v3` | 0.673 | Xu_2022 (0.333) | 0.524 | 0.242 | 2 | 0.038 | 0.131 |
+| `zero_shot@3` | `screen_zero_shot/v3` | 0.698 | Monschau_2025 (0.392) | 0.675 | 0.164 | 1 | 0.064 | 0.151 |
+| `criteria@4` **(frozen)** | `screen_criteria/v4` | 0.914 | Xu_2022 (0.762) | 0.196 | 0.763 | 83 | 0.026 | 0.096 |
+
+Selection rule. D51: among candidates with macro recall >= 0.9 on dev, the lowest macro share of records passed to a human (kept_share); if none reaches the floor, the highest macro recall, reported as an LLM step that adds little. Workload saved = 1 − kept_share. Recall ceiling for the dev reviews: 0.428 (D17). The first three candidates were compared under an earlier rule (D46: highest recall, near-ties to precision), which chose `criteria@2`; it passed almost every record to a human, so I replaced the rule before trying the last three (D51).
+<!-- /results:screening_dev -->
+
+Test reviews (one `--final` run with the frozen cascade):
 
 <!-- results:screening_test -->
 Frozen configuration from `configs/frozen/cascade.yaml` at commit `7a6b312`, run once with `--final`. Screener: `gpt-5-nano`, `screen_criteria/v4` (criteria); stage A threshold 0.2666. Macro over reviews; recall is within the pool.
@@ -154,10 +239,10 @@ Frozen configuration from `configs/frozen/cascade.yaml` at commit `7a6b312`, run
 | Method | Recall | Worst review | Precision | Precision (TA label) | Specificity | Workload saved | LLM calls | $ per 1K abstracts | Latency p50 / p95 (ms) |
 |---|---|---|---|---|---|---|---|---|---|
 | Stage A only | 0.971 | 0.857 | 0.058 | 0.190 | 0.412 | 0.399 | 0 | 0 | n/a |
-| LLM only | 0.766 | 0.333 | 0.046 | 0.152 | 0.336 | 0.332 | 33000 | 0.1433 | 1536 / 2494 |
-| Cascade | 0.748 | 0.333 | 0.066 | 0.205 | 0.594 | 0.581 | 15993 | 0.0706 | 1538 / 2525 |
+| LLM only | 0.766 | 0.333 | 0.046 | 0.152 | 0.336 | 0.332 | 33,000 | 0.1433 | 1,536 / 2,494 |
+| Cascade | 0.748 | 0.333 | 0.066 | 0.205 | 0.594 | 0.581 | 15,993 | 0.0706 | 1,538 / 2,525 |
 
-Recall ceiling for these reviews: 0.400 (D17). Workload saved = share of records not passed to a human. LLM failures (no label; counted as passed to a human, D47): 2187 of 33000 (6.63%), {'api': 2171, 'parse': 16}. Precision (TA label) is against title/abstract labels, where a review has them (D9).
+Recall ceiling for these reviews: 0.400 (D17). Workload saved = share of records not passed to a human. LLM failures (no label; counted as passed to a human, D47): 2,187 of the 33,000 LLM-only calls (6.63%), 2,171 at the API, 16 on parsing; 2,062 of them in one review (Walker_2018, 11,735 records). 684 of them fall among the 15,993 records the cascade sends to the LLM. Precision (TA label) is against title/abstract labels, where a review has them (D9).
 <!-- /results:screening_test -->
 
 ### Metric definitions

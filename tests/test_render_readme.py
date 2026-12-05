@@ -63,3 +63,24 @@ def test_committed_readme_matches_results():
     new, rendered = rr.render(text)
     assert "synergy_profile" in rendered
     assert new == text
+
+
+def test_every_renderer_has_a_readme_block_and_results_file():
+    text = rr.README.read_text(encoding="utf-8")
+    for name in rr.RENDERERS:
+        assert f"<!-- results:{name} -->" in text, name
+        assert (rr.RESULTS / f"{name}.json").exists(), name
+
+
+def test_no_rendered_block_says_tbd():
+    text = rr.README.read_text(encoding="utf-8")
+    for m in rr.BLOCK.finditer(text):
+        if m["name"] in rr.RENDERERS:
+            assert "TBD" not in m["body"], m["name"]
+
+
+def test_failure_kinds_reads_as_words():
+    from eval.screening import _failure_kinds
+
+    assert _failure_kinds({"parse": 16, "api": 2171}) == "2,171 at the API, 16 on parsing"
+    assert _failure_kinds({}) == "none"
