@@ -302,7 +302,7 @@ def read_review(
             year = None
         authors = [a for a in WORK_EXTRACTORS["author_names"](work) if a]
         if reason is None:
-            # Validates identifiers and fields the same way WP3's sources are validated.
+            # Validates identifiers and fields the same way as PubMed and Europe PMC records.
             Record(
                 openalex_id=oid,
                 doi=label.doi,

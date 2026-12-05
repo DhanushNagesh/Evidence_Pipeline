@@ -1,4 +1,4 @@
-# Dedup pass parameters (WP3). A floor bounds which candidate pairs are stored (so the threshold
+# Dedup pass parameters. A floor bounds which candidate pairs are stored (so the threshold
 # sweep can see below the threshold); a threshold decides which pairs are merged into clusters.
 # Thresholds come from the silver-set sweep in results/dedup.json by the fixed rule in
 # decisions.md D35 (lowest value with precision >= 0.99 there and at every higher value).

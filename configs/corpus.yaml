@@ -1,4 +1,4 @@
-# Robotic-surgery corpus queries (WP3). Sizing counts and the reasons are in decisions.md D30.
+# Robotic-surgery corpus queries. Sizing counts and the reasons are in decisions.md D30.
 pubmed:
   term: '("robotic surgical procedures"[MeSH] OR "da Vinci"[tiab])'
   datetype: pdat

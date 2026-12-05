@@ -23,7 +23,7 @@ def ranked(n: int, include_ranks: list[int]) -> list[int]:
     return labels
 
 
-POOL = ranked(10, [2, 7])  # the WP0 prompt's example
+POOL = ranked(10, [2, 7])  # a hand-worked example
 
 
 def test_recall_at_k_prompt_example():

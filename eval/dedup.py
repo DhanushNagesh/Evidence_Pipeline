@@ -12,7 +12,7 @@ and, when they exist, data/labels/dedup_sample.jsonl + dedup_pairs.jsonl. Writes
   hand_labels weighted precision/recall per pass and cumulative, sweeps, bootstrap intervals,
               the hard-negative table; "TBD" until the hand labels exist
   clusters    cluster sizes after dedup
-  examples    real records for the worked examples in the hand-back note
+  examples    real records for worked examples of each dedup technique
 """
 
 import argparse
@@ -298,7 +298,7 @@ def clusters_section(conn, records) -> dict:
 
 
 def examples_section(conn, records, passes, config) -> dict:
-    """Deterministic picks of real records for the hand-back's worked examples."""
+    """Deterministic picks of real records for worked examples of the dedup techniques."""
     by_id = {r.id: r for r in records}
     out: dict = {}
     fuzzy = passes.get("fuzzy", {})

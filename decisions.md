@@ -79,9 +79,10 @@ pinned price table, cache hit, parse success) and is cached by (model, prompt ve
 `PHASE_BUDGET_USD=25`, enforced by the budget guard (D11). It covers gemini-2.5-flash-lite runs (~$10 est.) plus a
 gemini-3.5-flash-lite comparison on the records the cascade sends to the LLM. Raising it needs my sign-off.
 
-### D13 — Implementing sessions commit locally
+### D13 — Claude commits locally; pushing stays with me
 2026-11-30 · accepted
-One commit per logical unit, scoped message, no push. Pushing and creating the GitHub repo stay with me.
+Claude's coding sessions make one commit per logical unit, with a scoped message, and never push. Pushing and
+creating the GitHub repo stay with me.
 
 ### D14 — Metric edge cases: pessimistic ties, raise on zero includes, None for 0/0
 2026-11-30 · proposed · defensible
@@ -98,9 +99,9 @@ which would ceil to 56. At R = 0.95 floats happen to be right for every include 
 `evidence.db.migrate()` (about 60 lines) applies `sql/NNN_name.sql` in name order, each once, in its own
 transaction with its `schema_migrations` row. The simpler-looking alternative, Alembic, brings SQLAlchemy and
 autogeneration we don't use, and the migrations here are plain SQL. Guards: a three-digit name pattern (so
-`10_x.sql` can't sort before `2_x.sql`), a reused number raises (WP1 and WP3 write migrations in parallel; WP3
-uses 3xx), and a checksum mismatch raises when a file is edited after it was applied. A Postgres advisory lock
-makes a second concurrent `migrate()` wait. Without it, the second call would fail on the `schema_migrations`
+`10_x.sql` can't sort before `2_x.sql`), a reused number raises (the SYNERGY+ ingest and the corpus and dedup
+work wrote migrations in parallel; the latter uses 3xx), and a checksum mismatch raises when a file is edited
+after it was applied. A Postgres advisory lock makes a second concurrent `migrate()` wait. Without it, the second call would fail on the `schema_migrations`
 primary key and roll back, so the lock changes an error into a wait; it adds no safety beyond that.
 `docker-compose.yml` sets `name: evidence-pipeline`, so every git worktree reuses one container and volume on
 127.0.0.1:5433 (5432 is taken by another project's Postgres on this machine).
@@ -109,9 +110,9 @@ primary key and roll back, so the lock changes an error into a wait; it adds no 
 2026-11-30 · proposed · defensible
 DOIs are lowercased and stripped of `https://doi.org/`, `http://dx.doi.org/`, and `doi:`; a value that does not
 then start with `10.` raises instead of being stored. OpenAlex ids become the bare `W123` form, PMIDs must be
-digits, and bare PMCID digits get the `PMC` prefix. Normalizing in one place means WP1 (SYNERGY+) and WP3
-(PubMed, Europe PMC) produce identical join and dedup keys without agreeing on it separately. The cost: one
-malformed DOI in a source raises during ingest, and the ingest code must decide (drop the DOI, keep the record)
+digits, and bare PMCID digits get the `PMC` prefix. Normalizing in one place means the SYNERGY+ ingest and the
+PubMed and Europe PMC ingest produce identical join and dedup keys without agreeing on it separately. The cost:
+one malformed DOI in a source raises during ingest, and the ingest code must decide (drop the DOI, keep the record)
 explicitly. Not handled: percent-encoded DOIs copied from URLs.
 
 ### D17 — Missing abstracts: score only the benchmark pool, report dropped includes as a recall ceiling
@@ -143,9 +144,9 @@ gitignored `data/synergy/`; `results/` holds counts only. The review set is what
 drops reviews with fewer than `MIN_INCLUSIONS` = 3 exported includes).
 Review title, eligibility criteria, and research question come from `review_metadata.csv`, where `synergy get` lets
 the curated `reviews.csv` win over the raw JSON. The raw JSON truncates some subtitles and flattens criteria line
-breaks and numbering, which WP4's criteria parsing needs. `reviews.csv` has a **research question for every
-benchmark review** (`reviews.research_question`), which `docs/phase1-plan.md` item 4 assumed did not exist; WP2's
-query variants should include it. `Review` in `schemas.py` (WP0) has no field for it yet.
+breaks and numbering, which the screening's criteria parsing needs. `reviews.csv` has a **research question for
+every benchmark review** (`reviews.research_question`), which `docs/phase1-plan.md` item 4 assumed did not exist;
+the retrieval query variants should include it. `Review` in `schemas.py` (from the scaffold) has no field for it yet.
 Side effect to know: `import synergy_dataset` installs a process-wide `requests_cache` (24 h, JSON responses) and
 writes `synergy_cache.sqlite` to the working directory (gitignored). Don't import it in a process that does live HTTP.
 
@@ -165,8 +166,8 @@ Rule (recorded verbatim in `data/splits.yaml`, seed 20261130): candidates are tr
 title/abstract-stage labels and at least 10 included records in the pool; sort them by (OpenAlex domain of the
 review paper, pool record count, key); take 8 by systematic sampling from a seeded start. Sorting before a fixed-step
 pick spreads the sample across domains and sizes in proportion (implicit stratification) without hand-built strata,
-which break down when a domain has one or two reviews. TA labels let WP4 report precision against the TA decision
-(D9). The 10-include floor keeps dev recall from moving in 33-point steps (a 3-include review). The simpler
+which break down when a domain has one or two reviews. TA labels let the screening eval report precision against
+the TA decision (D9). The 10-include floor keeps dev recall from moving in 33-point steps (a 3-include review). The simpler
 alternative, a seeded simple random sample of 8, can land all 8 in Health Sciences.
 `domain` is the OpenAlex domain of the review paper's primary topic. It is coarse (four values; software-engineering
 reviews land in Physical Sciences), `reviews.csv` has no domain column, and it is not necessarily the variable the
@@ -194,7 +195,7 @@ in content, but it rewrites every row each run and can't report what changed.
 ### D22 — Untitled exported works leave the pool
 2026-11-30 · accepted · defensible
 Some works pass the package's export filter but have no title (`anomalies.exported_without_title_dropped`), mostly
-OpenAlex `paratext` items such as journal front matter. `Record.title` is required (WP0), and `load_pool` returns
+OpenAlex `paratext` items such as journal front matter. `Record.title` is required by the shared schema, and `load_pool` returns
 `Record`s, so these pairs get `drop_reason = 'no_title'` and stay out of the pool. All of them are excluded studies
 (`anomalies.exported_without_title_dropped_included` is 0), so recall and the recall ceiling are unchanged; pool sizes
 are slightly smaller than the package's export (`exported` vs `pool` in the profile). Ingest still checks the
@@ -218,7 +219,7 @@ model, max_length, query hash, text hash).
 2026-12-02 · proposed · defensible
 Fixed before any train result existed. Primary: macro WSS@95 over the 91 train reviews; tie-break: macro nDCG@100.
 WSS@95 is the recall-first metric (how much of the pool is left unread once 95% of includes are found, CLAUDE.md
-rule 4); nDCG@100 rewards putting includes at the very top, which matters for the WP4 cascade. Macro, so the
+rule 4); nDCG@100 rewards putting includes at the very top, which matters for the screening cascade. Macro, so the
 11,440-record review counts as much as the 54-record one. The search is greedy: the query variant per component
 (BM25; bge; MedCPT with query length 64 or 512), then the RRF combination of components (each pair and all three,
 k = 60), then the reranker's query variant over the chosen hybrid (depth 200). `final` is the best of the five
@@ -267,7 +268,8 @@ hybrid was higher on recall@100 (0.6051 vs 0.5790). I kept `final: hybrid`. Swit
 be choosing on test, and the gap is small across 23 reviews, with no interval computed. The screening cascade
 uses the frozen config as it stands; the test retrieval numbers stay as reported, not re-run.
 
-<!-- WP3 decisions are numbered from D30 so they cannot collide with WP1's, written in parallel. -->
+<!-- The corpus and dedup decisions are numbered from D30 so they could not collide with the SYNERGY+ ingest's,
+     written in parallel. -->
 
 ### D30 — Robotic-surgery corpus: publication year 2025, MeSH or "da Vinci" in title/abstract
 2026-11-30 · proposed · defensible
@@ -445,7 +447,7 @@ The live smoke test (`tests/test_llm.py::test_live_gemini_smoke`) checks that th
 ### D42 — The LLM cache key covers the schema and generation settings, and failed replies are cached
 2026-12-02 · proposed · defensible
 The key is sha256 over (model, prompt name, prompt version, rendered input, output JSON schema,
-temperature/thinking/token cap). The brief's key (model, prompt, version, input) would serve a stale
+temperature/thinking/token cap). The planned key (model, prompt, version, input) would serve a stale
 reply after a schema change made under the same prompt version; adding the schema costs nothing. Every
 reply that came back from the API is cached, including ones that fail to parse, so a rerun replays the
 same failure at no cost instead of asking again until it succeeds, which would quietly hide the
@@ -502,7 +504,7 @@ train, so stage A's dev numbers are reported from out-of-fold scores only. Simpl
 the hybrid rank percentile alone; the stage-A score's macro WSS@95 as a ranking is close to the hybrid's
 (both in the results), so the model mainly buys a threshold that transfers across pool sizes.
 Macro recall 0.95 still leaves individual reviews well below it (worst review and the count below target
-are in the results); the target is a macro average by design (the brief's rule), not a per-review floor.
+are in the results); the target is a macro average by design (the planned rule), not a per-review floor.
 
 ### D46 — Screener strategies, the criteria-by-criteria rule, the dev sample, and the selection rule
 2026-12-02 · proposed · defensible
@@ -602,7 +604,7 @@ the API (no reply, so nothing cached) were sent again on each start, so their fi
 start.
 
 ### D51 — Screener selection: lowest share passed to a human among candidates with dev recall >= 0.90
-2026-12-03 · accepted (floor 0.90 set by me, relayed by the overseer session) · defensible
+2026-12-03 · accepted (floor 0.90 set by me) · defensible
 Replaces D46's selection rule; D46's strategies, sample and criteria rule stand. D46's rule (highest macro
 recall, near-ties to precision) chose the criteria strategy at `screen_criteria/v2`, which kept 90.1% of dev
 records with an uncertain rate of 88.9% (`results/screening_dev.json` from that run), so it rewarded a
@@ -626,7 +628,7 @@ raises its `kept_share`.
 
 ### D52 — No comparison-model run on test
 2026-12-04 · accepted · defensible
-The brief allowed one comparison run (D8 named gemini-3.5-flash-lite) on the 15,993 test records the
+The plan allowed one comparison run (D8 named gemini-3.5-flash-lite) on the 15,993 test records the
 cascade sends to the LLM, if the budget allowed. Estimates at the test run's mean tokens per call: about
 $3.75 for gpt-6-luna (needs more OpenAI credit; about $1 of my $10 was left) and about $15 plus thinking
 tokens for gemini-3.5-flash-lite (close to the $16 left of the Phase budget). I chose to skip it. The
