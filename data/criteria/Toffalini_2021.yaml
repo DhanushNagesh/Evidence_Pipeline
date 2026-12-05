@@ -1,0 +1,139 @@
+review_key: Toffalini_2021
+review_doi: 10.3758/s13428-021-01549-x
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: any study reporting quantitative data concerning treatment efficacy on individuals with dyslexia/reading
+    disorder
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: the treatment approach can be of any type, but it must aim to improve reading performance as its
+    ultimate goal
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: the manuscript must be written in English or any other language understood by one of the authors
+    (including Spanish, French, Italian, Portuguese, and Hungarian)
+  abstract_decidable: false
+  role: required
+- id: I4
+  kind: inclusion
+  text: participants must either be clinically diagnosed with developmental dyslexia (or reading disability
+    or reading disorder) or having a profile compatible with a reading disorder as reported by the authors
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: participants with a profile compatible with a reading disorder must have reading performance either
+    below the 25th percentile or one standard deviation below the population mean as assessed using standardized
+    tests in their mother tongue
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: participants must be described as having normal intelligence or an IQ not below 70 (if reported)
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: any comorbidity or co-occurring condition is acceptable, but they must be compatible with dyslexia
+    status
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: the study must include at least one control group comprising individuals with dyslexia who are
+    untreated, waiting list, or active control (e.g., a placebo condition)
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: group allocation must be randomized
+  abstract_decidable: true
+  role: required
+- id: I10
+  kind: inclusion
+  text: participants’ reading ability must be assessed at least twice, including before (pre-test score)
+    and after treatment (post-test score)
+  abstract_decidable: true
+  role: required
+- id: I11
+  kind: inclusion
+  text: studies which did not explicitly mention whether the allocation was randomized were still included
+    and labelled as “unclear”; the analyses were later performed both with and without these studies
+  abstract_decidable: true
+  role: note
+- id: E1
+  kind: exclusion
+  text: deafness
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: neurological conditions
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: intellectual disability in one or more participants
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: low socioeconomic status as a predominant condition of the entire sample
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: comparisons between alternative/competing treatments
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: studies which explicitly state non-randomized allocation
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I3: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 0.714
+source_text: 'We considered any study reporting quantitative data concerning treatment efficacy on individuals
+  with dyslexia/reading disorder. The following criteria had to be met for inclusion: (a) the treatment
+  approach can be of any type, but it must aim to improve reading performance as its ultimate goal; (b)
+  the manuscript must be written in English or any other language understood by one of the authors (including
+  Spanish, French, Italian, Portuguese, and Hungarian); (c) participants must either be clinically diagnosed
+  with developmental dyslexia (or reading disability or reading disorder) or having a profile compatible
+  with a reading disorder as reported by the authors; in the latter case, participants must have reading
+  performance either below the 25th percentile or one standard deviation below the population mean as
+  assessed using standardized tests in their mother tongue; (d) participants must be described as having
+  normal intelligence or an IQ not below 70 (if reported); (e) any comorbidity or co-occurring condition
+  is acceptable, but they must be compatible with dyslexia status (e.g., deafness, neurological conditions,
+  intellectual disability in one or more participants, or low socioeconomic status as a predominant condition
+  of the entire sample, are exclusion criteria); (f) the study must include at least one control group
+  comprising individuals with dyslexia, who must either be untreated, waiting list, or active control
+  (e.g., a placebo condition; no comparisons between alternative/competing treatments were considered);
+  (g) group allocation must be randomized; however, studies which did not explicitly mention whether the
+  allocation was randomized were still included and labelled as “unclear”; the analyses were later performed
+  both with and without these studies; (h) participants’ reading ability must be assessed at least twice,
+  including before (pre-test score) and after treatment (post-test score).'
+hand_edits: []

@@ -1,0 +1,105 @@
+review_key: Moran_2020
+review_doi: 10.1111/brv.12655
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: original experimental studies that manipulated the condition of animals in independent treatment
+    groups through their diet
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: dietary quantity treatments (i.e. partial restriction, complete deprivation or enrichment)
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: dietary quality treatments (e.g. protein restriction or enrichment)
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: including both short-term and longer-term manipulations up to extended periods of weeks to months
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: studies that then subjected those animals to behavioural observations in contexts relating to
+    risk (e.g. novel environments, novel object, risk-sensitive foraging, predator response) in independent
+    trials
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: studies using species with compromised genetic diversity and/or evolved adaptive responses (e.g.
+    domesticated animals, laboratory breeds, genetically modified organisms)
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: studies on humans
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: studies manipulating the micronutrient content of diets
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: studies subjecting animals to high-fat diets
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: dietary treatments where the behaviour was measured in the presence of high and low food availability,
+    or dietary treatments such as periods of deprivation were applied within the novel environment (i.e.
+    non-independence of treatments from the behavioural assay)
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: dietary treatments coupled with additional non-dietary factors (e.g. temperature; i.e. non-independence
+    of the diet factor within treatments)
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: dietary treatments applied longitudinally (within individuals) rather than cross-sectionally (i.e.
+    non-independence between high and low treatments)
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 0.895
+source_text: 'We screened records to find original experimental studies that manipulated the condition
+  of animals in independent treatment groups through their diet, via both dietary quantity (i.e. partial
+  restriction, complete deprivation or enrichment) or quality treatments (e.g. protein restriction or
+  enrichment), and including both short-term and longer-term manipulations up to extended periods of weeks
+  to months. We screened for studies that then subjected those animals to behavioural observations in
+  contexts relating to risk (e.g. novel environments, novel object, risk-sensitive foraging, predator
+  response) in independent trials (for inclusion and exclusion decision trees see Appendix S1). we excluded
+  studies using species with compromised genetic diversity and/or evolved adaptive responses (e.g. domesticated
+  animals, laboratory breeds, genetically modified organisms; as per Kelly et al., 2018) as well as studies
+  on humans. Studies manipulating the micronutrient content of diets, or subjecting animals to high-fat
+  diets were also excluded as the relationship between these diet manipulations and body condition is
+  not clear and was considered beyond the scope of this review. Dietary treatments were excluded as ‘non-independent’:
+  (i) where the behaviour was measured in the presence of high and low food availability, or dietary treatments
+  such as periods of deprivation were applied within the novel environment (i.e. non-independence of treatments
+  from the behavioural assay); (ii) where the dietary treatments were coupled with additional non-dietary
+  factors (e.g. temperature; i.e. non-independence of the diet factor within treatments); or, (iii) the
+  dietary treatments were applied longitudinally (within individuals) rather than crosssectionally (i.e.
+  non-independence between high and low treatments).'
+hand_edits: []

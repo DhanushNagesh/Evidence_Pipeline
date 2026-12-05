@@ -1,0 +1,135 @@
+review_key: Menon_2022
+review_doi: 10.1080/10408444.2022.2082917
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: identify explicitly as a “systematic review” in their title
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: assess the effect of a non-acute, non-communicable, environmental exposure on a health outcome
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: include studies in people or mammalian models
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: be available in HTML format
+  abstract_decidable: false
+  role: required
+- id: I5
+  kind: inclusion
+  text: be published between 1 January 2019 and 30 June 2020
+  abstract_decidable: false
+  role: required
+- id: I6
+  kind: inclusion
+  text: include diet as an exposure
+  abstract_decidable: true
+  role: note
+- id: I7
+  kind: inclusion
+  text: include addiction as an exposure
+  abstract_decidable: true
+  role: note
+- id: I8
+  kind: inclusion
+  text: SRs had to be available in HTML format to allow copy-pasting of manuscripts into a uniform format
+    stripped of visual cues, and allow easy removal of identifying information, as per our blinding strategy
+  abstract_decidable: false
+  role: note
+- id: E1
+  kind: exclusion
+  text: umbrella reviews
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: review protocols
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: SRs of the wrong population (e.g. plants)
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: SRs of pathogens
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: SRs of poisons
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: SRs of smoking and tobacco related products, except for exposure to second-hand smoke
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: SRs of social, psychological, or behavioural risk factors
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: SRs of housing conditions
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: SRs of exposure only (e.g. biomonitoring)
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I4: full_text_availability
+  I5: publication_date
+  I8: full_text_availability
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 0.8
+  I7: 0.8
+  I8: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+source_text: 'To be eligible for inclusion in the SR sample, documents had to fulfil the following criteria:
+
+
+  1. identify explicitly as a “systematic review” in their title;
+
+  2. assess the effect of a non-acute, non-communicable, environmental exposure on a health outcome;
+
+  3. include studies in people or mammalian models;
+
+  4. be available in HTML format;
+
+  5. be published between 1 January 2019 and 30 June 2020.
+
+
+  We excluded umbrella reviews and review protocols, SRs of the wrong population (e.g. plants), and SRs
+  of the following exposures: pathogens; poisons; smoking and tobacco related products, except for exposure
+  to second-hand smoke (to prevent our sample being dominated by studies of direct tobacco exposure);
+  social, psychological, or behavioural risk factors; housing conditions; SRs of exposure only (e.g. biomonitoring);
+  and protocols for SRs. We did include diet and addiction as exposures, as these are considered by some
+  researchers as being environmental exposures. SRs had to be available in HTML format to allow copy-pasting
+  of manuscripts into a uniform format stripped of visual cues, and allow easy removal of identifying
+  information, as per our blinding strategy.'
+hand_edits: []

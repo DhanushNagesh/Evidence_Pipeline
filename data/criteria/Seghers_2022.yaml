@@ -1,0 +1,64 @@
+review_key: Seghers_2022
+review_doi: 10.3390/cancers14051147
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Original publications on the comparison of outcome priorities after a diagnosis of cancer
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: Studies in actual cancer patients
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: Studies performed on other subjects asked to state their priority in the hypothetical situation
+    of a cancer diagnosis
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: Studies addressed at least three of the possible six outcome categories
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Provided a form of prioritization of the individual outcome categories
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: 'The six outcome categories were: transient short-term side effects; severe and persistent side
+    effects; quality of life (including functioning); treatment response; progression- and disease-free
+    survival; and overall survival'
+  abstract_decidable: true
+  role: note
+- id: E1
+  kind: exclusion
+  text: Relative importance of outcome categories could not be elucidated due to the way the results were
+    elicited or reported
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  E1: 1.0
+source_text: 'We included original publications on the comparison of outcome priorities after a diagnosis
+  of cancer; this included both studies in actual cancer patients and studies performed on other subjects
+  asked to state their priority in the hypothetical situation of a cancer diagnosis. Studies were only
+  included if they addressed at least three of the possible six outcome categories that were defined,
+  which were transient short-term side effects, severe and persistent side effects, quality of life (including
+  functioning), treatment response, progression- and disease-free survival, and overall survival (see
+  Appendix B).
+
+  All methods of preference elicitation were allowed, as long as the studies provided a form of prioritization
+  of the individual outcome categories. Therefore, studies were excluded if the relative importance of
+  outcome categories could not be elucidated due to the way the results were elicited or reported.'
+hand_edits: []

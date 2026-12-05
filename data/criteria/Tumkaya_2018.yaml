@@ -1,0 +1,58 @@
+review_key: Tumkaya_2018
+review_doi: 10.1016/j.neubiorev.2018.07.016
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: report STM performance defined as ≤5 min memory
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: measure STM in adult Drosophila melanogaster
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: focus on homozygous loss-of-function mutations, including broad RNA interference (RNAi) knockdown
+    mutants
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: use the T-maze assay
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: report the full PI score for control and experimental flies
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: use mutants with intact locomotor activity, olfactory acuity, and brain development processes
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: the T-maze assay uses electric shock to condition one of two odors, and memory is tested in an
+    odor-choice assay
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+source_text: 'The systematic review included studies that met the following seven criteria: (1) report
+  STM performance defined as ≤5 min memory (Heisenberg, 2003; Yildizoglu et al., 2015); (2) measure STM
+  in adult Drosophila melanogaster; (3) focus on homozygous loss-of-function mutations, including broad
+  RNA interference (RNAi) knockdown mutants; (4) use the T-maze assay; (5) report the full PI score for
+  control and experimental flies; (6) use mutants with intact locomotor activity, olfactory acuity, and
+  brain development processes; (7) the T-maze assay uses electric shock to condition one of two odors,
+  and memory is tested in an odor-choice assay'
+hand_edits: []

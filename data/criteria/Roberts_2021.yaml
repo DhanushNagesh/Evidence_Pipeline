@@ -1,0 +1,57 @@
+review_key: Roberts_2021
+review_doi: 10.3102/00346543211051423
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: 'We organized our inclusion criteria based on the following characteristics of the published articles
+    identified in our search: (a) study, (b) student, and (c) intervention.'
+  abstract_decidable: true
+  role: note
+- id: I2
+  kind: inclusion
+  text: met What Works Clearinghouse quality standards (IES, 2020)
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: targeted K–3 SWRD interventions
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: instruction delivered in English
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: in the United States
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: delivered by a human instructor
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: sample was solely composed of English learners (EL)
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  E1: 1.0
+source_text: 'We organized our inclusion criteria based on the following characteristics of the published
+  articles identified in our search: (a) study, (b) student, and (c) intervention. In each section below,
+  we specifically detail the inclusion criteria utilized in our literature search. As an overview, the
+  included sample of recent reading intervention studies met What Works Clearinghouse quality standards
+  (IES, 2020) and were composed of targeted K–3 SWRD interventions, whose sample was not solely composed
+  of English learners (EL), and who received instruction delivered in English, in the United States, by
+  a human instructor.'
+hand_edits: []

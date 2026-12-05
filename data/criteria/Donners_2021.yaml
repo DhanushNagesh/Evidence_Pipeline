@@ -1,0 +1,41 @@
+review_key: Donners_2021
+review_doi: 10.1007/s40262-021-01042-w
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: data on humans
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: original PK data
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: modeled PK data
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: PK/PD relationships
+  abstract_decidable: true
+  role: any_of_1
+- id: I5
+  kind: inclusion
+  text: access to the abstract and the full text in English
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  I5: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+source_text: 'The following inclusion criteria were applied: emicizumab studies providing (1) data on
+  humans, (2) original PK data or modeled PK data or PK/PD relationships, and (3) access to the abstract
+  and the full text in English.'
+hand_edits: []

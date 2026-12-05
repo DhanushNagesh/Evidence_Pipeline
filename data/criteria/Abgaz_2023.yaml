@@ -1,0 +1,89 @@
+review_key: Abgaz_2023
+review_doi: 10.1109/tse.2023.3287297
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: There is an additional step at the end of the process to protect against oversight of significant
+    pre-2015 published material
+  abstract_decidable: true
+  role: note
+- id: I2
+  kind: inclusion
+  text: Further studies that did not satisfy the inclusion criteria were removed
+  abstract_decidable: true
+  role: note
+- id: I3
+  kind: inclusion
+  text: The primary objective of the study should be the decomposition of monolith applications into microservices
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: The study should include structured and preferably automatic or semi-automatic decomposition approaches
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: The study should sufficiently describe the decomposition method, code, algorithm, and its evaluation
+    (i.e., abstracts and extended abstracts are not included)
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: Duplicate Study
+  abstract_decidable: false
+  role: required
+- id: E2
+  kind: exclusion
+  text: Books and Patents
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Non-peer-reviewed Study
+  abstract_decidable: false
+  role: required
+- id: E4
+  kind: exclusion
+  text: Secondary Study
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Study written in languages other than English
+  abstract_decidable: false
+  role: required
+- id: E6
+  kind: exclusion
+  text: Study published before 2015
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  E1: duplicate
+  E3: peer_review
+  E5: language
+  E6: publication_date
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+source_text: 'Studies were screened by applying the following exclusion criteria (EC): (EC1) Duplicate
+  Study, (EC2) Books and Patents, (EC3) Non-peer-reviewed Study, (EC4) Secondary Study, (EC5) Study written
+  in languages other than English, and (EC6) Study published before 2015. Note that there is an additional
+  step at the end of the process to protect against oversight of significant pre-2015 published material
+  (details of which are provided at the end of this subsection). Further studies that did not satisfy
+  the inclusion criteria were removed. The three inclusion criteria (IC) are: (IC1) the primary objective
+  of the study should be the decomposition of monolith applications into microservices, (IC2) the study
+  should include structured and preferably automatic or semi-automatic decomposition approaches, and (IC3)
+  the study should sufficiently describe the decomposition method, code, algorithm, and its evaluation
+  (i.e., abstracts and extended abstracts are not included).'
+hand_edits: []
