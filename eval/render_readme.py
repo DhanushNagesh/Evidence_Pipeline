@@ -22,6 +22,7 @@ from eval.retrieval import test_table as retrieval_test_table
 from eval.retrieval import train_table as retrieval_train_table
 from eval.screening import dev_table as screening_dev_table
 from eval.screening import test_table as screening_test_table
+from eval.spend import readme_table as spend_table
 from eval.stage_a import train_table as stage_a_train_table
 from evidence.config import PROJECT_ROOT
 
@@ -36,6 +37,7 @@ RENDERERS: dict[str, Callable[[dict], str]] = {
     "stage_a_train": stage_a_train_table,
     "screening_dev": screening_dev_table,
     "screening_test": screening_test_table,
+    "spend": spend_table,
 }
 
 BLOCK = re.compile(

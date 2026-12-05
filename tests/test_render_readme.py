@@ -84,3 +84,13 @@ def test_failure_kinds_reads_as_words():
 
     assert _failure_kinds({"parse": 16, "api": 2171}) == "2,171 at the API, 16 on parsing"
     assert _failure_kinds({}) == "none"
+
+
+def test_api_errors_are_classified_by_their_text():
+    from eval.spend import classify_api_error
+
+    flagged = "Error code: 400 - Invalid prompt: your prompt was flagged as potentially violating"
+    assert classify_api_error(flagged) == "refused: flagged under usage policy"
+    assert classify_api_error("{'message': 'Request blocked.'}") == "refused: request blocked"
+    assert classify_api_error("connection reset") == "other"
+    assert classify_api_error(None) == "other"

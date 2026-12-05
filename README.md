@@ -245,6 +245,42 @@ Frozen configuration from `configs/frozen/cascade.yaml` at commit `7a6b312`, run
 Recall ceiling for these reviews: 0.400 (D17). Workload saved = share of records not passed to a human. LLM failures (no label; counted as passed to a human, D47): 2,187 of the 33,000 LLM-only calls (6.63%), 2,171 at the API, 16 on parsing; 2,062 of them in one review (Walker_2018, 11,735 records). 684 of them fall among the 15,993 records the cascade sends to the LLM. Precision (TA label) is against title/abstract labels, where a review has them (D9).
 <!-- /results:screening_test -->
 
+### Cost and compute
+
+<!-- results:spend -->
+LLM spend, from the per-call trace. A cache hit costs $0, so rerunning an eval replays earlier replies for free (D42).
+
+| Run | Model | Calls | Cache hits | Cost (USD) | Cost by prompt version |
+|---|---|---|---|---|---|
+| `criteria_parse:train` | `gpt-5-nano` | 273 | 0 | 0.0502 | `criteria_parse/v1` 0.0168, `criteria_parse/v2` 0.0155, `criteria_parse/v3` 0.0179 |
+| `criteria_parse:dev` | `gpt-5-mini` | 8 | 0 | 0.0160 | `criteria_parse/v3` 0.0160 |
+| `criteria_parse:train` | `gpt-5-mini` | 182 | 8 | 0.3626 | `criteria_parse/v3` 0.3626 |
+| `screen:dev` | `gpt-5-nano` | 61,548 | 43,318 | 2.7190 | `screen_zero_shot/v1` 0.0480, `screen_zero_shot/v2` 0.4106, `screen_few_shot/v2` 0.6130, `screen_criteria/v2` 0.3771, `screen_criteria/v3` 0.4575, `screen_zero_shot/v3` 0.4134, `screen_criteria/v4` 0.3994 |
+| `criteria_parse:test` | `gpt-5-mini` | 92 | 69 | 0.0532 | `criteria_parse/v3` 0.0532 |
+| `screen:test:criteria` | `gpt-5-nano` | 59,276 | 17,554 | 5.7998 | `screen_criteria/v2` 1.0716, `screen_criteria/v4` 4.7282 |
+| **Total** | | 121,379 | 60,949 | **9.0008** | |
+
+Phase 1 budget $25.00 (D12): $9.0008 spent, $15.9992 left. `screen:test:criteria` includes the stopped first start of the sealed run under an earlier screener (D50). Not covered: the live smoke tests, which trace to memory.
+
+API errors logged, by kind (attempts, not records: a call that failed at the API cached nothing, so each restart of a run sent it again):
+
+- `screen:dev`: 182 refused: flagged under usage policy, 8 refused: request blocked
+- `screen:test:criteria`: 2,094 refused: flagged under usage policy, 371 refused: request blocked
+
+Local model compute (embedding and reranking on one machine, $0):
+
+| Split | Job | Model | Device | Items | Hours | Items per second |
+|---|---|---|---|---|---|---|
+| train | embed | `BAAI/bge-small-en-v1.5` | mps | 131,923 | 0.62 | 58.9 |
+| train | embed | `ncbi/MedCPT` | mps | 131,923 | 2.20 | 16.6 |
+| train | rerank | `BAAI/bge-reranker-base` | mps | 69,811 | 1.36 | 14.3 |
+| test | embed | `BAAI/bge-small-en-v1.5` | mps | 31,343 | 0.16 | 54.0 |
+| test | embed | `ncbi/MedCPT` | mps | 31,343 | 0.51 | 17.2 |
+| test | rerank | `BAAI/bge-reranker-base` | mps | 4,340 | 0.08 | 15.1 |
+
+Hardware: Apple M4, 16 GB RAM, torch 2.15.0. Total logged model time: 4.93 hours.
+<!-- /results:spend -->
+
 ### Metric definitions
 
 - **recall@k**: share of a review's included records that appear in the top k of the ranking.
@@ -282,9 +318,11 @@ What these results do not show, with the source of each point.
   results say nothing about whether a stronger model closes the dev-to-test gap (D52). The model
   the plan named, `gemini-2.5-flash-lite`, was closed to new API keys (D44).
 - **OpenAI refused many test calls.** 2,171 test calls failed at the API, and 2,062 of the test
-  failures are in one review (Walker_2018). Following D47, a record with no reply counts as passed
-  to a human, which lifts both recall and the share passed on for the LLM rows. Source:
-  `results/screening_test.json` (`llm_failures`, `systems.llm_only.per_review`), D47, D51.
+  failures are in one review (Walker_2018). Every API error the screening runs logged was a
+  refusal: a prompt flagged under OpenAI's usage policy, or "Request blocked" with no reason given.
+  Following D47, a record with no reply counts as passed to a human, which lifts both recall and
+  the share passed on for the LLM rows. Source: `results/screening_test.json` (`llm_failures`,
+  `systems.llm_only.per_review`), `results/spend.json` (`llm.api_errors_by_run`), D47, D51.
 - **Memorization.** The model may have seen the published reviews or their included studies in
   training. I did not test for it ([spec §9](docs/SPEC.md)).
 - **Retrieval: the frozen hybrid was not the best on test.** On the one test run, bge-small alone
