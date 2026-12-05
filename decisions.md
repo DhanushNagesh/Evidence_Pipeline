@@ -618,5 +618,6 @@ when OpenAI reports no credit (before, each refused call would have been counted
 when the laptop slept at 16,500 of 33,000 and every open HTTPS read hung (the stall guard did not fire,
 because Python's timeouts do not count time the machine sleeps). The third start ran under `caffeinate`
 and wrote the results. Test metrics were computed once, at the end of that start; no test number was seen
-before it. Every replayed reply is the cached reply of an identical request, so the results equal those of
-one uninterrupted run.
+before it. Each record's reply is the one first received for its request and cached; calls that failed at
+the API (no reply, so nothing cached) were sent again on each start, so their final count reflects the last
+start.
