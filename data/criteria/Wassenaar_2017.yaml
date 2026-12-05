@@ -1,0 +1,107 @@
+review_key: Wassenaar_2017
+review_doi: 10.1289/ehp1233
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: original full paper that presented unique data
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: exposure to BPA
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: obesity-related article or at least one of the outcome measures was examined (body weight, fat
+    pad weights, triglyceride levels, FFA levels, or leptin levels)
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: experimental rodent study
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: perinatal exposure via maternal or direct pup exposure [during gestation and/or lactation up to
+    postnatal day (PND) 21]
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: not an original paper
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: exposure to a chemical other than BPA
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: no obesity-related outcome
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: not a rodent study
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: not perinatal exposure (paternal exposure, exposure after PND21, and measurements in unborn fetuses
+    were excluded)
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: outcomes not measured in F1 generation
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: unhealthy or genetically altered rodents (data measured after ovariectomy were considered unhealthy
+    and were not extracted)
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: outcomes were measured after diet was altered to high-fat diet during follow-up
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: selection restricted to English-language articles
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  E9: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+source_text: 'Studies were included in this systematic review when they met all of the following criteria:
+  a) original full paper that presented unique data; b) exposure to BPA; c) obesity-related article or
+  at least one of the outcome measures was examined (body weight, fat pad weights, triglyceride levels,
+  FFA levels, or leptin levels); d) experimental rodent study; e) perinatal exposure via maternal or direct
+  pup exposure [during gestation and/or lactation up to postnatal day (PND) 21]. Studies were excluded
+  if they met one of the following criteria: a) not an original paper; b) exposure to a chemical other
+  than BPA; c) no disease or outcome of interest (no obesity-related outcome); d) not a rodent study;
+  e) not perinatal exposure (paternal exposure, exposure after PND21, and measurements in unborn fetuses
+  were excluded); f) outcomes not measured in F1 generation; g) unhealthy or genetically altered rodents
+  (data measured after ovariectomy were considered unhealthy and were not extracted); h) outcomes were
+  measured after diet was altered to high-fat diet during follow-up. In addition, selection was restricted
+  to English-language articles.'

@@ -1,0 +1,179 @@
+review_key: Boersma-van_Dam_2024
+review_doi: 10.1080/17437199.2024.2423725
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Original full-text publications
+  abstract_decidable: false
+  role: required
+- id: I2
+  kind: inclusion
+  text: Publications in English
+  abstract_decidable: false
+  role: required
+- id: I3
+  kind: inclusion
+  text: Publications in a peer-reviewed journal
+  abstract_decidable: false
+  role: required
+- id: I4
+  kind: inclusion
+  text: Participants were adult burn survivors
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Any level of burn severity
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Burn survivors treated at a health care facility (both inpatient and outpatient samples were eligible)
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: In the case of mixed-trauma populations, separate statistics for burn survivors needed to be available
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: A non-selective sampling method was used (e.g., including all consecutive burn survivors at a
+    certain burn facility or after a disaster)
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: PTSD (or PTSD symptomatology) was assessed by a (semi) structured interview based on recognised
+    diagnostic criteria for PTSD or a validated self-report PTSD questionnaire
+  abstract_decidable: true
+  role: required
+- id: I10
+  kind: inclusion
+  text: Sufficient information was provided to calculate prevalence rates and their standard error (i.e.,
+    the sample size and the number or percentage of PTSD cases)
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: Paediatric burns populations
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Studies that reported the combined prevalence of a wider population (e.g., 'injuries')
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Likely epidemiologically selective samples
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Qualitative studies
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Case reports
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: Randomised controlled trials
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Effect studies
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: Reviews
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: Studies with sample sizes of fewer than ten participants
+  abstract_decidable: true
+  role: required
+- id: E10
+  kind: exclusion
+  text: Studies including only combat casualties
+  abstract_decidable: true
+  role: required
+- id: E11
+  kind: exclusion
+  text: Studies including only complex multi-trauma survivors
+  abstract_decidable: true
+  role: required
+- id: E12
+  kind: exclusion
+  text: After the quality appraisal and data extraction, a post-hoc exclusion criterion was applied for
+    the meta-analysis
+  abstract_decidable: true
+  role: note
+- id: E13
+  kind: exclusion
+  text: Studies that did not measure PTSD prevalence within 3 months around a specified time point following
+    the event leading to the burn or discharge from hospital (post-hoc meta-analysis exclusion)
+  abstract_decidable: true
+  role: required
+- id: E14
+  kind: exclusion
+  text: Study estimates after 24 months post-burn (post-hoc meta-analysis exclusion)
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I1: full_text_availability
+  I2: language
+  I3: peer_review
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 1.0
+  E12: 0.944
+  E13: 1.0
+  E14: 1.0
+source_text: 'Studies were included if they met the following criteria: (1) Original full-text publications
+  in English in a peer-reviewed journal; (2) Participants were adult burn survivors with any level of
+  burn severity treated at a health care facility (both inpatient and outpatient samples were eligible);
+  (3) in the case of mixed-trauma populations, separate statistics for burn survivors needed to be available;
+  (4) a non-selective sampling method was used (e.g., including all consecutive burn survivors at a certain
+  burn facility or after a disaster); (5) PTSD (or PTSD symptomatology) was assessed by a (semi) structured
+  interview based on recognised diagnostic criteria for PTSD or a validated self-report PTSD questionnaire;
+  and (6) sufficient information was provided to calculate prevalence rates and their standard error (i.e.,
+  the sample size and the number or percentage of PTSD cases).
+
+
+  Studies of paediatric burns populations were excluded to focus on a homogeneous sample. Studies that
+  reported the combined prevalence of a wider population (e.g., ‘injuries’) and studies with likely epidemiologically
+  selective samples, such as qualitative studies, case reports, randomised controlled trials, effect studies,
+  reviews, studies with sample sizes of fewer than ten participants, or studies including only combat
+  casualties or complex multi-trauma survivors were also excluded. After the quality appraisal and data
+  extraction, one post-hoc exclusion criterium was applied for the meta-analysis: studies that did not
+  measure PTSD prevalence within 3 months around a specified time point following the event leading to
+  the burn or discharge from hospital, and study estimates after 24 months post-burn, were excluded from
+  the meta-analysis (see statistical analyses).'
+hand_edits: []

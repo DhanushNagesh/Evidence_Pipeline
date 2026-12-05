@@ -52,7 +52,7 @@ cosine (no HNSW index). Pools are small, and approximate search would add a seco
 to the measurement. HNSW is for corpus-wide search (L0 embedding dedup, L4 agent).
 
 ### D8 — Gemini model choice for screening
-2026-11-30 · proposed · defensible
+2026-11-30 · superseded by D44 · defensible
 Workhorse: `gemini-2.5-flash-lite` ($0.10 in / $0.40 out per 1M; no shutdown announced). One comparison
 run on test with `gemini-3.5-flash-lite`. Avoid `gemini-3.1-flash-lite` (shutdown 2027-05-07) and
 `gemini-2.5-flash` (shut down 2026-12-01). Use Batch mode for bulk eval runs (half price) once the prompt is frozen.
@@ -426,3 +426,209 @@ evidence. Alternatives: per-stratum Clopper-Pearson bounds combined with a Bonfe
 correction (valid, but very conservative across nine strata); post-stratifying on exact
 flag counts from `dedup_pairs` (tighter, but changes the point estimates). The recall interval
 would narrow most from more labels in the two large embedding bands.
+
+<!-- Screening cascade decisions are numbered from D41. -->
+
+### D41 — Gemini structured output via `generate_content` + `response_json_schema`
+2026-12-02 · proposed · defensible
+Of the two paths in `google-genai` (3.7.0 installed; 3.6.1 verified in docs/verification.md §4), the
+screener uses `client.models.generate_content` with `response_mime_type="application/json"` and
+`response_json_schema=Model.model_json_schema()`, not the Interactions API's `response_format`.
+`generate_content` returns `usage_metadata` with prompt, candidate and thought token counts on every
+response, which the trace needs (D11), and it is the path the Batch API takes, so a bulk eval run can
+switch to Batch pricing without a second code path. Every request sets temperature 0, an explicit
+thinking config (`thinking_budget=0` for gemini-2.5-flash-lite), and an output cap of 2,048 tokens.
+A reply cut off at the cap fails to parse and is counted, not repaired. Transport errors (429, 5xx,
+timeouts) are retried with jittered backoff; a reply that arrives and fails to parse is never retried.
+The live smoke test (`tests/test_llm.py::test_live_gemini_smoke`) checks that the schema is accepted.
+
+### D42 — The LLM cache key covers the schema and generation settings, and failed replies are cached
+2026-12-02 · proposed · defensible
+The key is sha256 over (model, prompt name, prompt version, rendered input, output JSON schema,
+temperature/thinking/token cap). The brief's key (model, prompt, version, input) would serve a stale
+reply after a schema change made under the same prompt version; adding the schema costs nothing. Every
+reply that came back from the API is cached, including ones that fail to parse, so a rerun replays the
+same failure at no cost instead of asking again until it succeeds, which would quietly hide the
+failure rate. Cache hits are traced with cost 0; the cache row keeps the original call's tokens,
+latency and cost, so a cascade that reuses another run's replies can report what its calls cost.
+Simpler alternative: cache only successes, which re-bills every failure on each rerun.
+
+### D43 — OpenAI structured output via the Responses API with a strict JSON-schema format
+2026-12-02 · proposed · defensible
+Added after the live smoke test found `gemini-2.5-flash-lite` closed to new API keys (HTTP 404, "no longer
+available to new users"), which left Gemini's cheapest working options at $0.25–0.30 in and $1.50–2.50
+out per 1M tokens. I asked to use OpenAI if it costs less. `OpenAIProvider` calls `client.responses.create`
+with `text.format = {"type": "json_schema", "strict": true, "schema": Model.model_json_schema()}`
+and `store=False`. Strict mode decodes against the schema, but only accepts schemas where every
+property is required and `additionalProperties` is false; `strict_schema` checks that before any request,
+so a defaulted field fails once in code instead of as a 400 on every call. Reasoning models (gpt-5 family)
+reject `temperature`, so they get an explicit `reasoning.effort` and no temperature, and their replies are
+not deterministic; the cache (D42) is what makes reruns stable. Non-reasoning models get temperature 0.
+`usage.output_tokens` includes reasoning tokens; the trace stores visible output and reasoning apart and
+bills both at the output rate, which the pricing page does not state explicitly. The SDK's own retries are
+off so that one retry policy, with the same rules as Gemini's, applies. Simpler alternative: Chat
+Completions with `response_format`, which works too but is the older endpoint.
+
+### D44 — Screening workhorse: gpt-5-nano at reasoning effort "minimal" (supersedes D8)
+2026-12-02 · proposed (I chose OpenAI if it costs less; the model is Claude's pick) · defensible
+D8's `gemini-2.5-flash-lite` refuses new API keys (HTTP 404, "no longer available to new users", while
+`models.list` still shows it). Smoke calls on 2026-12-02 (one structured call each, same prompt and schema):
+gemini-3.1-flash-lite and gemini-3.5-flash-lite worked (3.5 rejects `thinking_budget=0` and needs
+`thinking_level`); gpt-5-nano (effort `minimal`), gpt-6-luna (effort `none`; it rejects `minimal`) and
+gpt-4o-mini (temperature 0) all returned schema-valid JSON. Per 1M tokens (configs/prices.yaml), gpt-5-nano
+is the cheapest at $0.05 in / $0.40 out, against $0.10 / $0.50 for gpt-6-luna and $0.25 / $1.50 for the
+cheapest working Gemini; its smoke call used 0 reasoning tokens. The risk is reasoning tokens on real
+screening prompts, which bill as output; the trace records them per call, and if they make gpt-5-nano
+cost more per call than gpt-6-luna on the criteria-parsing run, the choice is revisited before any dev
+screening run. Cost: gpt-5-nano accepts no temperature, so replies are not deterministic and only the cache
+makes reruns stable. The comparison model for the test run (D8 named gemini-3.5-flash-lite) is chosen in
+the final step, after a priced estimate. Proposed by Claude from the smoke results; I asked for OpenAI.
+
+### D45 — Stage A: rank-percentile features, out-of-fold threshold at macro recall 0.95
+2026-12-02 · proposed · defensible
+Features per (review, record) pair, from `score_pool` under the frozen retrieval config: the within-review
+rank percentile of BM25, bge-small, MedCPT, the hybrid RRF score, and the reranked order (`hybrid+rerank`,
+D27), plus an in-reranker-top-200 indicator, log of the hybrid rank, and log of the pool size. The model
+uses only these; raw scores are not inputs, because their scales differ by review (BM25 grows with query
+length, MedCPT dot products are unnormalized, D26) and a coefficient on them would not transfer to a new
+review. The log rank and log pool size let the model tell "top 5% of 100 records" from "top 5% of 8,000".
+Logistic regression, `class_weight="balanced"`, C = 1, standardized inputs, fit on all train reviews and
+stored as plain coefficients in `configs/frozen/cascade.yaml`. Threshold: out-of-fold scores from 5 folds
+grouped by review (seeded shuffle of review keys, seed 20261202); the highest threshold whose macro recall
+over the 91 train reviews is at least 0.95. Records below it are auto-excluded. The threshold comes from
+out-of-fold models but is applied to the model refit on all train; `results/stage_a_train.json` reports
+both (out-of-fold and in-sample at the same threshold) so the gap is visible. Dev reviews are part of
+train, so stage A's dev numbers are reported from out-of-fold scores only. Simpler alternative: threshold
+the hybrid rank percentile alone; the stage-A score's macro WSS@95 as a ranking is close to the hybrid's
+(both in the results), so the model mainly buys a threshold that transfers across pool sizes.
+Macro recall 0.95 still leaves individual reviews well below it (worst review and the count below target
+are in the results); the target is a macro average by design (the brief's rule), not a per-review floor.
+
+### D46 — Screener strategies, the criteria-by-criteria rule, the dev sample, and the selection rule
+2026-12-02 · proposed · defensible
+Fixed before any dev screening call. Three strategies, one call per record each, all returning per-criterion
+verdicts for the review's abstract-decidable criteria only (D4; criteria flagged not decidable, such as
+language or peer review, are left for full text). zero_shot: the model decides include/exclude/uncertain.
+few_shot: the same prompt with four fixed examples (two expert includes, two title/abstract excludes), each
+from a different train review outside dev, drawn with seed 20261202; the examples show the research
+question, record, and expert decision only, because other reviews' criteria verdicts were never labeled.
+criteria: the reply has no decision field; code decides. Rule: exclude if any inclusion criterion is
+`not_met` or any exclusion criterion is `met`; include if every inclusion criterion is `met` and every
+exclusion criterion is `not_met`; otherwise uncertain (counted as include, D10). A single clear failure
+excludes, which is how human screeners work, and the prompt tells the model to use `not_met` only when the
+text clearly supports it. Simpler alternative: let the model decide (that is zero_shot).
+Dev sample: per dev review, every included record plus seeded random excluded records up to 400 total.
+Recall is unaffected by the sampling; precision on the sample overstates precision on the full pool, so a
+population-weighted precision (each sampled exclude weighted by pool excludes / sampled excludes) is
+reported beside it. Selection: highest macro recall over the 8 dev reviews; strategies within 0.01 of the
+best are treated as tied, and the tie goes to the higher macro precision against `label_abstract_included`
+(all 8 dev reviews have it, D20). A strictly lexicographic rule would pick a strategy for a 0.001 recall
+edge that is noise on 272 includes.
+
+### D47 — A failed LLM call has no label; for recall it counts as sent to a human
+2026-12-02 · proposed · defensible
+A record whose call fails (empty reply, invalid JSON, schema or id-check failure, API error after retries)
+gets no decision. Results report the failure count, rate, and kind per strategy and system. In confusion
+matrices and recall it is counted as kept (not excluded): in a real pipeline a record the screener could
+not judge goes to a human, and excluding it would be exactly the "parse failure becomes exclude" bug
+CLAUDE.md rule 3 forbids. It still adds to the human workload, which `kept_share` shows. The alternative,
+dropping failed records from the denominator, would hide included studies the screener missed.
+
+### D48 — Criteria carry a role (required, any-of group, note); gpt-5-mini parses them
+2026-12-02 · proposed · defensible (roles accepted by me after the dev spot-check, 2026-12-02)
+The spot-check of the 8 dev reviews' v2 YAML found criteria that are not a list of conditions that must
+all hold: Quevedo_2023's five inclusion criteria are alternatives; van_Hoorn_2020 widens its DCD criterion
+with "probable DCD by questionnaire was also included"; Sanchez-Acedo_2023 and van_Hoorn_2020 contain a
+process description and a definition. The criteria strategy's rule (every inclusion criterion met) would
+exclude most records of such reviews. Prompt v3 gives each criterion one `role`: `required`, `any_of_1..3`
+(inclusion alternatives, one per group suffices), or `note` (context shown to the screener without an id,
+never judged). An exclusion "alternative" is stored as required, which means the same thing. The rule in
+`decide_from_verdicts` becomes: exclude if a required inclusion is not_met, every member of an any-of group
+is not_met, or an exclusion is met; include if every required inclusion is met, each group has a met
+member, and every exclusion is not_met; otherwise uncertain.
+Model: gpt-5-nano at reasoning effort minimal ignored the roles on v3 (every Quevedo criterion `required`)
+and misflagged decidability (a "no restrictions on language" sentence became a required inclusion), so
+criteria parsing uses gpt-5-mini at reasoning effort low with an 8,192-token output cap (at 2,048,
+Bosch_2023's reply was cut off: reasoning tokens count against the cap): one call per review, about $0.002 each on dev
+(`llm_calls`, model gpt-5-mini). The per-record screener stays on gpt-5-nano (D44). Known imperfections
+left in the dev YAML, both recall-safe: Butink_2023 puts its design alternatives and its outcome
+alternatives in one any-of group (a looser rule than the review's), and adds exclusions that restate its
+inclusions. Simpler alternative: no roles and let the model decide (zero_shot), which the dev comparison
+still includes.
+Hand edit (2026-12-03, after the final dev spot-check): Monschau_2025's I10 "chronic physical conditions"
+and I11 "acute physical conditions" were parsed as two required criteria; the review makes both eligible,
+so they were changed to one any-of group (`any_of_2`). The edit is recorded in the file's `hand_edits`.
+It is the only hand edit; test reviews' criteria are parsed in the --final run and not edited.
+
+### D49 — Per-review reply schema with one key per criterion id (amends D4)
+2026-12-03 · proposed · defensible
+The first dev run used D4's `criteria: list[CriterionCheck]`. After 458 zero-shot calls, 224 had failed the
+id check (`llm_calls`, run_label `screen:dev`, prompt `screen_zero_shot/v1`): the model added ids such as
+"exclusion" or "Exclusion1", mostly for reviews whose exclusion criteria are all full-text-only and so are
+not shown. The run was stopped there ($0.048 spent). The reply schema is now built per review:
+`criteria` is an object whose properties are exactly that review's abstract-decidable criterion ids, all
+required, `additionalProperties: false`. Strict decoding then cannot add, drop or repeat an id, and the
+code check (D4) still runs on every reply. This is not the arbitrary-key `dict[str, X]` D4 rejected: every
+key is named in the schema, which Gemini and OpenAI both support. The screening prompts went to v2 for the
+wording change. Cost: the schema differs per review, so it is part of each request (and the cache key);
+OpenAI caches a compiled schema per distinct schema, so the first call of each review may be slower.
+Simpler alternative: an enum on `criterion_id` inside the list, which stops invented ids but not missing
+or repeated ones.
+
+### D50 — A sealed test run was started, then stopped before any metric existed
+2026-12-03 · accepted · defensible
+I said "Run the test now" after seeing the dev results, and `eval/screening.py --split test --final
+--confirm-spend` started with the frozen config committed at `1607a9e` (criteria strategy, `gpt-5-nano`).
+I then changed my answer to "Tune on dev first", and the run was stopped at 8,000 of 33,000 progress steps
+(8,463 screening calls logged), before any test metric was computed or printed and before
+`results/screening_test.json` existed. It made 8,463 `gpt-5-nano` screening calls ($1.0716, `llm_calls`
+run_label `screen:test:criteria`) and 23 `gpt-5-mini` criteria parses of the test reviews ($0.0532,
+`criteria_parse:test`). Nobody has looked at those replies or at any test number. Their cached replies
+stay in `llm_cache`; a later `--final` run reuses them only if it sends the identical request (same model,
+prompt version, schema and input). The 23 test criteria YAMLs it wrote were left untracked and untouched at
+the time; they were committed later without edits (`6db88b6`).
+Why I stopped: the frozen screener keeps about 90% of records on dev (`results/screening_dev.json`), so
+the LLM step would add little, and dev is the place to fix that. Changing the strategy now is a dev
+decision made before any test result was seen, recorded in D51.
+Amendment 2026-12-04: the run that produced `results/screening_test.json` (frozen config at `7a6b312`,
+`criteria@4`) was itself interrupted twice before it wrote anything, and resumed from the response cache
+each time with the same frozen config: once on purpose at 1,000 of 33,000, to add a guard that stops a run
+when OpenAI reports no credit (before, each refused call would have been counted as a failed record); once
+when the laptop slept at 16,500 of 33,000 and every open HTTPS read hung (the stall guard did not fire,
+because Python's timeouts do not count time the machine sleeps). The third start ran under `caffeinate`
+and wrote the results. Test metrics were computed once, at the end of that start; no test number was seen
+before it. Each record's reply is the one first received for its request and cached; calls that failed at
+the API (no reply, so nothing cached) were sent again on each start, so their final count reflects the last
+start.
+
+### D51 — Screener selection: lowest share passed to a human among candidates with dev recall >= 0.90
+2026-12-03 · accepted (floor 0.90 set by me, relayed by the overseer session) · defensible
+Replaces D46's selection rule; D46's strategies, sample and criteria rule stand. D46's rule (highest macro
+recall, near-ties to precision) chose the criteria strategy at `screen_criteria/v2`, which kept 90.1% of dev
+records with an uncertain rate of 88.9% (`results/screening_dev.json` from that run), so it rewarded a
+screener that rarely commits. New rule, fixed before any further dev call: a candidate is a strategy at a
+prompt version (`criteria@3`). Among candidates whose macro recall over the 8 dev reviews is at least 0.90,
+choose the lowest macro `kept_share` (share of records passed on to a human: include, uncertain, or a failed
+call, D47); ties go to higher recall. If no candidate reaches 0.90, choose the highest recall and report
+that the LLM step adds little beyond stage A. At most three new `gpt-5-nano` candidates are tried, each at
+about $0.40 on the dev sample, each behind the cost gate; a stronger screening model needs my OK first,
+because the test run would cost about five times as much. All candidates, including the earlier ones,
+are reported in the dev results, so the tries are visible. Simpler alternative: keep D46's rule and the
+criteria@2 screener, accepting an LLM step that passes almost everything.
+Outcome (2026-12-03, `results/screening_dev.json`): three new `gpt-5-nano` candidates were tried.
+`criteria@3` (verdicts made more decisive) fell to macro recall 0.673; `zero_shot@3` (recall-first wording)
+reached 0.698; `criteria@4` (v2 plus "a record on a clearly different topic fails that inclusion criterion")
+reached 0.914 with `kept_share` 0.804, against `criteria@2`'s 0.932 and 0.901. Both criteria candidates meet
+the floor and the rule froze `criteria@4`. Caveat: `criteria@4` had 83 failed calls of 2,944 (81 refused by
+OpenAI's API: "Invalid prompt", flagged under its usage policy, or "Request blocked", which gives no reason;
+against 0 for `criteria@2`); failures count as passed to a human (D47), which lifts its recall a little and
+raises its `kept_share`.
+
+### D52 — No comparison-model run on test
+2026-12-04 · accepted · defensible
+The brief allowed one comparison run (D8 named gemini-3.5-flash-lite) on the 15,993 test records the
+cascade sends to the LLM, if the budget allowed. Estimates at the test run's mean tokens per call: about
+$3.75 for gpt-6-luna (needs more OpenAI credit; about $1 of my $10 was left) and about $15 plus thinking
+tokens for gemini-3.5-flash-lite (close to the $16 left of the Phase budget). I chose to skip it. The
+results therefore answer how one cheap model (gpt-5-nano, D44) does, not whether a stronger one closes the
+dev-to-test recall gap.

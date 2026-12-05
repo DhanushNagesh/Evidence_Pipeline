@@ -1,0 +1,143 @@
+review_key: Hall_2011
+review_doi: 10.1109/tse.2011.103
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Published in English
+  abstract_decidable: false
+  role: required
+- id: I2
+  kind: inclusion
+  text: Published as either a Journal paper or Conference proceedings
+  abstract_decidable: false
+  role: required
+- id: I3
+  kind: inclusion
+  text: An empirical study
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Focused on predicting faults in units of a software system
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Faults in code is the main output (dependent variable)
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: Repeated studies
+  abstract_decidable: false
+  role: required
+- id: E2
+  kind: exclusion
+  text: If the same study appeared in several publications we included only the most comprehensive or
+    most recent
+  abstract_decidable: true
+  role: note
+- id: E3
+  kind: exclusion
+  text: Focused on testing
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Focused on fault injection
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Focused on inspections
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: Focused on reliability modelling
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Focused on aspects
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: Focused on effort estimation
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: Focused on debugging
+  abstract_decidable: true
+  role: required
+- id: E10
+  kind: exclusion
+  text: Focused on faults relating to memory leakage
+  abstract_decidable: true
+  role: required
+- id: E11
+  kind: exclusion
+  text: Focused on nano-computing
+  abstract_decidable: true
+  role: required
+- id: E12
+  kind: exclusion
+  text: Focused on fault tolerance
+  abstract_decidable: true
+  role: required
+- id: E13
+  kind: exclusion
+  text: About the detection or localisation of existing individual known faults
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I1: language
+  I2: peer_review
+  E1: duplicate
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 1.0
+  E12: 1.0
+  E13: 1.0
+source_text: 'To be included in this review, a study must be reported in a paper published in English
+  as either a Journal paper or Conference proceedings. The criteria for studies to be included in our
+  SLR are based on the inclusion and exclusion criteria presented in Table 2. Before accepting a paper
+  into the review, we excluded repeated studies. If the same study appeared in several publications we
+  included only the most comprehensive or most recent.
+
+
+  Table 2.
+
+  Inclusion criteria (a paper must be. . . )
+
+  - An empirical study
+
+  - Focused on predicting faults in units of a software system
+
+  - Faults in code is the main output (dependent variable)
+
+
+  Exclusion criteria (a paper must not be. . . )
+
+  - Focused on: testing, fault injection, inspections, reliability modelling, aspects, effort estimation,
+  debugging, faults relating to memory leakage, nano-computing, fault tolerance.
+
+  - About the detection or localisation of existing individual known faults.'
+hand_edits: []

@@ -1,0 +1,102 @@
+review_key: Walker_2018
+review_doi: 10.1016/j.envint.2017.12.032
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Satisfy eligibility criteria specified by the PECO statement (Table 1).
+  abstract_decidable: true
+  role: note
+- id: I2
+  kind: inclusion
+  text: Human (whole organism) without restriction based on age, sex, or life stage at exposure or outcome
+    assessment
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: Animal (whole organism) without restriction based on age, sex, or life stage at exposure or outcome
+    assessment
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: Any exposure/stressors at any life stage as long as the study design (i.e., outcome measurement
+    stage) was transgenerational in nature
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: 'Humans: a comparison population exposed to lower levels (or no exposure/exposure below detection
+    levels) of the stressor than the more highly exposed subjects'
+  abstract_decidable: true
+  role: any_of_2
+- id: I6
+  kind: inclusion
+  text: 'Animals: comparable animal populations exposed to vehicle-only treatment in experimental studies
+    or a comparison animal population exposed to lower levels (or no exposure/exposure below detection
+    levels) of the stressor than more highly exposed animals in wildlife/farm animals'
+  abstract_decidable: true
+  role: any_of_2
+- id: I7
+  kind: inclusion
+  text: The comparison groups are defined at the time of exposure and therefore apply to the F0 generation
+    (which in a gestational exposure would include exposure of the offspring (F1) and its gametes (F2))
+  abstract_decidable: true
+  role: note
+- id: E1
+  kind: exclusion
+  text: Inherited diseases
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Articles without original data (i.e., reviews, editorials, commentaries)
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Studies of non-animal organisms (e.g., plants, fungi)
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: In vitro exposure studies
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Non-English publications
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  E5: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+source_text: "In order to be eligible for inclusion, studies had to satisfy eligibility criteria specified\
+  \ by the PECO statement (Table 1). \n\nPopulation: Human or animal (whole organism) without restriction\
+  \ based on age, sex, or life stage at exposure or outcome assessment\n\nExposure: Any exposure/stressors\
+  \ at any life stage as long as the study design (i.e., outcome measurement stage) was transgenerational\
+  \ in nature (Fig. 1)\nComparators Humans: a comparison population exposed to lower levels (or no exposure/exposure\
+  \ below detection levels) of the stressor than the more highly exposed subjects\n\nAnimals: comparable\
+  \ animal populations exposed to vehicle-only treatment in experimental studies or a comparison animal\
+  \ population exposed to lower levels (or no exposure/exposure below detection levels) of the stressor\
+  \ than more highly exposed animals in wildlife/farm animals. Note: the comparison groups are defined\
+  \ at the time of exposure and therefore apply to the F0 generation (which in a gestational exposure\
+  \ would include exposure of the offspring (F1) and its gametes (F2); see Fig. 1)\n\nOutcomes: Inherited\
+  \ diseases were excluded. No other restrictions on health outcome or effect measures\n\nThe following\
+  \ additional criteria were also used for exclusion:\n• articles without original data (i.e., reviews,\
+  \ editorials, commentaries)\n• studies of non-animal organisms (e.g., plants, fungi)\n• in vitro exposure\
+  \ studies\n• non-English publications"
+hand_edits: []

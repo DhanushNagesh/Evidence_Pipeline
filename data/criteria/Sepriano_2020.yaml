@@ -1,0 +1,90 @@
+review_key: Sepriano_2020
+review_doi: 10.1136/annrheumdis-2019-216653
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: The literature search addressed the safety of DMARDs
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: Observational studies, namely, cohort studies or registries with >30 cases were the main study
+    type
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: Participants were adults (≥18 years old) with a clinical diagnosis of RA
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Studies including patients with other diagnoses were eligible only if results from patients with
+    RA were presented separately
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: The intervention was any DMARD (csDMARD, bDMARD—including biosimilars—or tsDMARD), including all
+    drugs listed (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine, gold, azathioprine, chlorambucil,
+    chloroquine, ciclosporin, cyclophosphamide, mycophenolate, minocycline, penicillamine, tacrolimus,
+    anakinra, infliximab, etanercept, adalimumab, golimumab, certolizumab pegol, rituximab, abatacept,
+    tocilizumab, sarilumab, sirukumab, olokizumab, ixekizumab, guselkumab, ustekinumab, mavrilimumab,
+    tofacitinib, baricitinib, peficitinib, filgotinib, upadacitinib or fostamatinib), formulations and
+    duration
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Glucocorticoids were also included
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: The comparator was another bDMARD, sDMARD, glucocorticoid, combination therapy or the general
+    population
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: Studies were only eligible if they included a comparator group
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: All safety outcomes were considered, namely, infections (including serious infections, opportunistic
+    infections such as tuberculosis and herpes zoster), malignancies, mortality, major cardiovascular
+    events including venous thromboembolism/pulmonary embolism, change in lipid levels, elevation of creatine
+    phosphokinase, impairment in renal function, elevation of liver enzymes, haematological abnormalities,
+    gastrointestinal side effects, demyelinating disease, induction of autoimmune disease and teratogenicity
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 0.982
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+source_text: The literature search addressed the safety of DMARDs. Observational studies, namely, cohort
+  studies or registries with >30 cases were the main study type. Participants were adults (≥18 years old)
+  with a clinical diagnosis of RA. Studies including patients with other diagnoses were eligible only
+  if results from patients with RA were presented separately. The intervention was any DMARD (csDMARD,
+  bDMARD—including biosimilars—or tsDMARD), including all drugs (methotrexate, leflunomide, hydroxychloroquine,
+  sulfasalazine, gold, azathioprine, chlorambucil, chloroquine, ciclosporin, cyclophosphamide, mycophenolate,
+  minocycline, penicillamine, tacrolimus, anakinra, infliximab, etanercept, adalimumab, golimumab, certolizumab
+  pegol, rituximab, abatacept, tocilizumab, sarilumab, sirukumab, olokizumab, ixekizumab, guselkumab,
+  ustekinumab, mavrilimumab, tofacitinib, baricitinib, peficitinib, filgotinib, upadacitinib or fostamatinib),
+  formulations and duration. Glucocorticoids were also included. The comparator was another bDMARD, sDMARD,
+  glucocorticoid, combination therapy or the general population. Studies were only eligible if they included
+  a comparator group. All safety outcomes were considered, namely, infections (including serious infections
+  (SIs), opportunistic infections (OIs) such as tuberculosis and herpes zoster (HZ)), malignancies, mortality,
+  major cardiovascular events (MACEs) including venous thromboembolism/pulmonary embolism (VTE/PE), change
+  in lipid levels, elevation of creatine phosphokinase, impairment in renal function, elevation of liver
+  enzymes, haematological abnormalities, gastrointestinal side effects, demyelinating disease, induction
+  of autoimmune disease and teratogenicity.

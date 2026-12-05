@@ -1,0 +1,90 @@
+review_key: Anmarkrud_2021
+review_doi: 10.1007/s10648-021-09640-7
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: The studies should examine the comprehension or evaluation of written resources, either text alone
+    or text in combination with other representations.
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: The studies should report empirical research.
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: The studies should include actual reading.
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: The studies should include at least one individual difference variable and one measure of sourcing.
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: The studies should examine typically developed populations (e.g., no participants with learning
+    disabilities).
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: The studies should have a quantitative design and report results through numerical data.
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: The studies should be published in English.
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  I7: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+source_text: 'To be eligible for the review, the studies had to fulfill the following inclusion criteria:
+
+
+  1.
+
+  The studies should examine the comprehension or evaluation of written resources, either text alone or
+  text in combination with other representations.
+
+
+  2.
+
+  The studies should report empirical research (e.g., no reviews or theoretical papers were included).
+
+
+  3.
+
+  The studies should include actual reading. Thus, studies such as survey studies in which participants
+  were asked to rank the trustworthiness of different types of media outlets in general without reading
+  texts from these outlets were not included.
+
+
+  4.
+
+  The studies should include at least one individual difference variable and one measure of sourcing.
+
+
+  5.
+
+  The studies should examine typically developed populations (e.g., no participants with learning disabilities).
+
+
+  6.
+
+  The studies should have a quantitative design and report results through numerical data.
+
+
+  7.
+
+  The studies should be published in English.'

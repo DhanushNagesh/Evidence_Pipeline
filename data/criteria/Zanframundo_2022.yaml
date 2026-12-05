@@ -1,0 +1,166 @@
+review_key: Zanframundo_2022
+review_doi: 10.55563/clinexprheumatol/8xj0b9
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: People with suspected ASSD (adults)
+  abstract_decidable: true
+  role: any_of_1
+- id: I2
+  kind: inclusion
+  text: Patients with confirmed ASSD (adults)
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: Definition of ASSD by clinical features (alone or combined)
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Definition of ASSD by laboratory features (alone or combined)
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Definition of ASSD by imaging features (alone or combined)
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Definition of ASSD by instrumental testing features (alone or combined)
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: Definition of ASSD by histology features (alone or combined)
+  abstract_decidable: true
+  role: required
+- id: I8
+  kind: inclusion
+  text: Systematic literature reviews
+  abstract_decidable: true
+  role: any_of_2
+- id: I9
+  kind: inclusion
+  text: Metaanalyses
+  abstract_decidable: true
+  role: any_of_2
+- id: I10
+  kind: inclusion
+  text: Randomised controlled trials (RCTs)
+  abstract_decidable: true
+  role: any_of_2
+- id: I11
+  kind: inclusion
+  text: Controlled trials
+  abstract_decidable: true
+  role: any_of_2
+- id: I12
+  kind: inclusion
+  text: Noncontrolled trials
+  abstract_decidable: true
+  role: any_of_2
+- id: I13
+  kind: inclusion
+  text: Diagnostic accuracy studies
+  abstract_decidable: true
+  role: any_of_2
+- id: I14
+  kind: inclusion
+  text: Cohort studies
+  abstract_decidable: true
+  role: any_of_2
+- id: I15
+  kind: inclusion
+  text: Cross-sectional studies
+  abstract_decidable: true
+  role: any_of_2
+- id: I16
+  kind: inclusion
+  text: Case-control studies
+  abstract_decidable: true
+  role: any_of_2
+- id: I17
+  kind: inclusion
+  text: Sensitivity
+  abstract_decidable: true
+  role: any_of_3
+- id: I18
+  kind: inclusion
+  text: Specificity
+  abstract_decidable: true
+  role: any_of_3
+- id: I19
+  kind: inclusion
+  text: Positive predictive values
+  abstract_decidable: true
+  role: any_of_3
+- id: I20
+  kind: inclusion
+  text: Negative predictive values
+  abstract_decidable: true
+  role: any_of_3
+- id: I21
+  kind: inclusion
+  text: Positive likelihood ratios
+  abstract_decidable: true
+  role: any_of_3
+- id: I22
+  kind: inclusion
+  text: Negative likelihood ratios
+  abstract_decidable: true
+  role: any_of_3
+- id: I23
+  kind: inclusion
+  text: Diagnostic Odds Ratio
+  abstract_decidable: true
+  role: any_of_3
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 0.75
+  I11: 1.0
+  I12: 1.0
+  I13: 1.0
+  I14: 1.0
+  I15: 1.0
+  I16: 1.0
+  I17: 1.0
+  I18: 1.0
+  I19: 1.0
+  I20: 1.0
+  I21: 1.0
+  I22: 1.0
+  I23: 1.0
+source_text: 'People with suspected ASSD (adults)
+
+  Patients with confirmed ASSD (adults), Definition of ASSD by clinical, laboratory,
+
+  imaging, instrumental testing, and
+
+  histology features (alone or combined), Systematic literature reviews, metaanalyses, RCTs, controlled
+  trials, noncontrolled trials, diagnostic accuracy
+
+  studies, cohort studies, cross-sectional
+
+  studies, and case-control studies, Sensitivity
+
+  Specificity
+
+  Positive and negative predictive
+
+  values
+
+  Positive and negative likelihood ratios
+
+  Diagnostic Odds Ratio'

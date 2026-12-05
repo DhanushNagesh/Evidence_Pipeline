@@ -1,0 +1,1750 @@
+{
+  "generated_by": "eval/screening.py --split dev --confirm-spend --freeze",
+  "split": "dev",
+  "date": "2026-12-03",
+  "model": {
+    "model": "gpt-5-nano",
+    "reasoning_effort": "minimal"
+  },
+  "sample": {
+    "rule": "per dev review, every included record plus seeded random excluded records up to 400 in total (seed 20261202); each sampled excluded record has weight (pool excluded / sampled excluded) for population-weighted precision",
+    "per_review": {
+      "Ali_2024": {
+        "sampled": 400,
+        "included": 30,
+        "exclude_weight": 1.3108
+      },
+      "Butink_2023": {
+        "sampled": 400,
+        "included": 30,
+        "exclude_weight": 8.2703
+      },
+      "Monschau_2025": {
+        "sampled": 400,
+        "included": 51,
+        "exclude_weight": 21.0029
+      },
+      "Quevedo_2023": {
+        "sampled": 199,
+        "included": 18,
+        "exclude_weight": 1.0
+      },
+      "Sanchez-Acedo_2023": {
+        "sampled": 345,
+        "included": 20,
+        "exclude_weight": 1.0
+      },
+      "van_Ballegooijen_2024": {
+        "sampled": 400,
+        "included": 87,
+        "exclude_weight": 10.2492
+      },
+      "van_Hoorn_2020": {
+        "sampled": 400,
+        "included": 15,
+        "exclude_weight": 2.9584
+      },
+      "Xu_2022": {
+        "sampled": 400,
+        "included": 21,
+        "exclude_weight": 2.4776
+      }
+    },
+    "records": 2944
+  },
+  "few_shot_examples": [
+    {
+      "review_key": "Fong_2021",
+      "research_question": "the present study is the first comprehensive synthesis that exclusively examines associations between LASSI subscales and three kinds of academic outcomes: GPA/grades, test scores, and student persistence.",
+      "record_title": "Social -cognitive factors associated with the academic self -regulation of undergraduate college students in a learning and study strategies course",
+      "expert_decision": "include"
+    },
+    {
+      "review_key": "Viguie_2020",
+      "research_question": "our goal is to map the different potential or existing cases where 'climate change adaptation affects or may affect energy use, consumption, or demand'.",
+      "record_title": "&amp;#8220;I know, therefore I adapt?&amp;#8221; Complexities of individual adaptation to climate-induced forest dieback in Alaska",
+      "expert_decision": "exclude"
+    },
+    {
+      "review_key": "Zakeri-Nasrabadi_2023a",
+      "research_question": "\u2022\t\nRQ1. How many code smell datasets have been proposed by the software engineering community?\n\u2022\t\nRQ2. What are the common aspects of the code smells dataset anatomies?\n\u2022\t\nRQ3. What are the code smell dataset creation techniques and validation mechanisms?\n\u2022\t\nRQ4. Which software tools are mostly leveraged to automatically create code smells datasets?\n\u2022\t\nRQ5. Which programming languages, code smells, and code metrics are covered by existing datasets?\n\u2022\t\nRQ6. Which open source or close source software projects are widely used as data sources to create code smells datasets?\n\u2022\t\nRQ7. What are the publicly available code smell datasets?\n\u2022\t\nRQ8. How is the quality of the existing code smell datasets regarding different evaluation metrics?\n\u2022\t\nRQ9. What are the most comprehensive and adequate code smell datasets?\n\u2022\t\nRQ10. What are the limitations of the existing code smell datasets?",
+      "record_title": "Finding Bad Code Smells with Neural Network Models",
+      "expert_decision": "include"
+    },
+    {
+      "review_key": "Taschner_2024",
+      "research_question": "Research Question 1: Can interventions promote teachers\u2019 self-efficacy? Research Question 2: Are there differences in the effects of the interventions depending on the sources of self-efficacy the intervention targets? Research Question 3: Are there differences in the interventions\u2019 effects regarding the investigated sample\u2019s career stage? Research Question 4: Are there differences in the effects of the interventions based on the interaction of teachers\u2019 career stage and the source targeted by the intervention? Research Question 5: Are there differences in the effects of the interventions concerning the study\u2019s quality?",
+      "record_title": "Adult Beginner Instrumentalists\u2019 Practice, Self-Regulation, and Self-Efficacy: A Pilot Study",
+      "expert_decision": "exclude"
+    }
+  ],
+  "selection_rule": "D51: among candidates with macro recall >= 0.9 on dev, the lowest macro share of records passed to a human (kept_share); if none reaches the floor, the highest macro recall, reported as an LLM step that adds little",
+  "chosen_candidate": "criteria@4",
+  "selection": {
+    "chosen": "criteria@4",
+    "meeting_floor": [
+      "criteria@2",
+      "criteria@4"
+    ],
+    "floor_met": true
+  },
+  "recall_ceiling": {
+    "source": "results/synergy_profile.json",
+    "all": 0.4283,
+    "by_domain": {
+      "Health Sciences": 0.5333,
+      "Physical Sciences": 0.3571,
+      "Social Sciences": 0.391
+    }
+  },
+  "strategies": {
+    "zero_shot@2": {
+      "prompt": "screen_zero_shot/v2",
+      "macro": {
+        "recall": 0.7449,
+        "precision": 0.1867,
+        "specificity": 0.6098,
+        "kept_share": 0.4246,
+        "uncertain_rate": 0.3311,
+        "failure_rate": 0.0,
+        "worst_recall": {
+          "key": "Sanchez-Acedo_2023",
+          "recall": 0.4
+        },
+        "precision_population_weighted": 0.0504,
+        "precision_vs_abstract_label": 0.2934,
+        "specificity_vs_abstract_label": 0.6238,
+        "precision_vs_abstract_label_population_weighted": 0.1255,
+        "pooled_confusion": {
+          "tp": 206,
+          "fp": 1058,
+          "fn": 66,
+          "tn": 1614
+        },
+        "failed_total": 0
+      },
+      "per_review": {
+        "Ali_2024": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 29,
+            "fp": 191,
+            "fn": 1,
+            "tn": 179
+          },
+          "recall": 0.9667,
+          "precision": 0.1318,
+          "specificity": 0.4838,
+          "kept_share": 0.55,
+          "failed": 0,
+          "uncertain": 159,
+          "uncertain_rate": 0.3975,
+          "precision_population_weighted": 0.1038,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 46,
+              "fp": 174,
+              "fn": 4,
+              "tn": 176
+            },
+            "precision": 0.2091,
+            "specificity": 0.5029,
+            "precision_population_weighted": 0.1836
+          }
+        },
+        "Butink_2023": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 15,
+            "fp": 35,
+            "fn": 15,
+            "tn": 335
+          },
+          "recall": 0.5,
+          "precision": 0.3,
+          "specificity": 0.9054,
+          "kept_share": 0.125,
+          "failed": 0,
+          "uncertain": 39,
+          "uncertain_rate": 0.0975,
+          "precision_population_weighted": 0.0493,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 16,
+              "fp": 34,
+              "fn": 17,
+              "tn": 333
+            },
+            "precision": 0.32,
+            "specificity": 0.9074,
+            "precision_population_weighted": 0.0764
+          }
+        },
+        "Monschau_2025": {
+          "n": 400,
+          "included": 51,
+          "confusion": {
+            "tp": 31,
+            "fp": 137,
+            "fn": 20,
+            "tn": 212
+          },
+          "recall": 0.6078,
+          "precision": 0.1845,
+          "specificity": 0.6074,
+          "kept_share": 0.42,
+          "failed": 0,
+          "uncertain": 133,
+          "uncertain_rate": 0.3325,
+          "precision_population_weighted": 0.0107,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 32,
+              "fp": 136,
+              "fn": 22,
+              "tn": 210
+            },
+            "precision": 0.1905,
+            "specificity": 0.6069,
+            "precision_population_weighted": 0.0179
+          }
+        },
+        "Quevedo_2023": {
+          "n": 199,
+          "included": 18,
+          "confusion": {
+            "tp": 16,
+            "fp": 50,
+            "fn": 2,
+            "tn": 131
+          },
+          "recall": 0.8889,
+          "precision": 0.2424,
+          "specificity": 0.7238,
+          "kept_share": 0.3317,
+          "failed": 0,
+          "uncertain": 43,
+          "uncertain_rate": 0.2161,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 29,
+              "fp": 37,
+              "fn": 5,
+              "tn": 128
+            },
+            "precision": 0.4394,
+            "specificity": 0.7758
+          }
+        },
+        "Sanchez-Acedo_2023": {
+          "n": 345,
+          "included": 20,
+          "confusion": {
+            "tp": 8,
+            "fp": 168,
+            "fn": 12,
+            "tn": 157
+          },
+          "recall": 0.4,
+          "precision": 0.0455,
+          "specificity": 0.4831,
+          "kept_share": 0.5101,
+          "failed": 0,
+          "uncertain": 170,
+          "uncertain_rate": 0.4928,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 57,
+              "fp": 119,
+              "fn": 56,
+              "tn": 113
+            },
+            "precision": 0.3239,
+            "specificity": 0.4871
+          }
+        },
+        "van_Ballegooijen_2024": {
+          "n": 400,
+          "included": 87,
+          "confusion": {
+            "tp": 75,
+            "fp": 124,
+            "fn": 12,
+            "tn": 189
+          },
+          "recall": 0.8621,
+          "precision": 0.3769,
+          "specificity": 0.6038,
+          "kept_share": 0.4975,
+          "failed": 0,
+          "uncertain": 131,
+          "uncertain_rate": 0.3275,
+          "precision_population_weighted": 0.0557,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 94,
+              "fp": 105,
+              "fn": 23,
+              "tn": 178
+            },
+            "precision": 0.4724,
+            "specificity": 0.629,
+            "precision_population_weighted": 0.2004
+          }
+        },
+        "van_Hoorn_2020": {
+          "n": 400,
+          "included": 15,
+          "confusion": {
+            "tp": 11,
+            "fp": 65,
+            "fn": 4,
+            "tn": 320
+          },
+          "recall": 0.7333,
+          "precision": 0.1447,
+          "specificity": 0.8312,
+          "kept_share": 0.19,
+          "failed": 0,
+          "uncertain": 70,
+          "uncertain_rate": 0.175,
+          "precision_population_weighted": 0.0541,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 17,
+              "fp": 59,
+              "fn": 52,
+              "tn": 272
+            },
+            "precision": 0.2237,
+            "specificity": 0.8218,
+            "precision_population_weighted": 0.1414
+          }
+        },
+        "Xu_2022": {
+          "n": 400,
+          "included": 21,
+          "confusion": {
+            "tp": 21,
+            "fp": 288,
+            "fn": 0,
+            "tn": 91
+          },
+          "recall": 1.0,
+          "precision": 0.068,
+          "specificity": 0.2401,
+          "kept_share": 0.7725,
+          "failed": 0,
+          "uncertain": 244,
+          "uncertain_rate": 0.61,
+          "precision_population_weighted": 0.0286,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 52,
+              "fp": 257,
+              "fn": 1,
+              "tn": 90
+            },
+            "precision": 0.1683,
+            "specificity": 0.2594,
+            "precision_population_weighted": 0.1332
+          }
+        }
+      },
+      "usage": {
+        "llm_calls": 2944,
+        "calls_with_reply": 2944,
+        "input_tokens": 3340102,
+        "output_tokens": 608950,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1134.5,
+        "mean_billed_output_tokens": 206.8,
+        "cost_usd": 0.410585,
+        "pricing_tiers": {
+          "standard": 2944
+        },
+        "latency_ms_p50": 1524.8,
+        "latency_ms_p95": 2081.9
+      },
+      "failures_by_kind": {},
+      "wall_seconds": 5.1
+    },
+    "few_shot@2": {
+      "prompt": "screen_few_shot/v2",
+      "macro": {
+        "recall": 0.6107,
+        "precision": 0.156,
+        "specificity": 0.6494,
+        "kept_share": 0.3749,
+        "uncertain_rate": 0.3072,
+        "failure_rate": 0.0003,
+        "worst_recall": {
+          "key": "Monschau_2025",
+          "recall": 0.1765
+        },
+        "precision_population_weighted": 0.0433,
+        "precision_vs_abstract_label": 0.2616,
+        "specificity_vs_abstract_label": 0.661,
+        "precision_vs_abstract_label_population_weighted": 0.1231,
+        "pooled_confusion": {
+          "tp": 168,
+          "fp": 896,
+          "fn": 104,
+          "tn": 1776
+        },
+        "failed_total": 1
+      },
+      "per_review": {
+        "Ali_2024": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 23,
+            "fp": 154,
+            "fn": 7,
+            "tn": 216
+          },
+          "recall": 0.7667,
+          "precision": 0.1299,
+          "specificity": 0.5838,
+          "kept_share": 0.4425,
+          "failed": 0,
+          "uncertain": 157,
+          "uncertain_rate": 0.3925,
+          "precision_population_weighted": 0.1023,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 39,
+              "fp": 138,
+              "fn": 11,
+              "tn": 212
+            },
+            "precision": 0.2203,
+            "specificity": 0.6057,
+            "precision_population_weighted": 0.1956
+          }
+        },
+        "Butink_2023": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 13,
+            "fp": 35,
+            "fn": 17,
+            "tn": 335
+          },
+          "recall": 0.4333,
+          "precision": 0.2708,
+          "specificity": 0.9054,
+          "kept_share": 0.12,
+          "failed": 0,
+          "uncertain": 34,
+          "uncertain_rate": 0.085,
+          "precision_population_weighted": 0.043,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 13,
+              "fp": 35,
+              "fn": 20,
+              "tn": 332
+            },
+            "precision": 0.2708,
+            "specificity": 0.9046,
+            "precision_population_weighted": 0.043
+          }
+        },
+        "Monschau_2025": {
+          "n": 400,
+          "included": 51,
+          "confusion": {
+            "tp": 9,
+            "fp": 56,
+            "fn": 42,
+            "tn": 293
+          },
+          "recall": 0.1765,
+          "precision": 0.1385,
+          "specificity": 0.8395,
+          "kept_share": 0.1625,
+          "failed": 0,
+          "uncertain": 54,
+          "uncertain_rate": 0.135,
+          "precision_population_weighted": 0.0076,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 12,
+              "fp": 53,
+              "fn": 42,
+              "tn": 293
+            },
+            "precision": 0.1846,
+            "specificity": 0.8468,
+            "precision_population_weighted": 0.0608
+          }
+        },
+        "Quevedo_2023": {
+          "n": 199,
+          "included": 18,
+          "confusion": {
+            "tp": 17,
+            "fp": 101,
+            "fn": 1,
+            "tn": 80
+          },
+          "recall": 0.9444,
+          "precision": 0.1441,
+          "specificity": 0.442,
+          "kept_share": 0.593,
+          "failed": 0,
+          "uncertain": 86,
+          "uncertain_rate": 0.4322,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 29,
+              "fp": 89,
+              "fn": 5,
+              "tn": 76
+            },
+            "precision": 0.2458,
+            "specificity": 0.4606
+          }
+        },
+        "Sanchez-Acedo_2023": {
+          "n": 345,
+          "included": 20,
+          "confusion": {
+            "tp": 8,
+            "fp": 95,
+            "fn": 12,
+            "tn": 230
+          },
+          "recall": 0.4,
+          "precision": 0.0777,
+          "specificity": 0.7077,
+          "kept_share": 0.2986,
+          "failed": 0,
+          "uncertain": 101,
+          "uncertain_rate": 0.2928,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 41,
+              "fp": 62,
+              "fn": 72,
+              "tn": 170
+            },
+            "precision": 0.3981,
+            "specificity": 0.7328
+          }
+        },
+        "van_Ballegooijen_2024": {
+          "n": 400,
+          "included": 87,
+          "confusion": {
+            "tp": 74,
+            "fp": 154,
+            "fn": 13,
+            "tn": 159
+          },
+          "recall": 0.8506,
+          "precision": 0.3246,
+          "specificity": 0.508,
+          "kept_share": 0.57,
+          "failed": 1,
+          "uncertain": 145,
+          "uncertain_rate": 0.3625,
+          "precision_population_weighted": 0.0448,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 93,
+              "fp": 135,
+              "fn": 24,
+              "tn": 148
+            },
+            "precision": 0.4079,
+            "specificity": 0.523,
+            "precision_population_weighted": 0.1626
+          }
+        },
+        "van_Hoorn_2020": {
+          "n": 400,
+          "included": 15,
+          "confusion": {
+            "tp": 9,
+            "fp": 83,
+            "fn": 6,
+            "tn": 302
+          },
+          "recall": 0.6,
+          "precision": 0.0978,
+          "specificity": 0.7844,
+          "kept_share": 0.23,
+          "failed": 0,
+          "uncertain": 90,
+          "uncertain_rate": 0.225,
+          "precision_population_weighted": 0.0354,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 19,
+              "fp": 73,
+              "fn": 50,
+              "tn": 258
+            },
+            "precision": 0.2065,
+            "specificity": 0.7795,
+            "precision_population_weighted": 0.1516
+          }
+        },
+        "Xu_2022": {
+          "n": 400,
+          "included": 21,
+          "confusion": {
+            "tp": 15,
+            "fp": 218,
+            "fn": 6,
+            "tn": 161
+          },
+          "recall": 0.7143,
+          "precision": 0.0644,
+          "specificity": 0.4248,
+          "kept_share": 0.5825,
+          "failed": 0,
+          "uncertain": 213,
+          "uncertain_rate": 0.5325,
+          "precision_population_weighted": 0.027,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 37,
+              "fp": 196,
+              "fn": 16,
+              "tn": 151
+            },
+            "precision": 0.1588,
+            "specificity": 0.4352,
+            "precision_population_weighted": 0.1252
+          }
+        }
+      },
+      "usage": {
+        "llm_calls": 2944,
+        "calls_with_reply": 2944,
+        "input_tokens": 7579462,
+        "output_tokens": 585106,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 2574.5,
+        "mean_billed_output_tokens": 198.7,
+        "cost_usd": 0.613016,
+        "pricing_tiers": {
+          "standard": 2944
+        },
+        "latency_ms_p50": 1491.6,
+        "latency_ms_p95": 2068.2
+      },
+      "failures_by_kind": {
+        "parse": 1
+      },
+      "wall_seconds": 5.1
+    },
+    "criteria@2": {
+      "prompt": "screen_criteria/v2",
+      "macro": {
+        "recall": 0.9316,
+        "precision": 0.094,
+        "specificity": 0.1014,
+        "kept_share": 0.9007,
+        "uncertain_rate": 0.8918,
+        "failure_rate": 0.0,
+        "worst_recall": {
+          "key": "Sanchez-Acedo_2023",
+          "recall": 0.85
+        },
+        "precision_population_weighted": 0.0238,
+        "precision_vs_abstract_label": 0.1829,
+        "specificity_vs_abstract_label": 0.1026,
+        "precision_vs_abstract_label_population_weighted": 0.0872,
+        "pooled_confusion": {
+          "tp": 258,
+          "fp": 2390,
+          "fn": 14,
+          "tn": 282
+        },
+        "failed_total": 0
+      },
+      "per_review": {
+        "Ali_2024": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 30,
+            "fp": 333,
+            "fn": 0,
+            "tn": 37
+          },
+          "recall": 1.0,
+          "precision": 0.0826,
+          "specificity": 0.1,
+          "kept_share": 0.9075,
+          "failed": 0,
+          "uncertain": 344,
+          "uncertain_rate": 0.86,
+          "precision_population_weighted": 0.0643,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 46,
+              "fp": 317,
+              "fn": 4,
+              "tn": 33
+            },
+            "precision": 0.1267,
+            "specificity": 0.0943,
+            "precision_population_weighted": 0.1093
+          }
+        },
+        "Butink_2023": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 28,
+            "fp": 351,
+            "fn": 2,
+            "tn": 19
+          },
+          "recall": 0.9333,
+          "precision": 0.0739,
+          "specificity": 0.0514,
+          "kept_share": 0.9475,
+          "failed": 0,
+          "uncertain": 379,
+          "uncertain_rate": 0.9475,
+          "precision_population_weighted": 0.0096,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 31,
+              "fp": 348,
+              "fn": 2,
+              "tn": 19
+            },
+            "precision": 0.0818,
+            "specificity": 0.0518,
+            "precision_population_weighted": 0.018
+          }
+        },
+        "Monschau_2025": {
+          "n": 400,
+          "included": 51,
+          "confusion": {
+            "tp": 50,
+            "fp": 327,
+            "fn": 1,
+            "tn": 22
+          },
+          "recall": 0.9804,
+          "precision": 0.1326,
+          "specificity": 0.063,
+          "kept_share": 0.9425,
+          "failed": 0,
+          "uncertain": 377,
+          "uncertain_rate": 0.9425,
+          "precision_population_weighted": 0.0072,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 53,
+              "fp": 324,
+              "fn": 1,
+              "tn": 22
+            },
+            "precision": 0.1406,
+            "specificity": 0.0636,
+            "precision_population_weighted": 0.0163
+          }
+        },
+        "Quevedo_2023": {
+          "n": 199,
+          "included": 18,
+          "confusion": {
+            "tp": 18,
+            "fp": 168,
+            "fn": 0,
+            "tn": 13
+          },
+          "recall": 1.0,
+          "precision": 0.0968,
+          "specificity": 0.0718,
+          "kept_share": 0.9347,
+          "failed": 0,
+          "uncertain": 183,
+          "uncertain_rate": 0.9196,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 34,
+              "fp": 152,
+              "fn": 0,
+              "tn": 13
+            },
+            "precision": 0.1828,
+            "specificity": 0.0788
+          }
+        },
+        "Sanchez-Acedo_2023": {
+          "n": 345,
+          "included": 20,
+          "confusion": {
+            "tp": 17,
+            "fp": 273,
+            "fn": 3,
+            "tn": 52
+          },
+          "recall": 0.85,
+          "precision": 0.0586,
+          "specificity": 0.16,
+          "kept_share": 0.8406,
+          "failed": 0,
+          "uncertain": 288,
+          "uncertain_rate": 0.8348,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 96,
+              "fp": 194,
+              "fn": 17,
+              "tn": 38
+            },
+            "precision": 0.331,
+            "specificity": 0.1638
+          }
+        },
+        "van_Ballegooijen_2024": {
+          "n": 400,
+          "included": 87,
+          "confusion": {
+            "tp": 84,
+            "fp": 308,
+            "fn": 3,
+            "tn": 5
+          },
+          "recall": 0.9655,
+          "precision": 0.2143,
+          "specificity": 0.016,
+          "kept_share": 0.98,
+          "failed": 0,
+          "uncertain": 392,
+          "uncertain_rate": 0.98,
+          "precision_population_weighted": 0.0259,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 114,
+              "fp": 278,
+              "fn": 3,
+              "tn": 5
+            },
+            "precision": 0.2908,
+            "specificity": 0.0177,
+            "precision_population_weighted": 0.1208
+          }
+        },
+        "van_Hoorn_2020": {
+          "n": 400,
+          "included": 15,
+          "confusion": {
+            "tp": 13,
+            "fp": 276,
+            "fn": 2,
+            "tn": 109
+          },
+          "recall": 0.8667,
+          "precision": 0.045,
+          "specificity": 0.2831,
+          "kept_share": 0.7225,
+          "failed": 0,
+          "uncertain": 289,
+          "uncertain_rate": 0.7225,
+          "precision_population_weighted": 0.0157,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 53,
+              "fp": 236,
+              "fn": 16,
+              "tn": 95
+            },
+            "precision": 0.1834,
+            "specificity": 0.287,
+            "precision_population_weighted": 0.1583
+          }
+        },
+        "Xu_2022": {
+          "n": 400,
+          "included": 21,
+          "confusion": {
+            "tp": 18,
+            "fp": 354,
+            "fn": 3,
+            "tn": 25
+          },
+          "recall": 0.8571,
+          "precision": 0.0484,
+          "specificity": 0.066,
+          "kept_share": 0.93,
+          "failed": 0,
+          "uncertain": 371,
+          "uncertain_rate": 0.9275,
+          "precision_population_weighted": 0.0201,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 47,
+              "fp": 325,
+              "fn": 6,
+              "tn": 22
+            },
+            "precision": 0.1263,
+            "specificity": 0.0634,
+            "precision_population_weighted": 0.1004
+          }
+        }
+      },
+      "usage": {
+        "llm_calls": 2944,
+        "calls_with_reply": 2944,
+        "input_tokens": 3125190,
+        "output_tokens": 552199,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1061.5,
+        "mean_billed_output_tokens": 187.6,
+        "cost_usd": 0.377139,
+        "pricing_tiers": {
+          "standard": 2944
+        },
+        "latency_ms_p50": 1494.6,
+        "latency_ms_p95": 2270.6
+      },
+      "failures_by_kind": {},
+      "wall_seconds": 5.0
+    },
+    "criteria@3": {
+      "prompt": "screen_criteria/v3",
+      "macro": {
+        "recall": 0.6732,
+        "precision": 0.1344,
+        "specificity": 0.547,
+        "kept_share": 0.4756,
+        "uncertain_rate": 0.2425,
+        "failure_rate": 0.0009,
+        "worst_recall": {
+          "key": "Xu_2022",
+          "recall": 0.3333
+        },
+        "precision_population_weighted": 0.0382,
+        "precision_vs_abstract_label": 0.242,
+        "specificity_vs_abstract_label": 0.5585,
+        "precision_vs_abstract_label_population_weighted": 0.1314,
+        "pooled_confusion": {
+          "tp": 205,
+          "fp": 1131,
+          "fn": 67,
+          "tn": 1541
+        },
+        "failed_total": 2
+      },
+      "per_review": {
+        "Ali_2024": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 28,
+            "fp": 198,
+            "fn": 2,
+            "tn": 172
+          },
+          "recall": 0.9333,
+          "precision": 0.1239,
+          "specificity": 0.4649,
+          "kept_share": 0.565,
+          "failed": 1,
+          "uncertain": 31,
+          "uncertain_rate": 0.0775,
+          "precision_population_weighted": 0.0974,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 46,
+              "fp": 180,
+              "fn": 4,
+              "tn": 170
+            },
+            "precision": 0.2035,
+            "specificity": 0.4857,
+            "precision_population_weighted": 0.1794
+          }
+        },
+        "Butink_2023": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 14,
+            "fp": 69,
+            "fn": 16,
+            "tn": 301
+          },
+          "recall": 0.4667,
+          "precision": 0.1687,
+          "specificity": 0.8135,
+          "kept_share": 0.2075,
+          "failed": 0,
+          "uncertain": 36,
+          "uncertain_rate": 0.09,
+          "precision_population_weighted": 0.0239,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 17,
+              "fp": 66,
+              "fn": 16,
+              "tn": 301
+            },
+            "precision": 0.2048,
+            "specificity": 0.8202,
+            "precision_population_weighted": 0.0664
+          }
+        },
+        "Monschau_2025": {
+          "n": 400,
+          "included": 51,
+          "confusion": {
+            "tp": 39,
+            "fp": 199,
+            "fn": 12,
+            "tn": 150
+          },
+          "recall": 0.7647,
+          "precision": 0.1639,
+          "specificity": 0.4298,
+          "kept_share": 0.595,
+          "failed": 0,
+          "uncertain": 238,
+          "uncertain_rate": 0.595,
+          "precision_population_weighted": 0.0092,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 40,
+              "fp": 198,
+              "fn": 14,
+              "tn": 148
+            },
+            "precision": 0.1681,
+            "specificity": 0.4277,
+            "precision_population_weighted": 0.0142
+          }
+        },
+        "Quevedo_2023": {
+          "n": 199,
+          "included": 18,
+          "confusion": {
+            "tp": 18,
+            "fp": 142,
+            "fn": 0,
+            "tn": 39
+          },
+          "recall": 1.0,
+          "precision": 0.1125,
+          "specificity": 0.2155,
+          "kept_share": 0.804,
+          "failed": 1,
+          "uncertain": 22,
+          "uncertain_rate": 0.1106,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 34,
+              "fp": 126,
+              "fn": 0,
+              "tn": 39
+            },
+            "precision": 0.2125,
+            "specificity": 0.2364
+          }
+        },
+        "Sanchez-Acedo_2023": {
+          "n": 345,
+          "included": 20,
+          "confusion": {
+            "tp": 8,
+            "fp": 145,
+            "fn": 12,
+            "tn": 180
+          },
+          "recall": 0.4,
+          "precision": 0.0523,
+          "specificity": 0.5538,
+          "kept_share": 0.4435,
+          "failed": 0,
+          "uncertain": 55,
+          "uncertain_rate": 0.1594,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 48,
+              "fp": 105,
+              "fn": 65,
+              "tn": 127
+            },
+            "precision": 0.3137,
+            "specificity": 0.5474
+          }
+        },
+        "van_Ballegooijen_2024": {
+          "n": 400,
+          "included": 87,
+          "confusion": {
+            "tp": 83,
+            "fp": 193,
+            "fn": 4,
+            "tn": 120
+          },
+          "recall": 0.954,
+          "precision": 0.3007,
+          "specificity": 0.3834,
+          "kept_share": 0.69,
+          "failed": 0,
+          "uncertain": 253,
+          "uncertain_rate": 0.6325,
+          "precision_population_weighted": 0.0403,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 109,
+              "fp": 167,
+              "fn": 8,
+              "tn": 116
+            },
+            "precision": 0.3949,
+            "specificity": 0.4099,
+            "precision_population_weighted": 0.1696
+          }
+        },
+        "van_Hoorn_2020": {
+          "n": 400,
+          "included": 15,
+          "confusion": {
+            "tp": 8,
+            "fp": 81,
+            "fn": 7,
+            "tn": 304
+          },
+          "recall": 0.5333,
+          "precision": 0.0899,
+          "specificity": 0.7896,
+          "kept_share": 0.2225,
+          "failed": 0,
+          "uncertain": 88,
+          "uncertain_rate": 0.22,
+          "precision_population_weighted": 0.0323,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 19,
+              "fp": 70,
+              "fn": 50,
+              "tn": 261
+            },
+            "precision": 0.2135,
+            "specificity": 0.7885,
+            "precision_population_weighted": 0.1637
+          }
+        },
+        "Xu_2022": {
+          "n": 400,
+          "included": 21,
+          "confusion": {
+            "tp": 7,
+            "fp": 104,
+            "fn": 14,
+            "tn": 275
+          },
+          "recall": 0.3333,
+          "precision": 0.0631,
+          "specificity": 0.7256,
+          "kept_share": 0.2775,
+          "failed": 0,
+          "uncertain": 22,
+          "uncertain_rate": 0.055,
+          "precision_population_weighted": 0.0264,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 25,
+              "fp": 86,
+              "fn": 28,
+              "tn": 261
+            },
+            "precision": 0.2252,
+            "specificity": 0.7522,
+            "precision_population_weighted": 0.1949
+          }
+        }
+      },
+      "usage": {
+        "llm_calls": 2944,
+        "calls_with_reply": 2943,
+        "input_tokens": 3300856,
+        "output_tokens": 731039,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1121.6,
+        "mean_billed_output_tokens": 248.4,
+        "cost_usd": 0.457458,
+        "pricing_tiers": {
+          "standard": 2943
+        },
+        "latency_ms_p50": 1730.5,
+        "latency_ms_p95": 2941.3
+      },
+      "failures_by_kind": {
+        "parse": 1,
+        "api": 1
+      },
+      "wall_seconds": 7.0
+    },
+    "zero_shot@3": {
+      "prompt": "screen_zero_shot/v3",
+      "macro": {
+        "recall": 0.6984,
+        "precision": 0.2259,
+        "specificity": 0.7166,
+        "kept_share": 0.3246,
+        "uncertain_rate": 0.1642,
+        "failure_rate": 0.0004,
+        "worst_recall": {
+          "key": "Monschau_2025",
+          "recall": 0.3922
+        },
+        "precision_population_weighted": 0.0639,
+        "precision_vs_abstract_label": 0.337,
+        "specificity_vs_abstract_label": 0.7308,
+        "precision_vs_abstract_label_population_weighted": 0.1508,
+        "pooled_confusion": {
+          "tp": 196,
+          "fp": 768,
+          "fn": 76,
+          "tn": 1904
+        },
+        "failed_total": 1
+      },
+      "per_review": {
+        "Ali_2024": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 26,
+            "fp": 127,
+            "fn": 4,
+            "tn": 243
+          },
+          "recall": 0.8667,
+          "precision": 0.1699,
+          "specificity": 0.6568,
+          "kept_share": 0.3825,
+          "failed": 0,
+          "uncertain": 73,
+          "uncertain_rate": 0.1825,
+          "precision_population_weighted": 0.1351,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 41,
+              "fp": 112,
+              "fn": 9,
+              "tn": 238
+            },
+            "precision": 0.268,
+            "specificity": 0.68,
+            "precision_population_weighted": 0.2372
+          }
+        },
+        "Butink_2023": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 13,
+            "fp": 22,
+            "fn": 17,
+            "tn": 348
+          },
+          "recall": 0.4333,
+          "precision": 0.3714,
+          "specificity": 0.9405,
+          "kept_share": 0.0875,
+          "failed": 0,
+          "uncertain": 16,
+          "uncertain_rate": 0.04,
+          "precision_population_weighted": 0.0667,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 15,
+              "fp": 20,
+              "fn": 18,
+              "tn": 347
+            },
+            "precision": 0.4286,
+            "specificity": 0.9455,
+            "precision_population_weighted": 0.1515
+          }
+        },
+        "Monschau_2025": {
+          "n": 400,
+          "included": 51,
+          "confusion": {
+            "tp": 20,
+            "fp": 91,
+            "fn": 31,
+            "tn": 258
+          },
+          "recall": 0.3922,
+          "precision": 0.1802,
+          "specificity": 0.7393,
+          "kept_share": 0.2775,
+          "failed": 0,
+          "uncertain": 45,
+          "uncertain_rate": 0.1125,
+          "precision_population_weighted": 0.0104,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 20,
+              "fp": 91,
+              "fn": 34,
+              "tn": 255
+            },
+            "precision": 0.1802,
+            "specificity": 0.737,
+            "precision_population_weighted": 0.0104
+          }
+        },
+        "Quevedo_2023": {
+          "n": 199,
+          "included": 18,
+          "confusion": {
+            "tp": 18,
+            "fp": 41,
+            "fn": 0,
+            "tn": 140
+          },
+          "recall": 1.0,
+          "precision": 0.3051,
+          "specificity": 0.7735,
+          "kept_share": 0.2965,
+          "failed": 0,
+          "uncertain": 21,
+          "uncertain_rate": 0.1055,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 30,
+              "fp": 29,
+              "fn": 4,
+              "tn": 136
+            },
+            "precision": 0.5085,
+            "specificity": 0.8242
+          }
+        },
+        "Sanchez-Acedo_2023": {
+          "n": 345,
+          "included": 20,
+          "confusion": {
+            "tp": 8,
+            "fp": 87,
+            "fn": 12,
+            "tn": 238
+          },
+          "recall": 0.4,
+          "precision": 0.0842,
+          "specificity": 0.7323,
+          "kept_share": 0.2754,
+          "failed": 1,
+          "uncertain": 76,
+          "uncertain_rate": 0.2203,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 33,
+              "fp": 62,
+              "fn": 80,
+              "tn": 170
+            },
+            "precision": 0.3474,
+            "specificity": 0.7328
+          }
+        },
+        "van_Ballegooijen_2024": {
+          "n": 400,
+          "included": 87,
+          "confusion": {
+            "tp": 82,
+            "fp": 101,
+            "fn": 5,
+            "tn": 212
+          },
+          "recall": 0.9425,
+          "precision": 0.4481,
+          "specificity": 0.6773,
+          "kept_share": 0.4575,
+          "failed": 0,
+          "uncertain": 101,
+          "uncertain_rate": 0.2525,
+          "precision_population_weighted": 0.0734,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 96,
+              "fp": 87,
+              "fn": 21,
+              "tn": 196
+            },
+            "precision": 0.5246,
+            "specificity": 0.6926,
+            "precision_population_weighted": 0.2018
+          }
+        },
+        "van_Hoorn_2020": {
+          "n": 400,
+          "included": 15,
+          "confusion": {
+            "tp": 9,
+            "fp": 42,
+            "fn": 6,
+            "tn": 343
+          },
+          "recall": 0.6,
+          "precision": 0.1765,
+          "specificity": 0.8909,
+          "kept_share": 0.1275,
+          "failed": 0,
+          "uncertain": 32,
+          "uncertain_rate": 0.08,
+          "precision_population_weighted": 0.0675,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 13,
+              "fp": 38,
+              "fn": 56,
+              "tn": 293
+            },
+            "precision": 0.2549,
+            "specificity": 0.8852,
+            "precision_population_weighted": 0.1563
+          }
+        },
+        "Xu_2022": {
+          "n": 400,
+          "included": 21,
+          "confusion": {
+            "tp": 20,
+            "fp": 257,
+            "fn": 1,
+            "tn": 122
+          },
+          "recall": 0.9524,
+          "precision": 0.0722,
+          "specificity": 0.3219,
+          "kept_share": 0.6925,
+          "failed": 0,
+          "uncertain": 128,
+          "uncertain_rate": 0.32,
+          "precision_population_weighted": 0.0305,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 51,
+              "fp": 226,
+              "fn": 2,
+              "tn": 121
+            },
+            "precision": 0.1841,
+            "specificity": 0.3487,
+            "precision_population_weighted": 0.1474
+          }
+        }
+      },
+      "usage": {
+        "llm_calls": 2944,
+        "calls_with_reply": 2944,
+        "input_tokens": 3543238,
+        "output_tokens": 590488,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1203.5,
+        "mean_billed_output_tokens": 200.6,
+        "cost_usd": 0.413357,
+        "pricing_tiers": {
+          "standard": 2944
+        },
+        "latency_ms_p50": 1559.2,
+        "latency_ms_p95": 2654.5
+      },
+      "failures_by_kind": {
+        "parse": 1
+      },
+      "wall_seconds": 5.7
+    },
+    "criteria@4": {
+      "prompt": "screen_criteria/v4",
+      "macro": {
+        "recall": 0.9141,
+        "precision": 0.101,
+        "specificity": 0.2023,
+        "kept_share": 0.8044,
+        "uncertain_rate": 0.7632,
+        "failure_rate": 0.0279,
+        "worst_recall": {
+          "key": "Xu_2022",
+          "recall": 0.7619
+        },
+        "precision_population_weighted": 0.0264,
+        "precision_vs_abstract_label": 0.1942,
+        "specificity_vs_abstract_label": 0.2076,
+        "precision_vs_abstract_label_population_weighted": 0.0957,
+        "pooled_confusion": {
+          "tp": 253,
+          "fp": 2094,
+          "fn": 19,
+          "tn": 578
+        },
+        "failed_total": 83
+      },
+      "per_review": {
+        "Ali_2024": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 30,
+            "fp": 320,
+            "fn": 0,
+            "tn": 50
+          },
+          "recall": 1.0,
+          "precision": 0.0857,
+          "specificity": 0.1351,
+          "kept_share": 0.875,
+          "failed": 0,
+          "uncertain": 339,
+          "uncertain_rate": 0.8475,
+          "precision_population_weighted": 0.0667,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 49,
+              "fp": 301,
+              "fn": 1,
+              "tn": 49
+            },
+            "precision": 0.14,
+            "specificity": 0.14,
+            "precision_population_weighted": 0.1222
+          }
+        },
+        "Butink_2023": {
+          "n": 400,
+          "included": 30,
+          "confusion": {
+            "tp": 28,
+            "fp": 329,
+            "fn": 2,
+            "tn": 41
+          },
+          "recall": 0.9333,
+          "precision": 0.0784,
+          "specificity": 0.1108,
+          "kept_share": 0.8925,
+          "failed": 5,
+          "uncertain": 351,
+          "uncertain_rate": 0.8775,
+          "precision_population_weighted": 0.0102,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 31,
+              "fp": 326,
+              "fn": 2,
+              "tn": 41
+            },
+            "precision": 0.0868,
+            "specificity": 0.1117,
+            "precision_population_weighted": 0.0192
+          }
+        },
+        "Monschau_2025": {
+          "n": 400,
+          "included": 51,
+          "confusion": {
+            "tp": 46,
+            "fp": 310,
+            "fn": 5,
+            "tn": 39
+          },
+          "recall": 0.902,
+          "precision": 0.1292,
+          "specificity": 0.1117,
+          "kept_share": 0.89,
+          "failed": 29,
+          "uncertain": 327,
+          "uncertain_rate": 0.8175,
+          "precision_population_weighted": 0.007,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 49,
+              "fp": 307,
+              "fn": 5,
+              "tn": 39
+            },
+            "precision": 0.1376,
+            "specificity": 0.1127,
+            "precision_population_weighted": 0.0166
+          }
+        },
+        "Quevedo_2023": {
+          "n": 199,
+          "included": 18,
+          "confusion": {
+            "tp": 18,
+            "fp": 166,
+            "fn": 0,
+            "tn": 15
+          },
+          "recall": 1.0,
+          "precision": 0.0978,
+          "specificity": 0.0829,
+          "kept_share": 0.9246,
+          "failed": 5,
+          "uncertain": 167,
+          "uncertain_rate": 0.8392,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 34,
+              "fp": 150,
+              "fn": 0,
+              "tn": 15
+            },
+            "precision": 0.1848,
+            "specificity": 0.0909
+          }
+        },
+        "Sanchez-Acedo_2023": {
+          "n": 345,
+          "included": 20,
+          "confusion": {
+            "tp": 19,
+            "fp": 240,
+            "fn": 1,
+            "tn": 85
+          },
+          "recall": 0.95,
+          "precision": 0.0734,
+          "specificity": 0.2615,
+          "kept_share": 0.7507,
+          "failed": 8,
+          "uncertain": 248,
+          "uncertain_rate": 0.7188,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 90,
+              "fp": 169,
+              "fn": 23,
+              "tn": 63
+            },
+            "precision": 0.3475,
+            "specificity": 0.2716
+          }
+        },
+        "van_Ballegooijen_2024": {
+          "n": 400,
+          "included": 87,
+          "confusion": {
+            "tp": 84,
+            "fp": 300,
+            "fn": 3,
+            "tn": 13
+          },
+          "recall": 0.9655,
+          "precision": 0.2188,
+          "specificity": 0.0415,
+          "kept_share": 0.96,
+          "failed": 6,
+          "uncertain": 378,
+          "uncertain_rate": 0.945,
+          "precision_population_weighted": 0.0266,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 113,
+              "fp": 271,
+              "fn": 4,
+              "tn": 12
+            },
+            "precision": 0.2943,
+            "specificity": 0.0424,
+            "precision_population_weighted": 0.1207
+          }
+        },
+        "van_Hoorn_2020": {
+          "n": 400,
+          "included": 15,
+          "confusion": {
+            "tp": 12,
+            "fp": 166,
+            "fn": 3,
+            "tn": 219
+          },
+          "recall": 0.8,
+          "precision": 0.0674,
+          "specificity": 0.5688,
+          "kept_share": 0.445,
+          "failed": 15,
+          "uncertain": 163,
+          "uncertain_rate": 0.4075,
+          "precision_population_weighted": 0.0239,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 39,
+              "fp": 139,
+              "fn": 30,
+              "tn": 192
+            },
+            "precision": 0.2191,
+            "specificity": 0.5801,
+            "precision_population_weighted": 0.1826
+          }
+        },
+        "Xu_2022": {
+          "n": 400,
+          "included": 21,
+          "confusion": {
+            "tp": 16,
+            "fp": 263,
+            "fn": 5,
+            "tn": 116
+          },
+          "recall": 0.7619,
+          "precision": 0.0573,
+          "specificity": 0.3061,
+          "kept_share": 0.6975,
+          "failed": 15,
+          "uncertain": 261,
+          "uncertain_rate": 0.6525,
+          "precision_population_weighted": 0.024,
+          "vs_abstract_label": {
+            "confusion": {
+              "tp": 40,
+              "fp": 239,
+              "fn": 13,
+              "tn": 108
+            },
+            "precision": 0.1434,
+            "specificity": 0.3112,
+            "precision_population_weighted": 0.113
+          }
+        }
+      },
+      "usage": {
+        "llm_calls": 2944,
+        "calls_with_reply": 2863,
+        "input_tokens": 3200955,
+        "output_tokens": 598446,
+        "thinking_tokens": 0,
+        "mean_input_tokens": 1118.0,
+        "mean_billed_output_tokens": 209.0,
+        "cost_usd": 0.399426,
+        "pricing_tiers": {
+          "standard": 2863
+        },
+        "latency_ms_p50": 1532.7,
+        "latency_ms_p95": 2635.2
+      },
+      "failures_by_kind": {
+        "api": 81,
+        "parse": 2
+      },
+      "wall_seconds": 319.1
+    }
+  }
+}

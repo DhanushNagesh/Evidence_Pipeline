@@ -1,0 +1,68 @@
+review_key: Oliveira_2021
+review_doi: 10.3389/fpsyg.2021.677217
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: present an empirical study (with quasi-experimental or experimental designs) on the efficacy of
+    a SEL intervention for in-service preK-12 teachers in their personal and/or occupational outcomes
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: report sufficient information to calculate the effect sizes of the interventions' impacts
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: full-text version was available
+  abstract_decidable: false
+  role: required
+- id: I4
+  kind: inclusion
+  text: published in Psychology or Educational peer-reviewed journals
+  abstract_decidable: false
+  role: required
+- id: I5
+  kind: inclusion
+  text: published after 1995
+  abstract_decidable: false
+  role: required
+- id: E1
+  kind: exclusion
+  text: targeting university and/or pre-service teachers
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: did not assess impacts on teacher-level variables
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: published in non-peer reviewed journals and gray literature
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  I3: full_text_availability
+  I4: peer_review
+  I5: publication_date
+  E3: peer_review
+source_overlap:
+  I1: 1.0
+  I2: 0.917
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  E1: 1.0
+  E2: 0.875
+  E3: 1.0
+source_text: In order to address our research questions with quality and consistency, the studies were
+  required to present an empirical study (with quasi-experimental or experimental designs) on the efficacy
+  of a SEL intervention for in-service preK-12 teachers in their personal and / or occupational outcomes.
+  Thus, papers targeting university and / or pre-service teachers and those that did not access impacts
+  on teacher-level variables were excluded. For the meta-analysis procedures to be possible, studies were
+  only considered when sufficient information was reported to calculate the effect sizes of the interventions'
+  impacts. Additionally, studies were included whenever the full-text version was available and published
+  in Psychology or Educational peer-reviewed journals, after 1995, thus excluding papers published in
+  non-peer reviewed journals and gray literature. No language constraints were applied.

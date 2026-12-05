@@ -1,0 +1,158 @@
+review_key: Dolinska_2022
+review_doi: 10.1016/j.xfnr.2022.12.001
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: English-language articles
+  abstract_decidable: false
+  role: required
+- id: I2
+  kind: inclusion
+  text: Noninvasive biomarkers of any kind
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: Primary research articles
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: Adult females
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Human studies with more than 10 participants
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Patients with endometriosis
+  abstract_decidable: true
+  role: required
+- id: I7
+  kind: inclusion
+  text: Studies with a description of the methodology used for the measurement of changes in blood/urine
+    composition
+  abstract_decidable: true
+  role: required
+- id: E1
+  kind: exclusion
+  text: Studies of less than 10 participants
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Studies not directly associated with blood biomarkers for endometriosis
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: Studies that involved animal models/cell lines
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: Pediatrics, pubescent females and males
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: Unrelated gynecological diseases
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: Biomarkers retrieved invasively
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Gynecological malignancies included in the control group
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: Only 1 type of endometriosis considered
+  abstract_decidable: true
+  role: required
+- id: E9
+  kind: exclusion
+  text: Different grading system than that of the ASRM or rAFS
+  abstract_decidable: true
+  role: required
+- id: E10
+  kind: exclusion
+  text: Lack of laparoscopy in the control group
+  abstract_decidable: true
+  role: required
+- id: E11
+  kind: exclusion
+  text: Blood biomarkers only where most cases (>80%) were diagnosed with stage I-II OR stage III–IV endometriosis
+    in accordance with the ASRM or rAFS grading system OR lack of stage specification
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  I1: language
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 0.969
+source_text: 'Inclusion criteria
+
+  English-language articles
+
+  Noninvasive biomarkers of any kind
+
+  Primary research articles
+
+  Adult females
+
+  Human studies with more than 10 participants
+
+  Patients with endometriosis
+
+  Studies with a description of the methodology used for the measurement of changes in blood/urine composition
+
+
+  Exclusion criteria
+
+  Studies of less than 10 participants
+
+  Studies not directly associated with blood biomarkers for endometriosis
+
+  Studies that involved animal models/cell lines
+
+  Pediatrics, pubescent females and males
+
+  Unrelated gynecological diseases
+
+  Biomarkers retrieved invasively
+
+  Gynecological malignancies included in the control group
+
+  Only 1 type of endometriosis considered
+
+  Different grading system than that of the ASRM or rAFS
+
+  Lack of laparoscopy in the control group
+
+  Blood biomarkers only: most cases (>80%) were diagnosed with stage I-II OR stage III–IV endometriosis
+  in accordance with the ASRM or rAFS grading system OR lack of stage specification'

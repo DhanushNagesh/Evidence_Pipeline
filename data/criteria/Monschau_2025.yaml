@@ -1,0 +1,114 @@
+review_key: Monschau_2025
+review_doi: 10.31234/osf.io/zg3sw_v1
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: systematic reviews
+  abstract_decidable: true
+  role: any_of_1
+- id: I2
+  kind: inclusion
+  text: literature reviews
+  abstract_decidable: true
+  role: any_of_1
+- id: I3
+  kind: inclusion
+  text: meta-analytical publications
+  abstract_decidable: true
+  role: any_of_1
+- id: I4
+  kind: inclusion
+  text: publications synthesize pre-existing primary research
+  abstract_decidable: true
+  role: required
+- id: I5
+  kind: inclusion
+  text: Contains patient-generated health data (PGHD)
+  abstract_decidable: true
+  role: required
+- id: I6
+  kind: inclusion
+  text: Examples include but are not limited to self-report, sleep trackers, fitness trackers, continuous
+    glucose monitors, and RFID-enabled implants
+  abstract_decidable: true
+  role: note
+- id: I7
+  kind: inclusion
+  text: These data are commonly categorized as patient-reported experience measures (PREMs), patient-reported
+    outcome measures (PROMs) and patient preference information (PPI)
+  abstract_decidable: true
+  role: note
+- id: I8
+  kind: inclusion
+  text: studies examining adult human subjects (≥16 years old)
+  abstract_decidable: true
+  role: required
+- id: I9
+  kind: inclusion
+  text: reviews and overviews where ≥80% of participants are adults (≥16 years old)
+  abstract_decidable: true
+  role: required
+- id: I10
+  kind: inclusion
+  text: Studies examining chronic physical conditions
+  abstract_decidable: true
+  role: any_of_2
+- id: I11
+  kind: inclusion
+  text: Studies examining acute physical conditions
+  abstract_decidable: true
+  role: any_of_2
+- id: I12
+  kind: inclusion
+  text: Study analyzes PGHD in relation to any kind of treatment or medical recommendation
+  abstract_decidable: true
+  role: required
+- id: I13
+  kind: inclusion
+  text: Treatment includes medication taking, attending follow-up appointments, implementing lifestyle
+    changes, and using medical devices
+  abstract_decidable: true
+  role: note
+- id: E1
+  kind: exclusion
+  text: PGHD are not created by and captured from patients outside of clinical settings
+  abstract_decidable: true
+  role: required
+not_decidable_because: {}
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  I5: 1.0
+  I6: 1.0
+  I7: 1.0
+  I8: 1.0
+  I9: 1.0
+  I10: 1.0
+  I11: 1.0
+  I12: 0.923
+  I13: 1.0
+  E1: 1.0
+source_text: '1. Study Type Eligible are systematic reviews, literature reviews or meta-analytical publications.
+  Importantly, relevant publications synthesize pre-existing primary research.
+
+  2. Content Contains patient-generated health data (PGHD). PGHD are created by and captured from patients
+  outside of clinical settings. Examples include but are not limited to self-report, sleep trackers, fitness
+  trackers, continuous glucose monitors, and RFID-enabled implants. These data are commonly categorized
+  as: Patient-reported experience measures (PREMs), patient-reported outcome measures (PROMs) and patient
+  preference information (PPI).
+
+  3.Population Included are studies examining adult human subjects (    16 years old). Only those reviews
+  and ≥overviews where 80% of participants are adults ≥ should be included.
+
+  4.Condition Type Studies examining both chronic and acute physical conditions are eligible.
+
+  5.Treatment Study analyzes PGHD to any kind of treatment or medical recommendation.This includes not
+  only medication taking, but also other health behaviors such as attending follow-up appointments,implementing
+  lifestyle changes (e.g., avoiding certain foods,engaging in specific exercise) and using medical devices,
+  among others'
+hand_edits:
+- 'I10, I11: role required -> any_of_2 (the review makes chronic and acute conditions both
+  eligible, so they are alternatives). Edited by hand after the dev spot-check, 2026-12-03.'

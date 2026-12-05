@@ -1,0 +1,201 @@
+review_key: Chakraborty_2023
+review_doi: 10.1007/s10270-023-01117-1
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: E1
+  kind: exclusion
+  text: It is clear from the title that modelling/diagrams are not a contribution
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: The conference/journal is from a different field of science
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: The paper is not peer reviewed
+  abstract_decidable: false
+  role: required
+- id: E4
+  kind: exclusion
+  text: The paper discusses properties of modelling languages or compares languages
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: The paper has a prose title, or clearly points into a different direction than investigated in
+    our review
+  abstract_decidable: true
+  role: required
+- id: E6
+  kind: exclusion
+  text: The paper is about descriptive models of a scientific or real-life concept, as opposed to a system.
+    For instance, process improvement models such as CMMI, or models of course curricula
+  abstract_decidable: true
+  role: required
+- id: E7
+  kind: exclusion
+  text: Modelling in a different domain of computer science, e.g. database models, machine learning models,
+    or neural network models
+  abstract_decidable: true
+  role: required
+- id: E8
+  kind: exclusion
+  text: Extended abstracts for tool demos or posters
+  abstract_decidable: false
+  role: required
+- id: E9
+  kind: exclusion
+  text: Meta studies such as literature reviews, or comparative studies such as controlled experiments
+  abstract_decidable: true
+  role: required
+- id: E10
+  kind: exclusion
+  text: Creation of models is not clearly mentioned in the abstract
+  abstract_decidable: true
+  role: required
+- id: E11
+  kind: exclusion
+  text: It is clear from the abstract that the paper focuses on language design/meta modelling
+  abstract_decidable: true
+  role: required
+- id: E12
+  kind: exclusion
+  text: It is clear from the abstract that the paper focuses on model transformations
+  abstract_decidable: true
+  role: required
+- id: E13
+  kind: exclusion
+  text: It is clear from the abstract that the paper focuses on secondary studies such as SLRs
+  abstract_decidable: true
+  role: required
+- id: E14
+  kind: exclusion
+  text: It is clear from the abstract that the paper focuses on controlled experiments or other comparative
+    studies
+  abstract_decidable: true
+  role: required
+- id: E15
+  kind: exclusion
+  text: It is clear from the abstract that the paper focuses on descriptive models of a scientific or
+    real-life concept, as opposed to a software system
+  abstract_decidable: true
+  role: required
+- id: E16
+  kind: exclusion
+  text: It is clear from the abstract that the paper focuses on architectural styles or design patterns
+  abstract_decidable: true
+  role: required
+- id: E17
+  kind: exclusion
+  text: It is clear from the abstract that the paper focuses on AI-based modelling guidance
+  abstract_decidable: true
+  role: required
+not_decidable_because:
+  E3: peer_review
+  E8: peer_review
+source_overlap:
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+  E6: 1.0
+  E7: 1.0
+  E8: 1.0
+  E9: 1.0
+  E10: 1.0
+  E11: 1.0
+  E12: 1.0
+  E13: 1.0
+  E14: 1.0
+  E15: 1.0
+  E16: 1.0
+  E17: 1.0
+source_text: 'It is clear from the title that modelling/diagrams are not a contribution.
+
+
+  2.
+
+  The conference/journal is from a different field of science.
+
+
+  3.
+
+  The paper is not peer reviewed.
+
+
+  4.
+
+  The paper discusses properties of modelling languages or compares languages.
+
+
+  5.
+
+  The paper has a prose title, or clearly points into a different direction than investigated in our review.
+
+
+  6.
+
+  The paper is about descriptive models of a scientific or real-life concept, as opposed to a system.
+  For instance, process improvement models such as CMMI, or models of course curricula.
+
+
+  7.
+
+  Modelling in a different domain of computer science, e.g. database models, machine learning models,
+  or neural network models.
+
+
+  8.
+
+  Extended abstracts for tool demos or posters.
+
+
+  9.
+
+  Meta studies such as literature reviews, or comparative studies such as controlled experiments.
+
+  Creation of models is not clearly mentioned in the abstract.
+
+
+  2.
+
+  It is clear from the abstract that the paper focuses on any of the following.
+
+
+  (a)
+
+  Language design/meta modelling
+
+
+  (b)
+
+  Model transformations
+
+
+  (c)
+
+  Secondary studies such as SLRs
+
+
+  (d)
+
+  Controlled experiments or other comparative studies
+
+
+  (e)
+
+  Descriptive models of a scientific or real-life concept, as opposed to a software system
+
+
+  (f)
+
+  Architectural styles or design patterns
+
+
+  (g)
+
+  AI-based modelling guidance'
+hand_edits: []

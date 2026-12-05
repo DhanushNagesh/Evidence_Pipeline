@@ -1,0 +1,72 @@
+review_key: Williamson_2023
+review_doi: 10.1007/s11160-022-09751-6
+produced_by: gpt-5-mini via criteria_parse/v3
+criteria:
+- id: I1
+  kind: inclusion
+  text: Eel species were the primary or secondary model species
+  abstract_decidable: true
+  role: required
+- id: I2
+  kind: inclusion
+  text: The study was undertaken in a lentic system
+  abstract_decidable: true
+  role: required
+- id: I3
+  kind: inclusion
+  text: The study was not ex situ
+  abstract_decidable: true
+  role: required
+- id: I4
+  kind: inclusion
+  text: The article was in English
+  abstract_decidable: false
+  role: required
+- id: E1
+  kind: exclusion
+  text: Titles did not contain one of the terms ‘eel’, ‘fish’, ‘movement’, ‘telemetry’, ‘environmental’
+    or ‘ecology’ (or correlates of these terms)
+  abstract_decidable: true
+  role: required
+- id: E2
+  kind: exclusion
+  text: Eels were not the model species
+  abstract_decidable: true
+  role: required
+- id: E3
+  kind: exclusion
+  text: The study was not undertaken in a lentic system
+  abstract_decidable: true
+  role: required
+- id: E4
+  kind: exclusion
+  text: The study was not movement ecology focused
+  abstract_decidable: true
+  role: required
+- id: E5
+  kind: exclusion
+  text: A full text could not be retrieved using either the Institute of Zoology or the University College
+    London institution subscriptions
+  abstract_decidable: false
+  role: required
+not_decidable_because:
+  I4: language
+  E5: full_text_availability
+source_overlap:
+  I1: 1.0
+  I2: 1.0
+  I3: 1.0
+  I4: 1.0
+  E1: 1.0
+  E2: 1.0
+  E3: 1.0
+  E4: 1.0
+  E5: 1.0
+source_text: In detail, articles were excluded if, first, their titles did not contain one of the terms
+  ‘eel’, ‘fish’, ‘movement’, ‘telemetry’, ‘environmental’ or ‘ecology’ (or correlates of these terms);
+  second, if it was clear that eels were not the model species, that the study was not undertaken in a
+  lentic system, and the study was not movement ecology focused, and third, if a full text could not be
+  retrieved using either the Institute of Zoology or the University College London institution subscriptions.
+  Finally, a full text screening of the articles was undertaken to ensure that eel species were the primary
+  or secondary model species, the study was undertaken in a lentic system, the study was not ex situ,
+  and the article was in English.
