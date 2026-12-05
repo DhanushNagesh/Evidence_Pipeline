@@ -20,3 +20,6 @@ CLAUDE.md
 # Written to the working directory by `import synergy_dataset` (requests_cache.install_cache).
 synergy_cache.sqlite
 logs/
+
+# Personal drafts (resume bullets); never tracked.
+private/
