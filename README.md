@@ -1,4 +1,4 @@
-# Evidence Pipeline
+# Systematic Review Automation
 
 **Can an AI system reproduce a published systematic review?** Give it only the review's question and
 eligibility criteria, then measure how many of the studies the human experts included it finds, and
